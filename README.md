@@ -2,6 +2,13 @@
 
 A tank game for Windows with a five-mission campaign and multiplayer for up to 8 players.
 
+## Game modes
+
+- **Campaign**: five missions.
+- **King of the Hill**: pick a team and fight for the flag. Capturing it takes one minute, and bots fill the empty places.
+- **Free drive**: drive a McLaren W1 or a BMW F36 through a city, a ring road and a forest, with police and a helicopter.
+- **Multiplayer**: every mode except the campaign also works in a room with friends.
+
 ## [Download for Windows](https://github.com/cappaFoliage/steelpath/raw/main/Steel-Path-Windows.zip)
 
 1. Extract the whole ZIP file.
