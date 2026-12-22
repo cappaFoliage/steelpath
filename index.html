@@ -38,7 +38,7 @@ input[type=checkbox]{accent-color:var(--ac);width:16px;height:16px;margin:0}
 input[type=range]{accent-color:var(--ac);width:100%;height:24px;margin:0;cursor:pointer}
 .acts{display:flex;gap:8px}.acts .pri{min-width:144px}
 .acts2{display:flex;margin:-12px 0 0 -12px;flex-wrap:wrap}
-#upd{position:absolute;left:clamp(24px,5vw,96px);bottom:16px;font-size:14px;color:var(--t3);display:flex;gap:12px;align-items:center}
+#upd{position:absolute;left:clamp(24px,5vw,96px);bottom:16px;font-size:14px;color:var(--tx);display:flex;gap:12px;align-items:center}
 #updb{font-size:14px;min-height:32px;padding:4px 12px}#updb.go{background:var(--tx);color:#171917}
 #gpu{color:var(--bad);max-width:380px;font-size:14px}
 #lang{position:absolute;top:24px;right:24px;background:rgba(26,29,27,.85)}
@@ -943,7 +943,7 @@ const ASSET={"b_birch": "data:image/webp;base64,UklGRp52AABXRUJQVlA4IJJ2AABwRwKd
 
 </script>
 <script>
-const VER='2.2.1'
+const VER='2.2.2'
 // ===== JĘZYKI: źródłem jest polski, domyślny angielski =====
 const TXT=`Przebij się przez wieś. Zniszcz 3 czołgi i zajmij punkt za młynem.|Break through the village. Destroy 3 tanks and capture the point behind the windmill.|Durchbrich das Dorf. Zerstöre 3 Panzer und erobere den Punkt hinter der Mühle.
 Oczyść teren wokół cegielni z 4 wozów i przejmij bocznicę.|Clear 4 tanks from the area around the brickworks and take the rail siding.|Säubere das Gelände um die Ziegelei von 4 Panzern und nimm das Anschlussgleis ein.
@@ -1269,7 +1269,8 @@ Kolor|Colour|Farbe
 Wyłącz wszystkie opcje|Turn off all options|Alle Optionen ausschalten
 Opcje wyłączone|Options turned off|Optionen ausgeschaltet
 Brak przeciwników|No enemies|Keine Gegner
-Strzałki: wybór, Enter: użyj, Backspace: wstecz|Arrows: select, Enter: use, Backspace: back|Pfeile: wählen, Enter: nutzen, Rücktaste: zurück`
+Strzałki: wybór, Enter: użyj, Backspace: wstecz|Arrows: select, Enter: use, Backspace: back|Pfeile: wählen, Enter: nutzen, Rücktaste: zurück
+Sprawdzono o|Checked at|Geprüft um`
 const DICT={en:new Map,de:new Map},RAW='\u2060'
 for(let l of TXT.split('\n')){let [p,e,d]=l.split('|');DICT.en.set(p,e);DICT.de.set(p,d);let u=p.toUpperCase();if(u!==p&&!DICT.en.has(u)){DICT.en.set(u,e.toUpperCase());DICT.de.set(u,d.replace(/ß/g,'SS').toUpperCase())}}
 const TRX=new RegExp('(?<![\\p{L}\\d])(?:'+[...DICT.en.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')).join('|')+')(?![\\p{L}\\d])','gu')
@@ -3281,11 +3282,14 @@ $('code').onkeydown=e=>{if(e.key==='Enter')NET.join();e.stopPropagation()};$('ni
 try{$('nick').value=localStorage.getItem('zs-nick')||''}catch{};$('nick').onchange=()=>{try{localStorage.setItem('zs-nick',$('nick').value)}catch{}}
 // ===== OTA =====
 $('vers').textContent='Wersja '+VER
-async function checkUpdate(quiet){let t=$('updt'),b=$('updb');if(!quiet)t.textContent='Sprawdzam aktualizacje…';let r=await desk.check();if(!r)return
-if(r.state==='ready'){t.textContent='Aktualizacja gotowa: '+r.version;b.textContent='Uruchom ponownie';b.className='go';b.onclick=()=>desk.restart()}
-else if(r.state==='full')t.textContent='Ta aktualizacja wymaga pobrania całej gry od nowa.'
-else t.textContent=quiet?'':r.state==='latest'?'Masz najnowszą wersję.':'Nie udało się sprawdzić aktualizacji.'}
-if(window.desk?.ver)desk.ver().then(v=>{if(!v?.on)return;$('updb').hidden=false;$('updb').onclick=()=>checkUpdate(false);setTimeout(()=>checkUpdate(true),2500);setInterval(()=>{if(!playing&&$('updb').className!=='go')checkUpdate(true)},18e5)})
+let updBusy=false
+async function checkUpdate(quiet){let t=$('updt'),b=$('updb');if(updBusy||b.className==='go')return;updBusy=true;if(!quiet){t.textContent='Sprawdzam aktualizacje…';b.disabled=true}
+let r=null;try{let w=quiet?0:new Promise(k=>setTimeout(k,600));r=await desk.check();if(r?.state==='error'){await new Promise(k=>setTimeout(k,2500));r=await desk.check()}await w}catch(e){console.warn(e)}
+updBusy=false;b.disabled=false
+if(r?.state==='ready'){t.textContent='Aktualizacja gotowa: '+r.version;b.textContent='Uruchom ponownie';b.className='go';b.onclick=()=>desk.restart()}
+else if(r?.state==='full')t.textContent='Ta aktualizacja wymaga pobrania całej gry od nowa.'
+else if(!quiet)t.textContent=r?.state==='latest'?'Masz najnowszą wersję. Sprawdzono o '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Nie udało się sprawdzić aktualizacji.'}
+if(window.desk?.ver)desk.ver().then(v=>{if(!v?.on)return;$('updb').hidden=false;$('updb').onclick=()=>checkUpdate(false);setTimeout(()=>checkUpdate(true),2500);setInterval(()=>{if(!playing&&$('updb').className!=='go')checkUpdate(true)},3e5)})
 function wreck(o,dt){
 let t=age-(o.died||0),k=t<30?1:t<70?.45:.18,p=center(o);p.y=o.body.position.y+o.fit.deck+.2;if(Math.random()<dt*9*k)emit(0,p.clone().add(V(R(-.7,.7),.3,R(-.7,.7))),V(.5,R(1.6,2.8),.3),{s0:.8,s1:R(3.5,6.5),life:R(4.5,8),c:0x141211,a:.75,dr:.25,up:.35})
 if(t<45&&Math.random()<dt*20){let s=R(.5,1.25);emit(3,p.clone().add(V(R(-.8,.8),s*.55,R(-1.1,1.1))),V(.1,R(.7,1.4),0),{s0:s,s1:s*1.15,life:R(.5,.95),fs:36,in:.2})}
