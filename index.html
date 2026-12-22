@@ -106,6 +106,21 @@ input::placeholder{color:var(--t3)}
 @media(max-height:760px){#col{gap:16px}#levels button{min-height:32px;padding:2px 12px}h1{font-size:48px}.acts2{margin-top:-8px}}
 @media(max-height:600px){#col{gap:8px;justify-content:flex-start;padding-top:12px}h1{font-size:36px}#brief{line-height:1.35;font-size:14px}#levels button{min-height:28px}#upd{bottom:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* pokój stoi z lewej, żeby czołg i jego wybór były widoczne i klikalne */
+#mp{background:none;pointer-events:none;place-items:center start;padding:16px clamp(24px,5vw,96px)}
+#mp .box{pointer-events:auto;width:min(480px,calc(100vw - 352px))}
+body:has(#mp:not([hidden])) #col,body:has(#mp:not([hidden])) #upd{visibility:hidden}
+/* menu deweloperskie */
+#dev{position:absolute;left:24px;top:24px;width:432px;pointer-events:none;font-size:15px;line-height:20px;z-index:4;--dc:#ff2d9b}
+#dev .dh{display:flex;justify-content:space-between;background:var(--dc);color:#fff;padding:6px 10px;font-weight:500;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#dev .db{display:flex;gap:4px;margin-top:4px;align-items:flex-start}
+#dev .dt{width:112px;background:rgba(0,0,0,.72)}#dev .dl{flex:1;background:rgba(0,0,0,.72);min-width:0}
+#dev .dt div,#dev .dl div{padding:5px 10px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:30px}
+#dev .dt div{color:#c9cac5}#dev .dt .on{color:#fff;box-shadow:inset 3px 0 var(--dc);background:rgba(255,255,255,.08)}
+#dev .dl .on{background:var(--dc);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#dev .dl em{white-space:nowrap}
+#dev i{width:14px;height:14px;border:1px solid #fff;flex:none}#dev i.on{background:#fff;box-shadow:inset 0 0 0 2px #222}
+#dev .df{margin-top:4px;background:rgba(0,0,0,.72);color:#dcddd8;padding:6px 10px;font-size:14px}
 </style>
 <script>const SCR=window.screen</script><div id="load"><b class="raw">Steel Path</b><i><span id="loadbar"></span></i><div id="loadtxt">Ładowanie gry</div></div><canvas id="view"></canvas><canvas id="hud"></canvas>
 <section id="menu"><select id="lang" aria-label="Język"><option value="en" lang="en" class="raw">English</option><option value="de" lang="de" class="raw">Deutsch</option><option value="pl" lang="pl" class="raw">Polski</option></select>
@@ -157,9 +172,11 @@ Terrain3D demo i godot_hterrain_demo (tekstury CC0 z cc0textures/ambientCG), Bab
 <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></div><span>Amunicja</span><div><kbd>Shift</kbd></div><span>Celownik</span>
 <div><kbd>M</kbd></div><span>Duża mapa</span><div><kbd>Tab</kbd></div><span>Wyniki</span>
 <div><kbd>F</kbd></div><span>Licznik FPS</span><div><kbd>G</kbd></div><span>Jakość grafiki</span>
-<div><kbd>Esc</kbd></div><span>Menu</span><div><kbd>F11</kbd></div><span>Pełny ekran</span></div></div>
+<div><kbd>Esc</kbd></div><span>Menu</span><div><kbd>F11</kbd></div><span>Pełny ekran</span>
+<div><kbd>F4</kbd></div><span>Menu deweloperskie</span></div></div>
 <div class="row"><button class="pri" id="setback">Gotowe</button></div></div>
 </section>
+<div id="dev" hidden></div>
 <script>
 /*
 The MIT License
@@ -926,7 +943,7 @@ const ASSET={"b_birch": "data:image/webp;base64,UklGRp52AABXRUJQVlA4IJJ2AABwRwKd
 
 </script>
 <script>
-const VER='2.2.0'
+const VER='2.2.1'
 // ===== JĘZYKI: źródłem jest polski, domyślny angielski =====
 const TXT=`Przebij się przez wieś. Zniszcz 3 czołgi i zajmij punkt za młynem.|Break through the village. Destroy 3 tanks and capture the point behind the windmill.|Durchbrich das Dorf. Zerstöre 3 Panzer und erobere den Punkt hinter der Mühle.
 Oczyść teren wokół cegielni z 4 wozów i przejmij bocznicę.|Clear 4 tanks from the area around the brickworks and take the rail siding.|Säubere das Gelände um die Ziegelei von 4 Panzern und nimm das Anschlussgleis ein.
@@ -1178,7 +1195,81 @@ Duża mapa|Large map|Große Karte
 Przeładowanie|Reload|Nachladen
 Prędkość maks.|Top speed|Höchstgeschw.
 Masa|Weight|Gewicht
-Moc|Power|Leistung`
+Moc|Power|Leistung
+W pokoju multiplayer|In a multiplayer room|In einem Mehrspielerraum
+W menu|In the menu|Im Menü
+Kampania|Campaign|Kampagne
+Twoje straty|Own damage|Eigener Schaden
+Menu deweloperskie działa tylko w kampanii|The developer menu only works in the campaign|Das Entwicklermenü funktioniert nur in der Kampagne
+Menu deweloperskie|Developer menu|Entwicklermenü
+Różowy|Pink|Pink
+Bursztynowy|Amber|Bernstein
+Zielony|Green|Grün
+Niebieski|Blue|Blau
+Brak wolnego miejsca|No free space|Kein freier Platz
+Dodano|Added|Hinzugefügt
+Przeciwnicy|Enemies|Gegner
+Misja|Mission|Mission
+Świat|World|Welt
+Kamera|Camera|Kamera
+Nieśmiertelność|God mode|Unverwundbar
+Pociski i taranowanie nie odbierają ci punktów.|Shells and ramming do not damage you.|Granaten und Rammen verursachen keinen Schaden.
+Szybkie przeładowanie|Rapid reload|Schnelles Nachladen
+Działo strzela kilka razy na sekundę.|The gun fires several times per second.|Die Kanone feuert mehrmals pro Sekunde.
+APS zawsze gotowy|APS always ready|APS immer bereit
+Działa tylko w M1A2 Abrams.|Only works in the M1A2 Abrams.|Funktioniert nur im M1A2 Abrams.
+Mnożnik obrażeń|Damage multiplier|Schadensfaktor
+Zwiększa obrażenia twoich pocisków.|Increases the damage of your shells.|Erhöht den Schaden deiner Granaten.
+Mnożnik prędkości|Speed multiplier|Tempofaktor
+Zwiększa moc, przyczepność i prędkość maksymalną.|Increases power, grip and top speed.|Erhöht Leistung, Haftung und Höchstgeschwindigkeit.
+Napraw czołg|Repair tank|Panzer reparieren
+Czołg naprawiony|Tank repaired|Panzer repariert
+Przywraca pełne punkty wytrzymałości.|Restores full hit points.|Stellt alle Trefferpunkte wieder her.
+Zmień czołg|Change tank|Panzer wechseln
+Podmienia twój czołg bez restartu misji.|Swaps your tank without restarting the mission.|Wechselt den Panzer ohne Neustart der Mission.
+Teleport|Teleport|Teleport
+Do celownika|To crosshair|Zum Fadenkreuz
+Do flagi|To flag|Zur Flagge
+Na start misji|To mission start|Zum Missionsstart
+Przenosi czołg w najbliższe wolne miejsce.|Moves the tank to the nearest free spot.|Setzt den Panzer an die nächste freie Stelle.
+Zatrzymaj|Freeze|Einfrieren
+Przeciwnicy stoją i nie celują.|Enemies stand still and do not aim.|Gegner stehen still und zielen nicht.
+Wstrzymaj ogień|Hold fire|Feuer einstellen
+Przeciwnicy jeżdżą, ale nie strzelają.|Enemies drive but do not shoot.|Gegner fahren, schießen aber nicht.
+Pokaż przez ściany|Show through walls|Durch Wände anzeigen
+Oznacza wszystkich na ekranie i na mapie.|Marks everyone on screen and on the map.|Markiert alle auf dem Bildschirm und der Karte.
+Dodaj przeciwnika|Spawn enemy|Gegner hinzufügen
+Stawia czołg 35 m przed tobą.|Places a tank 35 m in front of you.|Stellt einen Panzer 35 m vor dir auf.
+Lista przeciwników|Enemy list|Gegnerliste
+Działania na wybranym czołgu.|Actions for the selected tank.|Aktionen für den gewählten Panzer.
+Teleportuj się do niego|Teleport to it|Zu ihm teleportieren
+Przyciągnij do siebie|Bring to me|Zu mir holen
+Napraw|Repair|Reparieren
+Zniszcz wszystkich|Destroy all|Alle zerstören
+Zniszcz|Destroy|Zerstören
+Usuń wszystkich|Remove all|Alle entfernen
+Usuń|Remove|Entfernen
+Usuwa też wraki.|Also removes wrecks.|Entfernt auch Wracks.
+Nie kończ misji|Keep mission running|Mission nicht beenden
+Misja trwa mimo zajęcia punktu.|The mission continues after the point is captured.|Die Mission läuft nach der Eroberung weiter.
+Wczytuje mapę i od razu zaczyna misję.|Loads the map and starts the mission.|Lädt die Karte und startet die Mission.
+Zostawia czołgi na miejscach, usuwa wraki.|Keeps tanks in place, removes wrecks.|Panzer bleiben stehen, Wracks verschwinden.
+Wygraj misję|Win mission|Mission gewinnen
+Tempo czasu|Time speed|Zeittempo
+1 to normalna prędkość gry.|1 is normal game speed.|1 ist normale Spielgeschwindigkeit.
+Grawitacja pocisków|Shell gravity|Granaten-Schwerkraft
+0 oznacza lot po linii prostej.|0 means shells fly in a straight line.|0 bedeutet geradliniger Flug.
+Wolna kamera|Free camera|Freie Kamera
+WASD: lot, Spacja i C: góra i dół, Shift: szybciej.|WASD: fly, Space and C: up and down, Shift: faster.|WASD: fliegen, Leertaste und C: hoch und runter, Shift: schneller.
+Ukryj interfejs|Hide interface|Oberfläche ausblenden
+Przydatne do zrzutów ekranu.|Useful for screenshots.|Nützlich für Screenshots.
+Dane techniczne|Technical data|Technische Daten
+Pozycja, prędkość i liczba rysowań.|Position, speed and draw calls.|Position, Tempo und Zeichenaufrufe.
+Kolor|Colour|Farbe
+Wyłącz wszystkie opcje|Turn off all options|Alle Optionen ausschalten
+Opcje wyłączone|Options turned off|Optionen ausgeschaltet
+Brak przeciwników|No enemies|Keine Gegner
+Strzałki: wybór, Enter: użyj, Backspace: wstecz|Arrows: select, Enter: use, Backspace: back|Pfeile: wählen, Enter: nutzen, Rücktaste: zurück`
 const DICT={en:new Map,de:new Map},RAW='\u2060'
 for(let l of TXT.split('\n')){let [p,e,d]=l.split('|');DICT.en.set(p,e);DICT.de.set(p,d);let u=p.toUpperCase();if(u!==p&&!DICT.en.has(u)){DICT.en.set(u,e.toUpperCase());DICT.de.set(u,d.replace(/ß/g,'SS').toUpperCase())}}
 const TRX=new RegExp('(?<![\\p{L}\\d])(?:'+[...DICT.en.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')).join('|')+')(?![\\p{L}\\d])','gu')
@@ -2098,7 +2189,7 @@ void main(){vec2 p=(q-.5)/.45;float r2=dot(p,p);vec3 d=normalize(vec3(2.*p.x,1.-
 vec3 c=atmo(d,sun,iS);float T0=1.;
 vec3 up=atmo(normalize(vec3(.2,1.,.1)),sun,iS)*2.1,hz=atmo(normalize(vec3(d.x,.03,d.z)),sun,iS);
 vec3 sl=exp(-vec3(.12,.27,.62)*(.35/(max(sun.y,.02)+.06)))*iS*.62;
-if(tod>1.5){float m=.5+.5*dot(d,sun);c=mix(vec3(.030,.043,.075),vec3(.006,.011,.026),pow(clamp(d.y*1.6,0.,1.),.5))+vec3(.05,.065,.1)*pow(m,24.)*.5;up=vec3(.022,.031,.055);sl=vec3(.42,.52,.75)*.62;hz=vec3(.03,.043,.07);}
+if(tod>1.5){float m=.5+.5*dot(d,sun);c=mix(vec3(.030,.043,.075),vec3(.006,.011,.026),pow(clamp(d.y*1.6,0.,1.),.5))+vec3(.05,.065,.1)*pow(m,24.)*.5;up=vec3(.022,.031,.055);sl=vec3(.42,.52,.75)*.30;hz=vec3(.03,.043,.07);}
 else c=mix(c,vec3(dot(c,vec3(.3,.5,.2)))*vec3(.98,1.,1.05),.10+haze*.45);
 if(d.y>.012){float t0=1400./d.y,t1=3300./d.y;float far=smoothstep(52000.,9000.,t0);t1=min(t1,t0+16000.);float n=84.,dt=(t1-t0)/n;float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
 vec3 L=vec3(0.);float mu=dot(d,sun),ph=mix(hg(mu,.72),hg(mu,-.18),.45)*2.6+.055;
@@ -2111,13 +2202,13 @@ L=mix(hz*(1.-T0),L,.25+.75*far);T0=mix(1.,T0,far);L*=far;
 c=c*T0+L;}
 o=vec4(max(c,0.),T0);}`,skyU)
 pmrem=new T.PMREMGenerator(renderer)
-envScene=new T.Scene;envScene.add(new T.Mesh(new T.SphereGeometry(10,48,32),new T.ShaderMaterial({side:T.BackSide,uniforms:{sky:U.sky,gc:{value:new T.Color}},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;uniform sampler2D sky;uniform vec3 gc;${G_SKYUV}
-void main(){vec3 d=normalize(v);vec3 c=min(textureLod(sky,skyUv(vec3(d.x,max(d.y,0.),d.z)),2.).rgb,vec3(14.));gl_FragColor=vec4(mix(c,gc,smoothstep(.02,-.06,d.y)),1.);}`})))}
+envScene=new T.Scene;envScene.add(new T.Mesh(new T.SphereGeometry(10,48,32),new T.ShaderMaterial({side:T.BackSide,uniforms:{sky:U.sky,gc:{value:new T.Color},ek:{value:1}},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;uniform sampler2D sky;uniform vec3 gc;uniform float ek;${G_SKYUV}
+void main(){vec3 d=normalize(v);vec3 c=min(textureLod(sky,skyUv(vec3(d.x,max(d.y,0.),d.z)),2.).rgb,vec3(14.));gl_FragColor=vec4(mix(c,gc,smoothstep(.02,-.06,d.y))*ek,1.);}`})))}
 function skyTarget(s){let t=new T.WebGLRenderTarget(s,s,{type:T.HalfFloatType,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,depthBuffer:false});return t}
 function bakeSky(groundCol){
 skyTiles?.hi.dispose();skyTiles=null;let low=skyTarget(256);skyPass.run(low);renderer.setRenderTarget(null)
 let old=skyRT;skyRT=low;U.sky.value=low.texture;old?.dispose()
-envScene.children[0].material.uniforms.gc.value.copy(groundCol)
+envScene.children[0].material.uniforms.gc.value.copy(groundCol);envScene.children[0].material.uniforms.ek.value=period===2?2.6:1
 envRT?.dispose();envRT=pmrem.fromScene(envScene,0,.1,50)
 let S=window.__sky||QT().sky,hi=skyTarget(S);hi.texture.generateMipmaps=false;skyTiles={hi,S,i:0,n:8}}
 function skyStep(k=3){if(!skyTiles)return;let t=skyTiles,s=t.S/t.n
@@ -2135,9 +2226,10 @@ $&
 T.ShaderChunk.shadowmap_pars_fragment=T.ShaderChunk.shadowmap_pars_fragment+`
 #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS == 2
 float farSh(){vec3 e=vDirectionalShadowCoord[1].xyz;if(abs(e.x-.5)>.498||abs(e.y-.5)>.498)return 1.;return getShadow(directionalShadowMap[1],directionalLightShadows[1].shadowMapSize,directionalLightShadows[1].shadowBias,1.,vDirectionalShadowCoord[1]);}
-float sunSh(){vec3 e=vDirectionalShadowCoord[0].xyz;vec2 a=abs(e.xy-.5)*2.;float k=max(a.x,a.y);if(k>=1.)return farSh();
-float s=getShadow(directionalShadowMap[0],directionalLightShadows[0].shadowMapSize,directionalLightShadows[0].shadowBias,directionalLightShadows[0].shadowRadius,vDirectionalShadowCoord[0]);
-return k<.86?s:mix(s,farSh(),smoothstep(.86,1.,k));}
+float sunSh(){vec3 e=vDirectionalShadowCoord[0].xyz;vec2 a=abs(e.xy-.5)*2.;float k=max(a.x,a.y),r=1.;
+if(k<1.)r=getShadow(directionalShadowMap[0],directionalLightShadows[0].shadowMapSize,directionalLightShadows[0].shadowBias,directionalLightShadows[0].shadowRadius,vDirectionalShadowCoord[0]);
+if(k>=.86)r=mix(r,farSh(),smoothstep(.86,1.,k));
+return r;}
 #endif
 `
 // liście i trawa przepuszczają światło
@@ -2159,19 +2251,25 @@ function postInit(){
 const shU={s0:{value:null},s1:{value:null},m0:{value:new T.Matrix4},m1:{value:new T.Matrix4}}
 PP.vol=pass(`in vec2 q;out vec4 o;${G_POS}uniform sampler2D s0,s1;uniform mat4 m0,m1;
 float up(vec4 v){return dot(v,vec4(255./256.)/vec4(256.*256.*256.,65536.,256.,1.));}
-void main(){float z=texture(dep,q).r;vec3 w=wpos(q,z)-cam;float L=min(length(w),150.);vec3 d=normalize(w);float n=18.,dt=L/n,j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));float a=0.;
-for(float i=0.;i<n;i++){vec3 p=cam+d*(i+j)*dt;vec4 c=m0*vec4(p,1.);float s=1.;if(all(lessThan(abs(c.xy-.5),vec2(.49))))s=step(c.z-.001,up(texture(s0,c.xy)));else{c=m1*vec4(p,1.);if(all(lessThan(abs(c.xy-.5),vec2(.49))))s=step(c.z-.002,up(texture(s1,c.xy)));}
-a+=s*exp(-max(p.y,0.)*.03)*dt;}
-o=vec4(a/150.,0.,0.,1.);}`,{...depU,...shU})
+void main(){float z=texture(dep,q).r;vec3 w=wpos(q,z)-cam;float D=length(w),L=min(D,150.);vec3 d=w/D;const float n=36.;float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),a=0.;
+for(float i=0.;i<n;i++){float k=(i+j)/n,t=L*k*k,dt=L*2.*k/n;vec3 p=cam+d*t;vec4 c=m0*vec4(p,1.);float s=1.;if(all(lessThan(abs(c.xy-.5),vec2(.49))))s=step(c.z-.001,up(textureLod(s0,c.xy,0.)));else{c=m1*vec4(p,1.);if(all(lessThan(abs(c.xy-.5),vec2(.49))))s=step(c.z-.002,up(textureLod(s1,c.xy,0.)));}
+a+=s*exp(-max(p.y,0.)*.03)*(.1+.9*smoothstep(12.,80.,t))*dt;}
+o=vec4(a/150.,min(D,9000.),0.,1.);}`,{...depU,...shU})
+// rozmycie, które nie przechodzi przez krawędzie obiektów
+PP.vblur=pass(`in vec2 q;out vec4 o;uniform sampler2D src;uniform vec2 dir;
+void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(src,0)-1,e=ivec2(dir);vec2 c=texelFetch(src,p,0).rg;float a=0.,b=0.;
+for(int i=-5;i<=5;i++){vec2 t=texelFetch(src,clamp(p+e*i,ivec2(0),m),0).rg;float w=exp(-float(i*i)*.07-abs(t.g-c.g)/(c.g*.06+.4));a+=t.r*w;b+=w;}
+o=vec4(a/b,c.g,0.,1.);}`,{src:{value:null},dir:{value:new T.Vector2}})
 PP.fog=pass(`in vec2 q;out vec4 o;${G_POS}uniform sampler2D src,vol,sky;uniform vec3 sunDir,sunCol;uniform vec4 fogP;uniform vec2 vpx;uniform float useVol;${G_SKYUV}
 void main(){vec3 c=texture(src,q).rgb;float z=texture(dep,q).r;vec3 w=wpos(q,z)-cam;float L=length(w);vec3 d=w/L;
 float mu=max(dot(d,sunDir),0.);
 vec2 pq=vpx*.5;float zs[5]=float[5](z,texture(dep,q+vec2(pq.x,0.)).r,texture(dep,q-vec2(pq.x,0.)).r,texture(dep,q+vec2(0.,pq.y)).r,texture(dep,q-vec2(0.,pq.y)).r);float mz=1.;for(int i=0;i<5;i++)mz=min(mz,zs[i]);
-if(mz<.999999){vec3 hz=textureLod(sky,skyUv(normalize(vec3(d.x,max(d.y,0.)*.6+.045,d.z))),4.2).rgb*fogP.w;
-float hf=fogP.y,y0=max(cam.y,0.),F=0.;for(int i=0;i<5;i++){float l=i==0?L:length(wpos(q,zs[i])-cam);if(zs[i]>.999999)l=2500.;float dy=d.y*l;float od=fogP.x*l*exp(-y0*hf)*(abs(dy*hf)>1e-3?(1.-exp(-dy*hf))/(dy*hf):1.);F+=1.-exp(-od-fogP.z*l);}
+if(mz<.999999){vec3 hz=vec3(0.);float hl=log2(float(textureSize(sky,0).x)/24.),hw=0.;for(int i=-4;i<=4;i++){float a=float(i)*.17,g=exp(-float(i*i)*.09);vec2 x=mat2(cos(a),sin(a),-sin(a),cos(a))*normalize(d.xz+1e-5);hz+=min(textureLod(sky,skyUv(normalize(vec3(x.x,max(d.y,0.)*.5+.09,x.y))),hl).rgb,vec3(6.))*g;hw+=g;}hz*=mix(.45,1.,smoothstep(.6,1.,fogP.w))/hw;
+float hf=fogP.y,y0=max(cam.y,0.),F=0.;for(int i=0;i<5;i++){float l=i==0?L:length(wpos(q,zs[i])-cam);if(zs[i]>.999999)continue;float dy=d.y*l;float od=fogP.x*l*exp(-y0*hf)*(abs(dy*hf)>1e-3?(1.-exp(-dy*hf))/(dy*hf):1.);F+=1.-exp(-od-fogP.z*l);}
 c=mix(c,hz,F*.2);}
-float v=0.;if(useVol>.5){for(int i=0;i<4;i++)v+=texture(vol,q+vec2(i&1,i>>1)*vpx*1.6-vpx*.8).r;v*=.25;}else v=min(L,150.)/150.*.6;
-c+=sunCol*v*(.004+.060*pow(mu,9.)+.012*mu*mu)*fogP.x*170.;
+float v=0.;if(useVol>.5){vec2 g=q/vpx-.5;ivec2 b=ivec2(floor(g)),m=textureSize(vol,0)-1;vec2 f=fract(g);float W=0.,D=min(L,9000.);
+for(int i=0;i<4;i++){ivec2 k=ivec2(i&1,i>>1);vec2 t=texelFetch(vol,clamp(b+k,ivec2(0),m),0).rg,h=mix(1.-f,f,vec2(k));float w=(h.x*h.y+.001)*(exp(-abs(t.g-D)/(D*.06+.4))+1e-4);v+=t.r*w;W+=w;}v/=W;}else v=min(L,150.)/150.*.35;
+c+=sunCol*v*(.003+.034*pow(mu,9.)+.007*mu*mu)*fogP.x*170.*fogP.w;
 o=vec4(min(c,vec3(60.)),1.);}`,{...depU,src:{value:null},vol:{value:null},sky:U.sky,sunDir:U.sunDir,sunCol:U.sunCol,fogP:{value:new T.Vector4(.004,.03,.0004,1)},vpx:{value:new T.Vector2},useVol:{value:1}})
 PP.down=pass(`in vec2 q;out vec4 o;uniform sampler2D src;uniform vec2 px;uniform float first;
 vec3 s(float x,float y){return texture(src,q+vec2(x,y)*px).rgb;}float k(vec3 c){return first>.5?1./(1.+max(c.r,max(c.g,c.b))*.25):1.;}
@@ -2197,7 +2295,7 @@ function buildRT(){
 for(let k in RT)Array.isArray(RT[k])?RT[k].forEach(r=>r.dispose()):RT[k].dispose?.()
 let t=QT(),k=(SET.res?SET.res/H:t.res*min(devicePixelRatio||1,t.res>1?1.5:1)*(t.res>1?1/1.25:1))*dyn,w=max(64,Math.round(W*k)),h=max(64,Math.round(H*k)),o={type:T.HalfFloatType,depthBuffer:false}
 let d=new T.DepthTexture(w,h,T.UnsignedIntType)
-RT={W,H,tier,dyn,res:SET.res,dpr:devicePixelRatio,w,h,main:new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:d,samples:t.ms}),ao:new T.WebGLRenderTarget(w,h,o),fog:new T.WebGLRenderTarget(w,h,o),vol:new T.WebGLRenderTarget(w>>1,h>>1,o),blo:[]}
+RT={W,H,tier,dyn,res:SET.res,dpr:devicePixelRatio,w,h,main:new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,depthTexture:d,samples:t.ms}),ao:new T.WebGLRenderTarget(w,h,o),fog:new T.WebGLRenderTarget(w,h,o),vol:new T.WebGLRenderTarget(w>>1,h>>1,o),vol2:new T.WebGLRenderTarget(w>>1,h>>1,o),blo:[]}
 let a=w>>1,b=h>>1;for(let i=0;i<6&&min(a,b)>4;i++){RT.blo.push(new T.WebGLRenderTarget(a,b,o));a>>=1;b>>=1}
 if(ao8)for(let k in ao8)if(ao8[k]?.isWebGLRenderTarget&&ao8[k]!==ao8.beautyRenderTarget)ao8[k].dispose()
 ao8=null
@@ -2213,7 +2311,7 @@ renderer.setRenderTarget(RT.main);renderer.render(scene,camera)
 depU.dep.value=RT.main.depthTexture;depU.pi.value.copy(camera.projectionMatrixInverse);depU.vi.value.copy(camera.matrixWorld);depU.cam.value.copy(camera.position)
 let src=RT.main
 if(ao8){ao8.scene=scene;ao8.camera=camera;ao8.render(renderer,RT.ao,RT.main);src=RT.ao}
-if(QT().vol){let u=PP.vol.u;u.s0.value=light.shadow.map.texture;u.s1.value=farLight.shadow.map.texture;u.m0.value.copy(light.shadow.matrix);u.m1.value.copy(farLight.shadow.matrix);PP.vol.run(RT.vol)}
+if(QT().vol){let u=PP.vol.u;u.s0.value=light.shadow.map.texture;u.s1.value=farLight.shadow.map.texture;u.m0.value.copy(light.shadow.matrix);u.m1.value.copy(farLight.shadow.matrix);PP.vol.run(RT.vol);let b=PP.vblur.u;b.src.value=RT.vol.texture;b.dir.value.set(2,0);PP.vblur.run(RT.vol2);b.src.value=RT.vol2.texture;b.dir.value.set(0,2);PP.vblur.run(RT.vol)}
 let f=PP.fog.u;f.src.value=src.texture;f.vol.value=RT.vol.texture;f.vpx.value.set(1/RT.vol.width,1/RT.vol.height);f.useVol.value=QT().vol;PP.fog.run(RT.fog)
 let ac=renderer.autoClear;renderer.autoClear=false
 let q=fxMesh.material.uniforms;q.rs.value.set(RT.w,RT.h);q.fg.value=f.fogP.value.x*.8;if(fxMesh.geometry.instanceCount){renderer.setRenderTarget(RT.fog);renderer.render(fxScene,camera)}
@@ -2229,19 +2327,19 @@ function atmosphere(){
 let L=LOOK[level],snow=isSnow();U.snow.value=+snow;U.lev.value=level===4?.3:level;U.hk.value=HK[level];U.night.value=period
 U.mud.value.setRGB(...(snow?[.42,.43,.45]:level===1?[.17,.12,.08]:[.13,.092,.06]))
 U.sunDir.value.copy(sunDir);skyU.sun.value=U.sunDir.value;skyU.cover.value=L.cover;skyU.tod.value=period;skyU.iS.value=22;skyU.haze.value=snow?.55:.15
-let si=[[snow?0xfff0de:0xffe6c4,snow?7.6:9.6],[0xffa262,7.4],[0x9dbdff,.62]][period]
-U.sunCol.value.set(si[0]).multiplyScalar(si[1]);expo=[snow?.50:.74,1.0,2.4][period]
+let si=[[snow?0xfff0de:0xffe6c4,snow?7.6:9.6],[0xffa262,7.4],[0x9dbdff,.80]][period]
+U.sunCol.value.set(si[0]).multiplyScalar(si[1]);expo=[snow?.50:.74,1.0,2.9][period]
 let gc=new T.Color(...(snow?[.72,.76,.84]:[.115,.12,.055])).multiplyScalar([1.55,.6,.05][period])
 bakeSky(gc);scene.environment=envRT.texture
 scene.background=null
 skyBall=new T.Mesh(new T.SphereGeometry(3500,48,32),new T.ShaderMaterial({depthWrite:false,side:T.BackSide,uniforms:{sky:U.sky,sun:U.sunDir,sc:U.sunCol,tod:{value:period},tm:U.time},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:G_NOISE+G_SKYUV+`varying vec3 v;uniform sampler2D sky;uniform vec3 sun,sc;uniform float tod,tm;
-void main(){vec3 d=normalize(v);vec4 s=texture2D(sky,skyUv(vec3(d.x,max(d.y,.002),d.z)),.7);vec3 c=s.rgb;float a=distance(d,sun);float T=s.a*s.a;
+void main(){vec3 d=normalize(v);vec2 su=skyUv(vec3(d.x,max(d.y,.002),d.z)),sp=1./vec2(textureSize(sky,0));vec4 s=vec4(0.);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++)s+=texture2D(sky,su+vec2(x,y)*sp*1.2)*float((2-abs(x))*(2-abs(y)))/16.;vec3 c=s.rgb;float a=distance(d,sun);float T=s.a*s.a;
 if(tod>1.5){vec2 g=d.xz/(1.+d.y)*260.;vec2 id=floor(g);float r=h21(id);vec2 f=fract(g)-.5-(vec2(h21(id+7.),h21(id+3.))-.5)*.6;c+=T*step(.955,r)*smoothstep(.13,.0,length(f))*(.1+.5*fract(r*917.))*smoothstep(.0,.25,d.y);
 float m=smoothstep(.0165,.0155,a);vec3 b=normalize(cross(sun,vec3(0,1,0)));vec2 mp=vec2(dot(d-sun,b),dot(d-sun,cross(b,sun)))*62.;c+=T*(m*vec3(1.,.97,.9)*(.55+.45*smoothstep(.3,.62,fbm2(mp*2.+3.)))*1.6+vec3(.3,.4,.6)*.0009/(a*a+.004));}
 else c+=T*sc*(6.*smoothstep(.0125,.0095,a)+.0011/(a*a+.0025));
 gl_FragColor=vec4(c,1.);}`}));skyBall.frustumCulled=false;skyBall.renderOrder=-10;scene.add(skyBall)
 flashLamp=new T.PointLight(0xffa550,0,34,1.7);scene.add(flashLamp)
-let f=PP.fog.u.fogP.value;f.set(L.fog[0]*(period?1.35:1),L.fog[1],L.fog[2],1)}
+let f=PP.fog.u.fogP.value;f.set(L.fog[0]*(period?1.35:1),L.fog[1],L.fog[2],[1,.6,1][period])}
 // ================= MATERIAŁ PANCERZA =================
 const CAMO={USA:0,Izrael:0,Rosja:1,Niemcy:2,'Wielka Brytania':3,Francja:2,Polska:1,'Korea Płd.':2,Japonia:3,Chiny:4,'Włochy':2,Turcja:3,Indie:3,'Niemcy · demonstrator':0,Szwecja:5}
 const CAMOC={0:[0,0],1:[0x8f7f55,0x1d1f1b],2:[0x4b3a2a,0x1c1d1c],3:[0x5a452e,0x5a452e],4:[0xa09a6c,0x2c3a26],5:[0x26331f,0x7a7a52]}
@@ -2705,8 +2803,8 @@ let g=ct.createRadialGradient(64,64,0,64,64,64)
 for(let [f,a] of (smoke?[[0,1],[.34,.83],[.67,.43],[1,0]]:[[0,1],[.12,.51],[.32,.19],[1,0]]))g.addColorStop(f,'rgba(255,255,255,'+a+')')
 ct.fillStyle=g;ct.fillRect(0,0,128,128);return new T.CanvasTexture(el)}
 const haloMap=glowMap(false),cloudMap=glowMap(true)
-function lamp(parent,x,y,z,color,size,scale){
-let m=new T.Mesh(lampLens,new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(5)}))
+function lamp(parent,x,y,z,color,size,scale,geo){
+let m=new T.Mesh(geo||lampLens,new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(geo?(period===2?1.6:2.4):5)}))
 m.position.set(x,y,z);m.scale.set(...scale);parent.add(m)
 let h=new T.Sprite(new T.SpriteMaterial({map:haloMap,color,transparent:true,opacity:.77,blending:T.AdditiveBlending,depthWrite:false}))
 h.position.set(x,y,z-.076);h.scale.set(size,size,1);parent.add(h);return [m,h]}
@@ -2717,7 +2815,7 @@ for(let s of [-1,1]){
 o.eyes.push(...lamp(o.tur,s*.904,.718,-1.982,0xff0803,.87,[.134,.132,.029]))
 o.lights.push(...lamp(o.body,s*1.48,1.465,-3.402,0xffe6ae,1.24,[.15,.048,.03]))
 if(o.own){
-let spot=new T.SpotLight(0xffedc4,1290,73,.381,.72,1.65)
+let spot=new T.SpotLight(0xffedc4,period===2?950:1290,73,.381,.72,1.65)
 spot.position.set(s*1.47,1.45,-3.68);spot.target.position.set(s*2.7,.1,-29)
 o.body.add(spot,spot.target);o.lights.push(spot)}
 }}
@@ -2813,7 +2911,7 @@ if(!period)sunDir.set(.78,snow?.42:.52,-.62).normalize()
 scene=new T.Scene;renderer.shadowMap.needsUpdate=true
 atmosphere()
 fillLight=new T.PointLight(0xffefd7,30,40);fillLight.visible=false;scene.add(fillLight)
-if(period&&level===3)for(let i=0;i<4;i++){let l=new T.PointLight(0xffac54,95,24,1.8);localLights.push(l);scene.add(l)}
+if(period&&level===3)for(let i=0;i<4;i++){let l=new T.PointLight(0xffb870,period===2?62:42,24,1.8);localLights.push(l);scene.add(l)}
 light=new T.DirectionalLight(0xffffff,1);light.color.copy(U.sunCol.value);scene.add(light,light.target);light.castShadow=true;light.shadow.mapSize.set(QT().sh,QT().sh);Object.assign(light.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:1,far:400});light.shadow.normalBias=.045;light.shadow.bias=-.00012;light.shadow.radius=1.6
 farLight=new T.DirectionalLight(0xffffff,0);farLight.position.copy(sunDir).multiplyScalar(600);farLight.castShadow=true;farLight.shadow.mapSize.set(tier?4096:2048,tier?4096:2048);Object.assign(farLight.shadow.camera,{left:-285,right:285,top:285,bottom:-285,near:20,far:1200});farLight.shadow.normalBias=.25;farLight.shadow.bias=-.0004;farLight.shadow.autoUpdate=false;farLight.shadow.needsUpdate=true;scene.add(farLight,farLight.target)
 let g=new T.PlaneGeometry(540,540,tier?440:300,tier?440:300);g.rotateX(-PI/2);let pos=g.attributes.position
@@ -2973,7 +3071,7 @@ let B=[],ok=(b,m)=>{for(let u of [-1,-.5,0,.5,1])for(let v of [-1,0,1]){let x=b.
 for(let r of R){if(!r.b)continue;for(let side of [-1,1]){let carry=range(0,4);for(let i=1;i<r.p.length;i++){let [ax,az]=r.p[i-1],[bx,bz]=r.p[i],L=hypot(bx-ax,bz-az),tx=(bx-ax)/L,tz=(bz-az)/L,s=carry;while(s<L-7){let W=range(11,18),D=range(9,12);if(s+W>L)W=L-s;let e=r.w+2.4+D/2,cx=ax+tx*(s+W/2)-tz*side*e,cz=az+tz*(s+W/2)+tx*side*e
 if(max(abs(cx),abs(cz))>158){s+=6;continue}let a=atan2(tz,tx)+(side>0?PI:0),b={x:cx,z:cz,w:W/2,d:D/2,cos:cos(a),sin:sin(a)};if(ok(b,1.6)){let h=range(9,16),q=rand();if(q<.13)ruin(G,put,cx,cz,W,D,h,a);else tenement(G,cx,cz,height(cx,cz),W,D,h,a);solidRot(cx,cz,W,D,q<.13?h*.5:h+3,a);s+=W+(rand()<.22?range(5.5,9):.1)}else s+=2.5}carry=range(1,4)
 for(let k=6;k<L;k+=26)if(side>0)lampAt.push([ax+tx*k-tz*(r.w+1),az+tz*k+tx*(r.w+1)]);else if(k+13<L)lampAt.push([ax+tx*(k+13)+tz*(r.w+1),az+tz*(k+13)-tx*(r.w+1)])}}}
-for(let [x,z] of lampAt){if(rdist(x,z)<.4||solids.some(s=>hitBlock({...s,w:s.w-2.2,d:s.d-2.2},x,z))||max(abs(x),abs(z))>156)continue;let y=height(x,z);lamps.push({x,z,y});put(cyl,0x353639,x,y+2.4,z,.075,5,.075);put(cyl,0x2a2927,x,y+.3,z,.15,.7,.15);put(box,period?0xffdb94:0x9a927c,x,y+5.05,z,.36,.55,.36);if(period)lamp(scene,x,y+5.05,z,0xffb663,2.4,[.26,.36,.26]);put(cone,0x2a2927,x,y+5.48,z,.42,.36,.42)}
+for(let [x,z] of lampAt){if(rdist(x,z)<.4||solids.some(s=>hitBlock({...s,w:s.w-2.2,d:s.d-2.2},x,z))||max(abs(x),abs(z))>156)continue;let y=height(x,z);lamps.push({x,z,y});put(cyl,0x353639,x,y+2.4,z,.075,5,.075);put(cyl,0x2a2927,x,y+.3,z,.15,.7,.15);put(box,period?0xffdb94:0x9a927c,x,y+5.05,z,.36,.55,.36);if(period)lamp(scene,x,y+5.05,z,0xffb663,2.4,[.37,.5,.37],box);put(cone,0x2a2927,x,y+5.48,z,.42,.36,.42)}
 let fy=height(12,-8);G.at(12,fy,-8,0);G.tube(0,-.5,0,3.6,3.6,1.15,LAY.ashlar,NATW[7],32);G.tube(0,.1,0,3.2,3.2,.35,LAY.flat,col(.02,.035,.04),32);G.tube(0,.4,0,.5,.4,2,LAY.ashlar,NATW[7],16);G.tube(0,2.3,0,.4,1.5,.4,LAY.ashlar,NATW[7],20);solidRot(12,-8,6.4,6.4,1.4,0)
 for(let [x,z,a,n] of [[5.6,104,.1,4],[-24,-52,.4,6],[60,-6,1.5,6],[-62,20,1.6,5],[62,52,.8,5]])sandbags(put,x+4,z,a,n);for(let [x,z] of [[-2,72],[1,71],[92,-20],[93,-9],[-34,-88],[-40,-96],[-100,8]])hedgehog(put,x,z)
 hulk(-22,16,1.1,18);hulk(52,-21,.3,11);hulk(-86,36,2.4,4)
@@ -3010,13 +3108,13 @@ for(let b of solids){let r=b.r??=hypot(b.w,b.d);if(abs(b.x-x)>r+R0||abs(b.z-z)>r
 for(let b of [me,...bots]){if(b===o||b.wait||hypot(b.x-x,b.z-z)>R0+5)continue;let m=mtv(T,tankRect(b,b.x,b.z));if(!m)continue;any=true
 let mo=ph(o)[0],mb=ph(b)[0]*(b.hp>0?1:1.6),share=b.net?1:mb/(mo+mb),q=m.nx*fx+m.nz*fz
 if(share<1&&k<2){let X=b.x-m.nx*m.p*(1-share),Z=b.z-m.nz*m.p*(1-share),t=tankRect(b,X,Z);if(abs(X)<L.lx&&abs(Z)<L.lz&&!solids.some(s=>abs(s.x-X)<12+s.w&&abs(s.z-Z)<12+s.w&&mtv(t,s))){b.x=X;b.z=Z;if(!(b.hp>0))pose(b)}else share=1}
-x+=m.nx*m.p*share*1.002;z+=m.nz*m.p*share*1.002;T.x=x;T.z=z;if(q*v<0){block=max(block,q*q*(mb/(mo+mb)));if(o.own&&abs(v)>5&&b.hp>0&&foe(o,b)&&!(o.ram>age)){o.ram=age+1.2;armorHit(center(b),.7);boomAt(center(b),.3);hurt(b,Math.round(abs(v)*mo*.12),o,'Taran')}}}
+x+=m.nx*m.p*share*1.002;z+=m.nz*m.p*share*1.002;T.x=x;T.z=z;if(q*v<0){block=max(block,q*q*(mb/(mo+mb)));ramHit(o,b,v,m.nx,m.nz)}}
 if(!any)break}
 x=clamp(x,-L.lx,L.lx);z=clamp(z,-L.lz,L.lz)
 let gx=x-o.x,gz=z-o.z,w=wx*wx+wz*wz;o.x=x;o.z=z;o.block=block
 return w<1e-9||(gx*wx+gz*wz)/w>.25}
 function drivetrain(k,turn,desired,dt){
-let [t,hp,vf,vr]=ph(me),m=t*1000,P=hp*735.5*.62,vF=vf/3.6,vR=vr/3.6,grip=level===2?.42:.68,steps=Math.ceil(dt*90),pt=clamp(hp/t/24,.7,1.12)
+let [t,hp,vf,vr]=ph(me),ds=pvp?1:DEV.spd;hp*=ds*ds;vf*=ds;vr*=ds;let m=t*1000,P=hp*735.5*.62,vF=vf/3.6,vR=vr/3.6,grip=(level===2?.42:.68)*ds,steps=Math.ceil(dt*90),pt=clamp(hp/ds/ds/t/24,.7,1.12)
 desired=desired>0?min(desired,vF):max(desired,-vR)
 for(let j=0;j<steps;j++){let h=dt/steps,av=abs(speed),sl=me.body.rotation.x,brake=k.Space||speed*desired<0,a=0
 if(brake)a=-Math.sign(speed)*min(6.2*grip/.68,av/h)
@@ -3024,7 +3122,7 @@ else if(desired&&av<abs(desired)-.02){let s=Math.sign(desired);a=s*min(9.81*grip
 else if(av>abs(desired))a=-Math.sign(speed)*min(desired?1.1:1.7,av/h)
 if(av>.15||(desired&&!brake))a-=9.81*sin(sl)
 speed+=a*h;if(!desired&&!brake&&abs(speed)<.12)speed=0;speed=clamp(speed,-vR-1,vF+2.5)
-let rate=turn*(speed<-.25?-1:1)*(.86-abs(speed)*.021)*pt*(k.Space?.3:1);me.turnRate+=(rate-me.turnRate)*(1-Math.exp(-h*(3.4*pt+1.2)))
+let rate=turn*(speed<-.25?-1:1)*max(.25,.86-abs(speed)*.021)*pt*(k.Space?.3:1);me.turnRate+=(rate-me.turnRate)*(1-Math.exp(-h*(3.4*pt+1.2)))
 let oa=me.a;me.a+=h*me.turnRate;me.lateral+=(speed*me.turnRate-me.lateral*grip*12)*h
 move(me,speed,h,me.lateral);if(me.block>.02){let v0=abs(speed);speed*=1-min(1,me.block*1.05);if(v0-abs(speed)>3.5){shake=max(shake,.16);boomAt(me.body.position,.16)}me.lateral*=.5;if(me.block>.7)cruise=0}}}
 // ===== BALISTYKA =====
@@ -3045,7 +3143,7 @@ if(o.own)shake=.163+(fleet[o.type].mm-105)*.007;cannon(o);muzzle(o,m,d)
 let s={p:m,v:d.clone().multiplyScalar(v),o,am,t:0,remote:!!remote,c:TRC[fleet[o.type].country]||0xff7a3a}
 if(pvp&&o.own)NET.send({t:'shot',p:p.toArray(),d:d.toArray(),am})
 if(b.distance<reach-.01)impact(s,b);else shells.push(s)}
-function shellStep(dt){for(let i=shells.length-1;i>=0;i--){let s=shells[i];s.t+=dt;s.v.y-=9.8*dt;let L=s.v.length()*dt,d=s.v.clone().normalize(),h=trace(s.p,d,s.o,L)
+function shellStep(dt){for(let i=shells.length-1;i>=0;i--){let s=shells[i];s.t+=dt;s.v.y-=9.8*dt*(pvp?1:DEV.grav);let L=s.v.length()*dt,d=s.v.clone().normalize(),h=trace(s.p,d,s.o,L)
 emit(2,s.p.clone().addScaledVector(d,min(L,h.distance)*.5),d.clone().multiplyScalar(.01),{s0:.045,l:max(.8,min(L,h.distance)*.55),life:.05,c:s.c,in:.001,r:0});emit(4,s.p,V(),{s0:.55,life:.045,c:s.c,a:.5,in:.001});if(s.am)emit(0,s.p,V(0,.1,0),{s0:.06,s1:.35,life:.7,c:0xb9b5aa,a:.25})
 if(h.distance<L-.002){shells.splice(i,1);impact(s,h);continue}
 s.p.addScaledVector(d,L);if(s.t>3||max(abs(s.p.x),abs(s.p.z))>380)shells.splice(i,1)}}
@@ -3065,7 +3163,21 @@ if(!b.own&&!pvp)dmg*=.55
 if(s.am===0&&q.inc<.36&&rand()<.8){dmg=0;msg='Rykoszet'}else if(s.am===1&&q.side===0&&rand()<.25){dmg*=.35;msg='Słabe przebicie'}
 hurt(b,Math.round(dmg),o,msg+['',', bok',', tył'][q.side])}
 if(he)for(let t of [me,...bots])if(t!==b&&t.hp>0&&foe(o,t)){let D=t.body.position.distanceTo(h.point);if(D<6)hurt(t,Math.round(base*.5*(1-D/7)),o,'Odłamki')}}
+// Taran: energia zderzenia z mas i prędkości względnej, podzielona odwrotnie do mas; pancerz w miejscu uderzenia pochłania część.
+const RUB=new WeakMap,velOf=o=>o.own?speed:o.net?o.buf?.at(-1)?.s[5]||0:o.velocity||0
+function ramArmor(o,nx,nz){let f=-sin(o.a)*nx-cos(o.a)*nz;return f>.7?[.75,24]:f<-.7?[1.2,6]:[1,12]}
+function ramDamage(o,b,v,nx,nz){let w=velOf(b),mo=ph(o)[0],mb=ph(b)[0],close=(v*sin(o.a)-w*sin(b.a))*nx+(v*cos(o.a)-w*cos(b.a))*nz
+if(close<3)return null;let E=.5*mo*mb/(mo+mb)*close*close*.17,part=(t,share,x,z)=>{let [k,a]=ramArmor(t,x,z);return Math.round(clamp(E*share*k-a,0,900))}
+return [part(o,mb/(mo+mb),-nx,-nz),part(b,mo/(mo+mb),nx,nz)]}
+function ramHit(o,b,v,nx,nz){if(!(o.hp>0&&b.hp>0)||!foe(o,b)||pvp&&!o.own)return
+let M=RUB.get(o)||new WeakMap,N=RUB.get(b)||new WeakMap,t=M.get(b);RUB.set(o,M);RUB.set(b,N);M.set(b,age);N.set(o,age);if(t!==undefined&&t<=age&&age-t<.5)return
+let d=ramDamage(o,b,v,nx,nz);if(!d||!(d[0]+d[1]))return
+if(pvp){NET.send({t:'ram',to:b.id,da:d[0],db:d[1]});return}
+if(DEV.god)d[o.own?0:1]=0;ramShow(o,b,...d);for(let [q,n] of [[o,d[0]],[b,d[1]]])if(n){q.hp=max(0,q.hp-n);if(q.own)red=.65;if(q.type===1&&q.hp&&!q.usedSmoke)smokeScreen(q);if(!q.hp)kill(q)}
+let e=o.own?b:o;if(!e.hp&&me.hp)tell('Cel zniszczony. Twoje straty −'+(o.own?d[0]:d[1]))}
+function ramShow(a,b,da,db){let p=center(a).lerp(center(b),.5);armorHit(p,.7);boomAt(p,.3);if(a!==me&&b!==me)return;let [own,foeD]=a===me?[da,db]:[db,da];shake=max(shake,.3);tell('Taran −'+foeD+'. Twoje straty −'+own)}
 function hurt(b,dmg,by,msg){
+if(!pvp){if(b.own&&DEV.god)return;if(by.own)dmg=Math.round(dmg*DEV.dmg)}
 if(pvp){if(by.own)tell(dmg?msg+' −'+dmg:msg);if(dmg)NET.send({t:'hit',to:b.id,dmg});return}
 if(b.own){if(dmg){red=.65;shake=.42}tell(dmg?'Trafienie −'+dmg:'Pancerz wytrzymał')}else tell(dmg?(b.hp>dmg?msg+' −'+dmg:'Cel zniszczony'):msg)
 if(!dmg)return;b.hp=max(0,b.hp-dmg);if(b.type===1&&b.hp&&!b.usedSmoke)smokeScreen(b);if(!b.hp)kill(b)}
@@ -3111,9 +3223,14 @@ if(m.t==='type'){if(ROSTER.includes(m.type))p.type=m.type;this.cast({t:'pl',a:th
 if(!pvp)return
 if(m.t==='s'){p.s=m.s;if(id!==1)this.apply({t:'s',id,s:m.s});return}
 if(m.t==='shot'){let q={...m,id};this.cast(q,id);if(id!==1)this.apply(q);return}
-if(m.t==='hit'){let b=this.players.get(m.to);if(!b||!(b.hp>0)||this.over||(this.teams&&b.team===p.team))return;b.hp=max(0,b.hp-clamp(+m.dmg||0,0,900));let q={t:'hp',id:b.id,hp:b.hp,by:id};this.cast(q);this.apply(q)
-if(!b.hp){p.k++;b.d++;let q={t:'kill',id:b.id,by:id,a:this.pub()};this.cast(q);this.apply(q);setTimeout(()=>{if(pvp&&this.players.has(b.id)&&!this.over)this.spawn(b)},5000)
-let sc=this.teams?[0,1].map(t=>[...this.players.values()].filter(q=>q.team===t).reduce((s,q)=>s+q.k,0)):[p.k];if(max(...sc)>=this.cfg.limit)this.finish()}}},
+if(m.t==='hit'){let b=this.players.get(m.to);if(!this.canHit(p,b))return;this.harm(b,p,m.dmg);if(!b.hp){this.down(b,p);this.score()}return}
+if(m.t==='ram'){let b=this.players.get(m.to),n=performance.now();if(!this.canHit(p,b)||!(p.hp>0))return;let k=min(p.id,b.id)+'-'+max(p.id,b.id);if(n-(this.rams[k]||-1e4)<700)return;this.rams[k]=n
+let da=clamp(+m.da||0,0,900),db=clamp(+m.db||0,0,900);if(!(da+db))return;let q={t:'ram',a:p.id,b:b.id,da,db};this.cast(q);this.apply(q);if(db)this.harm(b,p,db,1);if(da)this.harm(p,b,da,1)
+let x=!b.hp,y=!p.hp;if(x)this.down(b,p);if(y)this.down(p,b);if(x||y)this.score()}},
+rams:{},canHit(p,b){return b&&b!==p&&b.hp>0&&!this.over&&!(this.teams&&b.team===p.team)},
+harm(b,p,dmg,ram){b.hp=max(0,b.hp-clamp(+dmg||0,0,900));let q={t:'hp',id:b.id,hp:b.hp,by:p.id,ram};this.cast(q);this.apply(q)},
+down(b,p){p.k++;b.d++;let q={t:'kill',id:b.id,by:p.id,a:this.pub()};this.cast(q);this.apply(q);setTimeout(()=>{if(pvp&&this.players.has(b.id)&&!this.over)this.spawn(b)},5000)},
+score(){let l=[...this.players.values()],sc=this.teams?[0,1].map(t=>l.filter(q=>q.team===t).reduce((s,q)=>s+q.k,0)):l.map(q=>q.k);if(max(...sc)>=this.cfg.limit)this.finish()},
 spot(team){let L=LV[level],best,bs=-1;for(let i=0;i<300;i++){let x=range(-L.lx+10,L.lx-10),z=range(-L.lz+10,L.lz-10);if(this.teams)z=(team?-1:1)*range(L.lz*.66,L.lz-8);if(solids.some(s=>hitBlock({...s,w:s.w+2.5,d:s.d+2.5},x,z)))continue;if(level>2&&rdist(x,z)>1)continue
 let m=200;for(let q of this.players.values())if(q.s&&q.hp>0)m=min(m,hypot(q.s[0]-x,q.s[1]-z)*(this.teams&&q.team===team?6:1));m+=Math.random()*20;if(m<7)continue;if(m>bs){bs=m;best=[x,z]}if(this.teams&&i>40)break}return best||L.spawn},
 spawn(p){let [x,z]=this.spot(p.team);p.hp=1000;p.s=[x,z,0,0,0,0];let q={t:'spawn',id:p.id,x,z,a:atan2(x,z),type:p.type};this.cast(q);this.apply(q)},
@@ -3124,7 +3241,7 @@ unit(id){return id===this.id?me:bots.find(b=>b.id===id)},
 sync(a){for(let q of a){let p=this.players.get(q.id);p?Object.assign(p,this.host?{}:q):this.players.set(q.id,{...q})}for(let id of [...this.players.keys()])if(!a.some(q=>q.id===id))this.players.delete(id)},
 apply(m){ // wspólne dla hosta i klientów
 if(m.t==='pl'){if(!this.host)this.sync(m.a);this.ui();return}
-if(m.t==='start'){if(!this.host)this.sync(m.a);this.cfg=m.cfg;this.left=m.left;this.teams=m.cfg.mode==='team';this.over=false;pvp=true;period=m.cfg.period;shells=[];loadLevel(m.cfg.level);me.id=this.id;me.team=this.players.get(this.id)?.team;me.hp=0;me.body.visible=false;me.wait=true;mode='pvp';$('mp').hidden=true;$('menu').style.display='none';$('endbox').hidden=true;sysHide();playing=true;this.feed=[];this.last=0;clearInput();sound();lockMouse();return}
+if(m.t==='start'){if(!this.host)this.sync(m.a);this.cfg=m.cfg;this.left=m.left;this.teams=m.cfg.mode==='team';this.over=false;devReset();pvp=true;period=m.cfg.period;shells=[];loadLevel(m.cfg.level);me.id=this.id;me.team=this.players.get(this.id)?.team;me.hp=0;me.body.visible=false;me.wait=true;mode='pvp';$('mp').hidden=true;$('menu').style.display='none';$('endbox').hidden=true;sysHide();playing=true;this.feed=[];this.last=0;clearInput();sound();lockMouse();return}
 if(m.t==='bye'){let b=this.unit(m.id),p=this.players.get(m.id);if(p)this.say(RAW+p.nick+' '+tr('wyszedł'));this.players.delete(m.id);if(b&&b!==me)drop(b);this.ui();return}
 if(!pvp)return
 if(m.t==='st'){let n=performance.now();for(let [id,s] of m.a)if(id!==this.id)this.push(id,s,n);this.left=m.left;return}
@@ -3133,7 +3250,8 @@ if(m.t==='spawn'){let p=this.players.get(m.id);if(!p)return;p.hp=1000;p.type=m.t
 if(m.id===this.id){if(selected!==m.type||me.type!==m.type)preview(m.type);me.x=m.x;me.z=m.z;me.a=me.u=m.a;yaw=m.a;pitch=-.05;speed=cruise=0;dropLock();scope=false;me.wait=false;me.max=1000;revive(me);me.hp=1000;me.ammo=0;me.cd=1.5}
 else{let b=this.unit(m.id);if(b&&b.type!==m.type){drop(b);b=null}if(!b){b=tank(m.x,m.z,false,false,m.type);b.id=m.id;b.net=true;bots.push(b);motorAdd(b)}b.x=m.x;b.z=m.z;b.a=b.u=m.a;b.nick=p.nick;b.team=p.team;b.max=b.hp=1000;b.buf=[];revive(b)}return}
 if(m.t==='shot'){let b=this.unit(m.id);if(b&&b!==me&&b.hp)shoot(b,m);return}
-if(m.t==='hp'){let b=this.unit(m.id),p=this.players.get(m.id);if(p)p.hp=m.hp;if(!b)return;if(b===me){let q=me.hp-m.hp;red=.65;shake=.42;tell('Trafienie −'+q)}b.hp=max(m.hp,m.hp?0:.001);return}
+if(m.t==='ram'){let a=this.unit(m.a),b=this.unit(m.b);if(a&&b)ramShow(a,b,m.da,m.db);return}
+if(m.t==='hp'){let b=this.unit(m.id),p=this.players.get(m.id);if(p)p.hp=m.hp;if(!b)return;if(b===me){let q=me.hp-m.hp;red=.65;if(!m.ram){shake=.42;tell('Trafienie −'+q)}}b.hp=max(m.hp,m.hp?0:.001);return}
 if(m.t==='kill'){if(!this.host)this.sync(m.a);let b=this.unit(m.id),k=this.players.get(m.by),v=this.players.get(m.id);if(b){kill(b);if(b===me){me.back=5;scope=false;speed=cruise=0;dropLock()}}this.say(RAW+(k?.nick||'?')+' '+tr('zniszczył')+' '+(v?.nick||'?'));if(m.by===this.id)tell(RAW+tr('Zniszczony')+': '+(v?.nick||''));return}
 if(m.t==='end'){if(!this.host)this.sync(m.a);this.over=true;sysHide();playing=false;hush();freeMouse();c.clearRect(0,0,W,H);this.board()}},
 push(id,s,n){let b=this.unit(id);if(!b||!s)return;(b.buf||=[]).push({n,s});if(b.buf.length>12)b.buf.shift()},
@@ -3178,7 +3296,7 @@ function drive(dt){
 if(me.wait)me.cd=1
 clouds=clouds.filter(f=>f.end>age);aps=max(0,aps-dt);flashLamp.intensity*=Math.exp(-dt*(flashLamp.intensity>2000?5:17));age+=dt;timer-=dt;shake=max(0,shake-dt);red=max(0,red-dt)
 let k=keys,turn=(+!!k.KeyA)-(+!!k.KeyD),desired=k.Space?0:k.KeyW?99:k.KeyS?-99:cruise*5.5
-let dead=pvp&&pvpStep(dt);if(!playing)return;if(dead){k={};speed=0}else{let ox=me.x,oz=me.z;drivetrain(k,turn,desired,dt);me.vx=(me.x-ox)/dt;me.vz=(me.z-oz)/dt}
+if(DEV.cam&&!pvp){k={};turn=desired=0}let dead=pvp&&pvpStep(dt);if(!playing)return;if(dead){k={};speed=0}else{let ox=me.x,oz=me.z;drivetrain(k,turn,desired,dt);me.vx=(me.x-ox)/dt;me.vz=(me.z-oz)/dt}
 for(let o of [me,...bots]){
 let wasLoading=o.cd>0;o.cd=max(0,o.cd-dt);if(o.own&&wasLoading&&!o.cd)readyClick();o.recoil=max(0,o.recoil-dt*1.6)
 if(o.hp)pose(o)
@@ -3205,7 +3323,7 @@ me.u+=clamp(diff(target-me.u),-dt*1.12,dt*1.12);me.p=clamp(atan2(delta.y,hypot(d
 if(me.hp)pose(me);aimHit=trace(center(me),dir(me.u,me.p),me)
 if(fire&&!me.cd&&me.hp>0&&!me.wait)shoot(me)
 for(let o of bots){
-if(!o.hp)continue;if(o.net){NET.move(o,dt);continue}
+if(!o.hp)continue;if(o.net){NET.move(o,dt);continue}if(DEV.freeze&&!pvp){pose(o);continue}
 let r=dist(o,me),a=bearing(o,me),seen=r<118&&visible(o,me)
 if(seen)o.alert=true
 if(!o.alert&&r>85)continue
@@ -3217,14 +3335,15 @@ o.a+=clamp(diff(a+steer-o.a),-dt*.65,dt*.65)
 o.stuck=(o.stuck||0)-dt
 o.sp=clamp((o.sp||0)+1.6*dt,0,min(7,ph(o)[2]/3.6*.4));if(!move(o,o.sp,dt)){o.stuck=2.4;o.sp=.6}}
 pose(o)
-if(seen&&!o.cd&&abs(diff(a-o.u))<.035)shoot(o)}
+if(seen&&!o.cd&&abs(diff(a-o.u))<.035&&!(DEV.hold&&!pvp))shoot(o)}
 for(let o of [me,...bots])if(o.hp)suspend(o,dt)
 shellStep(dt);fxStep(dt)
 mixEngines()
 if(!pvp){capture=!bots.some(o=>o.hp)&&dist(me,goal)<12?capture+dt:0
-if(!me.hp)pause('lost');else if(capture>=3)pause('win')}
+if(!me.hp)pause('lost');else if(capture>=3&&!DEV.noend)pause('win')}
 }
 function viewCam(){
+if(DEV.cam&&!pvp&&DV.pos){camera.position.copy(DV.pos);camera.rotation.set(pitch,yaw,0,'YXZ');camera.fov=58;camera.updateProjectionMatrix();camera.updateMatrixWorld();me.body.visible=true;return}
 let p=center(me);if(!scope)p.y+=2.4
 let back=dir(yaw,pitch).negate(),l=scope?0:zoom
 if(l)l=max(.3,trace(p,back,me,l).distance-.38)
@@ -3242,8 +3361,10 @@ const seen=o=>{let n=performance.now();if(!(o.vn>n)){o.vn=n+120+Math.random()*60
 function hud(){
 let x=W/2,y=H/2,count=bots.filter(o=>o.hp).length
 c.clearRect(0,0,W,H);c.lineWidth=2
+if(!pvp&&DEV.stat){let q=renderer.info,[rc,rt]=DV.rc||[0,0];[`x ${me.x.toFixed(1)}   z ${me.z.toFixed(1)}   ${(me.a*57.3).toFixed(0)}°`,`v ${speed.toFixed(1)} m/s   ${bots.filter(b=>b.hp>0).length}/${bots.length}`,`draw ${rc}   tri ${(rt/1e6).toFixed(2)}M   geo ${q.memory.geometries}`].forEach((t,i)=>label(RAW+t,W-14,36+i*18,12,dim,'right'))}
+if(!pvp&&DEV.nohud)return
 let grad=c.createRadialGradient(x,y,H*.29,x,y,scope?H*.59:W*.67);grad.addColorStop(0,'transparent');grad.addColorStop(1,red>0?'rgba(210,24,0,'+red+')':scope?'#000':'#11182277');rect(0,0,W,H,grad)
-for(let o of bots)if(o.hp&&seen(o)){
+for(let o of bots)if(o.hp&&(DEV.esp&&!pvp||seen(o))){
 let p=screen(center(o).add(V(0,2.25,0)))
 if(!p.ok)continue
 label(RAW+(o.nick||fleet[o.type].name)+'  '+Math.round(dist(me,o))+' m',p.x,min(p.y-16,abs(p.x-x)<74&&abs(p.y-y)<50?y-57:p.y-16),13,lock===o?gold:white)
@@ -3280,7 +3401,7 @@ for(let o of solids){c.save();c.translate(o.x*f,o.z*f);if(o.rot)c.rotate(Math.at
 for(let j=-2;j<=2;j++){rect(-m/2,j*m/6,m,1,'#ffffff22');rect(j*m/6,-m/2,1,m,'#ffffff22')}
 if(!pvp){circle(goal.x*f,goal.z*f,12*f,'#161510');circle(goal.x*f,goal.z*f,12*f+1,gold)
 label('⚑',goal.x*f,goal.z*f+4,15,gold)}
-for(let o of bots)if(o.hp&&!obscured(me,o)&&(!pvp||!foe(me,o)||seen(o))){circle(o.x*f,o.z*f,7,"#230d09",true);circle(o.x*f,o.z*f,5,foe(me,o)?hot:'#7fb4ff',true)}
+for(let o of bots)if(o.hp&&(DEV.esp&&!pvp||!obscured(me,o))&&(!pvp||!foe(me,o)||seen(o))){circle(o.x*f,o.z*f,7,"#230d09",true);circle(o.x*f,o.z*f,5,foe(me,o)?hot:'#7fb4ff',true)}
 c.translate(me.x*f,me.z*f);circle(0,0,10,"#082921",true);c.rotate(-yaw);c.beginPath();c.moveTo(0,0);c.lineTo(-27,-60);c.lineTo(27,-60);c.fillStyle='#fffdba44';c.fill()
 c.rotate(yaw-me.a);c.beginPath();c.moveTo(0,-9);c.lineTo(6,6);c.lineTo(-6,6);c.fillStyle=green;c.fill();c.restore()
 }
@@ -3372,6 +3493,8 @@ if(e.code==='Escape'&&window.desk)askQuit()
 if(e.code==='Enter'&&!e.repeat&&e.target.tagName!=='BUTTON')play();return}
 if(e.code==='Tab'||e.code==='Space')e.preventDefault()
 if(e.altKey||e.metaKey)return
+if(devKey(e))return
+if(DEV.cam&&!pvp&&['ShiftLeft','ShiftRight','KeyC','KeyR'].includes(e.code)){keys[e.code]=true;return}
 keys[e.code]=true
 if(e.repeat)return
 switch(e.code){
@@ -3399,6 +3522,85 @@ if(lock){let n=performance.now();if(n-pullT>250)pull=0;pullT=n;pull+=hypot(e.mov
 let sensitivity=(scope?.000039*zoom:.0023)*SET.sens/100
 yaw-=e.movementX*sensitivity;pitch=clamp(pitch-e.movementY*sensitivity*(SET.inv?-1:1),-.57,.32)}
 onwheel=e=>{if(inspection){rangeCam=clamp(rangeCam+Math.sign(e.deltaY)*.53,4.8,19);return}if(!live())return;zoom=clamp(zoom+Math.sign(e.deltaY)*1.6,6,26)}
+
+// ===== STATUS NA DISCORDZIE =====
+// Application ID z discord.com/developers/applications (numer publiczny). Pusty = status wyłączony.
+const DISCORD_ID=''
+let dcKey='',dcAt=0
+function presence(){let d={id:DISCORD_ID},tank=fleet[(playing||mode==='pause')&&me?me.type:selected].name
+let place=()=>tr(missions[level][0])+', '+tr(['Dzień','Wieczór','Noc'][period]).toLowerCase()
+if(pvp){d.details='Multiplayer: '+place();d.size=NET.players.size}
+else if(NET.on){d.details=tr('W pokoju multiplayer');d.size=NET.players.size}
+else if(playing||mode==='pause')d.details=tr('Kampania')+': '+place()
+else d.details=tr('W menu')
+d.state=tank
+let k=pvp?'pvp':NET.on?'room':playing||mode==='pause'?'c'+level:'menu';if(k!==dcKey){dcKey=k;dcAt=Date.now()}
+d.start=dcAt;return d}
+if(window.desk?.presence&&DISCORD_ID)setInterval(()=>desk.presence(presence()),2000)
+
+// ===== MENU DEWELOPERSKIE (F4, tylko kampania) =====
+const DEV0={god:false,load:false,aps:false,dmg:1,spd:1,freeze:false,hold:false,esp:false,noend:false,time:1,grav:1,cam:false,nohud:false,stat:false},DEV={...DEV0}
+const DV={open:false,tab:0,path:[],i:0,sig:'',pos:null,col:0}
+const DCOL=[['Różowy','#ff2d9b'],['Bursztynowy','#d9ae49'],['Zielony','#5fbf6a'],['Niebieski','#4a9bff']]
+try{DV.col=clamp(+localStorage.getItem('zs-dev')||0,0,3)}catch{}
+function devReset(){Object.assign(DEV,DEV0);DV.open=false;DV.path=[];DV.i=0;devDraw()}
+function devSpot(x,z,o){ // najbliższe wolne miejsce wokół punktu
+let L=LV[level];for(let r=0;r<40;r+=2)for(let n=r?12:1,j=0;j<n;j++){let X=clamp(x+r*sin(j/n*6.283),-L.lx+4,L.lx-4),Z=clamp(z+r*cos(j/n*6.283),-L.lz+4,L.lz-4)
+if(solids.some(s=>hitBlock({...s,w:s.w+1.5,d:s.d+1.5},X,Z))||[me,...bots].some(b=>b!==o&&hypot(b.x-X,b.z-Z)<8))continue;return [X,Z]}return null}
+function devMove(o,x,z){let s=devSpot(x,z,o);if(!s){tell('Brak wolnego miejsca');return}o.x=o.lastX=s[0];o.z=o.lastZ=s[1];o.tp=null;if(o===me){speed=cruise=0;me.lateral=0;DEV.cam=false}pose(o)}
+function devBot(type,x,z,a,hp){let b=tank(x,z,false,false,type);b.a=b.u=b.lastA=a;if(hp)b.hp=min(hp,b.max);bots.push(b);motorAdd(b);pose(b);return b}
+function devSpawn(type){let f=dir(yaw),s=devSpot(me.x+f.x*35,me.z+f.z*35);if(!s){tell('Brak wolnego miejsca');return}devBot(type,...s,yaw+PI);tell(RAW+tr('Dodano')+': '+fleet[type].name)}
+function devStart(){playing=true;$('menu').style.display='none';clearInput();sound()}
+function devPeriod(p){let m={x:me.x,z:me.z,a:me.a,u:me.u,hp:me.hp,ammo:me.ammo},Y=yaw,Q=pitch,l=bots.filter(b=>b.hp>0).map(b=>[b.type,b.x,b.z,b.a,b.hp,b.boss,b.max]);period=p;loadLevel(level);for(let b of [...bots])drop(b)
+for(let [t,x,z,a,h,boss,mx] of l){let b=devBot(t,x,z,a);b.boss=boss;b.max=mx;b.hp=h}Object.assign(me,m,{lastX:m.x,lastZ:m.z,lastA:m.a});pose(me);yaw=Y;pitch=Q;Array.from($('time').children).forEach((el,i)=>el.classList.toggle('active',p===i));devStart()}
+function devLevel(i){loadLevel(i);devStart()}
+const alive=()=>bots.filter(b=>b.hp>0)
+const tg=(n,k,h)=>({n,h,get:()=>DEV[k],set:v=>{DEV[k]=v}}),nm=(n,k,min_,max_,st,h)=>({n,h,num:1,get:()=>DEV[k],step:d=>DEV[k]=Math.round(clamp(DEV[k]+d*st,min_,max_)*100)/100})
+const go=(n,fn,h)=>({n,fn,h}),sub_=(n,list,h)=>({n,h,list})
+const DMENU=[
+['Czołg',()=>[tg('Nieśmiertelność','god','Pociski i taranowanie nie odbierają ci punktów.'),tg('Szybkie przeładowanie','load','Działo strzela kilka razy na sekundę.'),tg('APS zawsze gotowy','aps','Działa tylko w M1A2 Abrams.'),
+nm('Mnożnik obrażeń','dmg',1,10,1,'Zwiększa obrażenia twoich pocisków.'),nm('Mnożnik prędkości','spd',1,5,.5,'Zwiększa moc, przyczepność i prędkość maksymalną.'),go('Napraw czołg',()=>{me.hp=1000;me.usedSmoke=false;tell('Czołg naprawiony')},'Przywraca pełne punkty wytrzymałości.'),
+sub_('Zmień czołg',()=>ROSTER.map(t=>({n:fleet[t].name,raw:1,on:()=>me.type===t,fn:()=>{preview(t);me.cd=0;sound()}})),'Podmienia twój czołg bez restartu misji.'),
+sub_('Teleport',()=>[go('Do celownika',()=>devMove(me,aim.point.x,aim.point.z)),go('Do flagi',()=>devMove(me,goal.x,goal.z)),go('Na start misji',()=>devMove(me,...LV[level].spawn))],'Przenosi czołg w najbliższe wolne miejsce.')]],
+['Przeciwnicy',()=>[tg('Zatrzymaj','freeze','Przeciwnicy stoją i nie celują.'),tg('Wstrzymaj ogień','hold','Przeciwnicy jeżdżą, ale nie strzelają.'),tg('Pokaż przez ściany','esp','Oznacza wszystkich na ekranie i na mapie.'),
+sub_('Dodaj przeciwnika',()=>ROSTER.map(t=>({n:fleet[t].name,raw:1,fn:()=>devSpawn(t)})),'Stawia czołg 35 m przed tobą.'),
+sub_('Lista przeciwników',()=>alive().map((b,j)=>({n:j+1+'. '+fleet[b.type].name,raw:1,val:()=>b.hp+'',list:()=>!(b.hp>0)?[]:[go('Teleportuj się do niego',()=>devMove(me,b.x,b.z)),go('Przyciągnij do siebie',()=>{let f=dir(yaw);devMove(b,me.x+f.x*25,me.z+f.z*25)}),go('Napraw',()=>{b.hp=b.max}),go('Zniszcz',()=>kill(b)),go('Usuń',()=>drop(b))]})),'Działania na wybranym czołgu.'),
+go('Zniszcz wszystkich',()=>alive().forEach(kill)),go('Usuń wszystkich',()=>[...bots].forEach(drop),'Usuwa też wraki.')]],
+['Misja',()=>[tg('Nie kończ misji','noend','Misja trwa mimo zajęcia punktu.'),sub_('Mapa',()=>missions.map(([n],i)=>({n,on:()=>level===i,fn:()=>devLevel(i)})),'Wczytuje mapę i od razu zaczyna misję.'),
+sub_('Pora dnia',()=>['Dzień','Wieczór','Noc'].map((n,i)=>({n,on:()=>period===i,fn:()=>devPeriod(i)})),'Zostawia czołgi na miejscach, usuwa wraki.'),go('Zacznij od nowa',()=>devLevel(level)),go('Wygraj misję',()=>pause('win'))]],
+['Świat',()=>[nm('Tempo czasu','time',.1,3,.1,'1 to normalna prędkość gry.'),nm('Grawitacja pocisków','grav',0,3,.25,'0 oznacza lot po linii prostej.')]],
+['Kamera',()=>[tg('Wolna kamera','cam','WASD: lot, Spacja i C: góra i dół, Shift: szybciej.'),tg('Ukryj interfejs','nohud','Przydatne do zrzutów ekranu.'),tg('Dane techniczne','stat','Pozycja, prędkość i liczba rysowań.')]],
+['Menu',()=>[sub_('Kolor',()=>DCOL.map(([n],i)=>({n,on:()=>DV.col===i,fn:()=>{DV.col=i;try{localStorage.setItem('zs-dev',i)}catch{}}}))),go('Wyłącz wszystkie opcje',()=>{Object.assign(DEV,DEV0);tell('Opcje wyłączone')})]]]
+function devList(){let l=DMENU[DV.tab][1]();for(let p of DV.path){let e=l[p.i];if(!e?.list||e.n!==p.n){DV.path=[];DV.i=0;return DMENU[DV.tab][1]()}l=e.list()}DV.i=clamp(DV.i,0,max(0,l.length-1));return l}
+function devKey(e){
+if(e.code==='F4'){e.preventDefault();if(e.repeat)return true;if(pvp){tell('Menu deweloperskie działa tylko w kampanii');return true}DV.open=!DV.open;return true}
+if(!DV.open||pvp)return false
+let k={ArrowUp:'u',Numpad8:'u',ArrowDown:'d',Numpad2:'d',ArrowLeft:'l',Numpad4:'l',ArrowRight:'r',Numpad6:'r',Enter:'e',Numpad5:'e',NumpadEnter:'e',Backspace:'b',Numpad0:'b',PageUp:'pu',Numpad9:'pu',PageDown:'pd',Numpad3:'pd'}[e.code];if(!k)return false
+e.preventDefault();let l=devList(),n=l.length,it=l[DV.i]
+let enter=()=>{DV.path.push({i:DV.i,n:it.n});DV.i=0},back=()=>{DV.i=DV.path.pop().i},tab=d=>{DV.tab=(DV.tab+d+DMENU.length)%DMENU.length;DV.path=[];DV.i=0}
+if(k==='u')DV.i=(DV.i-1+n)%(n||1);else if(k==='d')DV.i=(DV.i+1)%(n||1)
+else if(k==='pu'||k==='pd'){if(!e.repeat)tab(k==='pu'?-1:1)}
+else if(k==='b'){if(e.repeat)return true;DV.path.length?back():DV.open=false}
+else if(k==='l'||k==='r'){let d=k==='r'?1:-1;if(it?.num)it.step(d);else if(!e.repeat){if(d<0&&DV.path.length)back();else if(d>0&&it?.list)enter();else if(!DV.path.length)tab(d)}}
+else if(it&&!e.repeat){if(it.list)enter();else if(it.set)it.set(!it.get());else if(it.fn)it.fn()}
+return true}
+function devStep(dt){ // dt rzeczywiste, przed drive()
+if(DEV.god&&me.hp>0)me.hp=max(me.hp,1);if(DEV.load)me.cd=min(me.cd,.15);if(DEV.aps)aps=0
+if(DEV.cam){DV.pos||=camera.position.clone();cruise=0;scope=false;let k=keys,v=(k.ShiftLeft||k.ShiftRight?60:18)*dt,f=dir(yaw,pitch),s=dir(yaw-PI/2);DV.pos.addScaledVector(f,v*((+!!k.KeyW)-(+!!k.KeyS))).addScaledVector(s,v*((+!!k.KeyD)-(+!!k.KeyA)));DV.pos.y+=v*((+!!k.Space)-(+!!k.KeyC))
+DV.pos.x=clamp(DV.pos.x,-260,260);DV.pos.z=clamp(DV.pos.z,-260,260);DV.pos.y=clamp(DV.pos.y,height(DV.pos.x,DV.pos.z)+.6,160)}else DV.pos=null}
+function devDraw(){
+let ri=renderer.info,st=DEV.stat&&!pvp;if(st&&!ri.autoReset)DV.rc=[ri.render.calls,ri.render.triangles];ri.autoReset=!st;if(st)ri.reset()
+let el=$('dev'),show=DV.open&&live()&&!pvp;if(el.hidden===show)el.hidden=!show;if(!show){DV.sig='';return}
+let l=devList(),rows=11,top=clamp(DV.i-5,0,max(0,l.length-rows)),it=l[DV.i]
+let val=e=>e.set?(e.get()?'on':'off'):e.num?'‹ '+e.get()+' ›':e.on?(e.on()?'•':''):e.val?e.val()+'  ›':e.list?'›':''
+let sig=[lang,DV.tab,DV.i,DV.col,DV.path.map(p=>p.n).join('/'),...l.map(e=>e.n+val(e))].join('|');if(sig===DV.sig)return;DV.sig=sig
+let mk=(t,c,x)=>{let d=document.createElement(t);if(c)d.className=c;if(x!==undefined)d.textContent=x;return d}
+el.style.setProperty('--dc',DCOL[DV.col][1]);let hd=mk('div','dh'),b=mk('b','',[DMENU[DV.tab][0],...DV.path.map(p=>p.n)].at(-1)),bd=mk('div','db'),tb=mk('div','dt'),ls=mk('div','dl')
+hd.append(b,mk('span','raw',l.length?DV.i+1+'/'+l.length:''));DMENU.forEach(([n],i)=>tb.append(mk('div',i===DV.tab?'on':'',n)))
+l.slice(top,top+rows).forEach((e,j)=>{let r=mk('div',top+j===DV.i?'on':''),v=val(e);r.append(mk('span',e.raw?'raw':'',e.n),e.set?mk('i',v):mk('em','raw',v));ls.append(r)})
+if(!l.length)ls.append(mk('div','','Brak przeciwników'))
+bd.append(tb,ls);el.replaceChildren(hd,bd,mk('div','df',it?.h||'Strzałki: wybór, Enter: użyj, Backspace: wstecz'))}
+
 let last=0,show=0,spin=0
 function preview(i){
 hush();selected=show=i;let g=models[i]??=buildTank(i)
@@ -3430,12 +3632,12 @@ $('clearSample').onclick=()=>{custom.delete(selected);hush();statusSample()}
 $('menu').onmousemove=e=>{if(mode==='intro'&&e.target.tagName!=='BUTTON'){if(e.buttons===1){spin+=e.movementX*.009;orbit=clamp(orbit+e.movementY*.006,-.065,1.48)}if(e.buttons===2)focusY=clamp(focusY+e.movementY*.01,.36,3.46)}}
 function frame(now){
 let dt=min(.08,(now-last)/1000);last=now
-mouseStep(now);if(playing){drive(dt);if(playing)hud()
+mouseStep(now);if(playing){if(pvp)drive(dt);else{devStep(dt);drive(dt*DEV.time)}if(playing)hud()
 }
 else if(inspection)garageCamera();else if(mode==='intro'){fxStep(dt);for(let m of spinners)m.rotation.z+=dt*.32;
 let a=spin+.85+.1*sin(now*.00026),p=center(me);me.body.visible=true
 camera.position.copy(p).add(V(sin(a)*13,1.45,-cos(a)*13));camera.fov=43;camera.updateProjectionMatrix();camera.lookAt(p.add(V(2.94*cos(a),-.95,2.94*sin(a))))}
-sunFollow();if(paired)drawPair();else drawWorld(now);adapt(now);requestAnimationFrame(frame)}
+devDraw();sunFollow();if(paired)drawPair();else drawWorld(now);adapt(now);requestAnimationFrame(frame)}
 function forest(){
 let clear=(x,z,m)=>abs(x-road(z))<m||abs(z+27+sin(x*.04)*6)<m||solids.some(o=>abs(o.x-x)<o.w+3.5&&abs(o.z-z)<o.d+3.5)||missions[level][4].some(([a,b])=>hypot(a-x,b-z)<11)||hypot(x,z-115)<17||hypot(x,z+120)<14
 let snow=level===2,kinds=snow?['pineA','pineA','pineB','pineB','pineA']:level===1?['aspA','ashA','aspB','oakA','pineB']:['pineA','pineB','oakA','oakB','aspA','aspB','ashA'],green=()=>new T.Color(range(.75,1.1),range(.68,.88),range(.55,.8)),aut=()=>rand()<.4?new T.Color(range(1.5,2.6),range(.72,1.),range(.25,.45)):green()
