@@ -1,5 +1,5 @@
 import re,sys,io,hashlib,json,os
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));V='2.7.0'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));V='2.8.0'
 rd=lambda p:io.open(os.path.join(R,p),encoding='utf-8',newline='').read()
 s=rd('before/index.html')
 def sub(a,b,n=1):
@@ -48,7 +48,7 @@ sub("try{c.canvas.requestPointerLock()?.catch(()=>tell('Przytrzymaj środkowy pr
 sub("$('pback').onclick=()=>{$('pvpm').hidden=true;lockMouse()};$('pleave').onclick=()=>NET.leave()\n","")
 sub("if(window.desk){$('quit').hidden=false;$('quit').onclick=()=>desk.quit()}\n","")
 sub("$('go').onclick=play;$('reset').onclick=()=>{loadLevel(level);play()}","$('go').onclick=play")
-cut("function pause(type='pause')","let last=0,show=0,spin=0",rd('tools/app.js')+'\n'+rd('tools/presence.js')+'\n'+rd('tools/dev.js')+'\n'+rd('tools/cars.js')+'\n'+rd('tools/rideworld.js')+'\n'+rd('tools/ride.js')+'\n'+rd('tools/koth.js')+'\n'+rd('tools/mod.js')+'\n'+rd('tools/phys.js')+'\n'+rd('tools/carsnd.js')+'\n'+rd('tools/nfs.js')+'\n'+rd('tools/cockpit.js')+'\n'+rd('tools/music.js')+'\n'+rd('tools/coop.js')+'\n'+'\n'+rd('tools/destr.js')+'\n'+rd('tools/war.js')+'\n'+rd('tools/start.js'))
+cut("function pause(type='pause')","let last=0,show=0,spin=0",rd('tools/app.js')+'\n'+rd('tools/presence.js')+'\n'+rd('tools/dev.js')+'\n'+rd('tools/cars.js')+'\n'+rd('tools/rideworld.js')+'\n'+rd('tools/ride.js')+'\n'+rd('tools/koth.js')+'\n'+rd('tools/mod.js')+'\n'+rd('tools/phys.js')+'\n'+rd('tools/carsnd.js')+'\n'+rd('tools/nfs.js')+'\n'+rd('tools/cockpit.js')+'\n'+rd('tools/music.js')+'\n'+rd('tools/coop.js')+'\n'+'\n'+rd('tools/geomap.js')+'\n'+rd('tools/destr.js')+'\n'+rd('tools/war.js')+'\n'+rd('tools/start.js'))
 sub("if(playing){drive(dt);if(playing)hud()\n","mouseStep(now);if(playing){drive(dt);if(playing)hud()\n")
 sub("if(lock){\nif(!visible(me,lock)){lock=null;tell('UTRACONO CEL')}","if(lock&&(!(lock.hp>0)||!bots.includes(lock)||!(me.hp>0)||me.wait))dropLock()\nif(lock){\nif(!visible(me,lock)){dropLock();tell('Cel zniknął z widoku')}")
 sub("if(b===me){me.back=5;scope=false;speed=0}","if(b===me){me.back=5;scope=false;speed=cruise=0;dropLock()}")
@@ -112,7 +112,7 @@ sub("on?'#ffb449e0':bg","on?'#ecebe4':bg");sub("on?'#14181a':'#b8bcb4'","on?'#3c
 sub("c.shadowColor='#080a09'","c.shadowColor=/^#(17|3c)/.test(col)?'transparent':'#080a09'")
 sub("H-29,9,","H-28,10,")
 sub("if(timer>0)label(msg,x,y-83,17,gold)","if(timer>0)label(msg,x,y-83,17,white)\nif(lock)label('Cel namierzony. Porusz myszą albo kliknij prawym, żeby go puścić',x,y+80,13,dim)\nelse if(freeT&&performance.now()-freeT>900)label('Kliknij, żeby przejąć mysz',x,y+80,14,gold)")
-exec(rd('tools/ram.py'));exec(rd('tools/devhook.py'));exec(rd('tools/update.py'));exec(rd('tools/ridehook.py'));exec(rd('tools/kothhook.py'));exec(rd('tools/coophook.py'));exec(rd('tools/nfshook.py'));exec(rd('tools/gfx.py'));exec(rd('tools/warhook.py'))
+exec(rd('tools/ram.py'));exec(rd('tools/devhook.py'));exec(rd('tools/update.py'));exec(rd('tools/ridehook.py'));exec(rd('tools/kothhook.py'));exec(rd('tools/coophook.py'));exec(rd('tools/nfshook.py'));exec(rd('tools/gfx.py'));exec(rd('tools/warhook.py'));exec(rd('tools/geohook.py'))
 io.open(os.path.join(R,'game/index.html'),'w',encoding='utf-8',newline='').write(s)
 b=s.encode('utf-8');print(len(b))
 os.makedirs(os.path.join(R,'github'),exist_ok=True)

@@ -1,9 +1,9 @@
 // ===== JAZDA SWOBODNA: miasto, obwodnica i drogi =====
-const RW=2000;HK[5]=6
+let RW=2000;HK[5]=6
 LOOK[5]={cover:.36,fog:[.0006,.02,.00016]}
 missions[5]=['Jazda swobodna','Miasto, obwodnica i kręta droga przez las. Policja reaguje na szybką jazdę obok radiowozu.',0xffe2b9,0x748c42,[]]
 function crom(p,closed,step=9){let n=p.length,o=[],at=i=>closed?p[(i+n)%n]:p[clamp(i,0,n-1)];for(let i=0;i<(closed?n:n-1);i++){let a=at(i-1),b=at(i),c=at(i+1),d=at(i+2),L=hypot(c[0]-b[0],c[1]-b[1]),m=max(1,Math.round(L/step));for(let k=0;k<m;k++){let t=k/m,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);o.push([f(0),f(1)])}}if(!closed)o.push([...p[n-1]]);else o.push([...o[0]]);return o}
-const RR=(()=>{let R=[],ring=crom([[-820,-300],[-800,250],[-640,640],[-250,800],[300,790],[700,680],[830,300],[790,-150],[820,-480],[600,-760],[150,-820],[-350,-780],[-680,-640]],true,10),snap=(x,z)=>{let b=ring[0],m=1e9;for(let q of ring){let d=hypot(q[0]-x,q[1]-z);if(d<m){m=d;b=q}}return [...b]}
+let RR=(()=>{let R=[],ring=crom([[-820,-300],[-800,250],[-640,640],[-250,800],[300,790],[700,680],[830,300],[790,-150],[820,-480],[600,-760],[150,-820],[-350,-780],[-680,-640]],true,10),snap=(x,z)=>{let b=ring[0],m=1e9;for(let q of ring){let d=hypot(q[0]-x,q[1]-z);if(d<m){m=d;b=q}}return [...b]}
 let grid=[-225,-135,-45,45,135,225],seq=Array.from({length:31},(_,i)=>-225+i*15);for(let g of grid){R.push({w:6,k:1,p:seq.map(t=>[g,t])});R.push({w:6,k:1,p:seq.map(t=>[t,g])})}
 let S=(w,k,...p)=>{let q=crom(p,false,9);R.push({w,k,p:q});return q}
 S(4.6,2,[225,45],[300,46],[430,80],[640,20],snap(812,50));let west=S(4.6,2,[-225,-45],[-300,-46],[-430,-30],[-620,-140],snap(-815,-150))
@@ -13,18 +13,18 @@ S(4,2,[...mid],[-475,60],[-405,150],[-520,235],[-400,320],[-530,405],[-440,500],
 S(4.6,2,[225,-135],[300,-150],[352,-250],[400,-330]);S(4.6,2,[400,-330],[520,-350],[650,-430],snap(815,-440))
 R.push({w:9.5,k:0,p:ring});return R})()
 LV[5]={lx:960,lz:960,spawn:[0,0],goal:[0,0],roads:RR}
-const PADX=[330,470,-385,-275] // plac: x0,x1,z0,z1
-const NODES=[],RKEY=new Map
+let PADX=[330,470,-385,-275] // plac: x0,x1,z0,z1
+let NODES=[];const RKEY=new Map
 {let id=(x,z)=>{let k=Math.round(x/3)+','+Math.round(z/3);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){let i=RKEY.get(Math.round(x/3)+a+','+(Math.round(z/3)+b));if(i!==undefined&&hypot(NODES[i].x-x,NODES[i].z-z)<3)return i}RKEY.set(k,NODES.length);NODES.push({x,z,e:[],w:0,k:0});return NODES.length-1}
 for(let r of RR){let q=-1;for(let [x,z] of r.p){let i=id(x,z);NODES[i].w=max(NODES[i].w,r.w);NODES[i].k=r.k;if(q>=0&&q!==i&&!NODES[q].e.some(e=>e[0]===i)){let L=hypot(NODES[q].x-x,NODES[q].z-z);NODES[q].e.push([i,L]);NODES[i].e.push([q,L])}q=i}}
 for(let n of NODES)n.j=n.e.length>2}
-const JN=NODES.filter(n=>n.j)
+let JN=NODES.filter(n=>n.j)
 let surfMap=null
 function rideBake(){if(surfMap)return;surfMap=new Uint8Array(1e6);let set=(x,z,v)=>{let i=(x+1000)/2|0,j=(z+1000)/2|0;if(i>=0&&j>=0&&i<1000&&j<1000)surfMap[j*1000+i]=v}
 for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)for(let x=-39;x<=39;x+=1)for(let z=-39;z<=39;z+=1)set(i*90+x,j*90+z,2)
 for(let r of RR)for(let i=1;i<r.p.length;i++){let [a,b]=r.p[i-1],[c,d]=r.p[i],L=hypot(c-a,d-b)||1,nx=-(d-b)/L,nz=(c-a)/L;for(let s=0;s<=L;s+=1)for(let t=-r.w;t<=r.w;t+=1)set(a+(c-a)*s/L+nx*t,b+(d-b)*s/L+nz*t,1)}
 for(let x=PADX[0];x<PADX[1];x++)for(let z=PADX[2];z<PADX[3];z++)set(x,z,1)}
-const rideSurf=(x,z)=>{let i=(x+1000)/2|0,j=(z+1000)/2|0;return i<0||j<0||i>999||j>999?0:surfMap[j*1000+i]}
+const rideSurf=(x,z)=>{if(GEO)return geoSurf(x,z);let i=(x+1000)/2|0,j=(z+1000)/2|0;return i<0||j<0||i>999||j>999?0:surfMap[j*1000+i]}
 const rideY=(x,z)=>height(x,z)+[0,.05,.15][rideSurf(x,z)]
 let SG=new Map;const sgk=(x,z)=>Math.floor(x/32)*1000+Math.floor(z/32)
 function sgAdd(b){let r=hypot(b.w,b.d);for(let i=Math.floor((b.x-r)/32);i<=Math.floor((b.x+r)/32);i++)for(let j=Math.floor((b.z-r)/32);j<=Math.floor((b.z+r)/32);j++){let k=i*1000+j,l=SG.get(k);l?l.push(b):SG.set(k,[b])}}

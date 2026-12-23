@@ -13,3 +13,7 @@ for r,_,fs in os.walk('dist/Steel-Path'):
 z.close();os.replace('Steel-Path-Windows.zip.new','Steel-Path-Windows.zip');print('zip',os.path.getsize('Steel-Path-Windows.zip')>>20,'MB')
 P
 grep -o '"version": *"[^"]*"' $G/resources/app/package.json; ls $G/resources/app/mods
+# strona do pobierania (GAMESCLAUDE/Strona): nowa wersja jest tam od razu widoczna, zostaje jedna poprzednia
+W=/c/Users/craso/Desktop/GAMESCLAUDE/Strona/pliki
+if [ -d "$W" ]; then V=$(grep -o '"version": *"[^"]*"' game/package.json | grep -o '[0-9][0-9.]*'); cp Steel-Path-Windows.zip "$W/nowa.tmp" && mv -f "$W/nowa.tmp" "$W/Steel-Path-$V.zip" && echo "strona: $V"
+ls "$W" | grep -E '^Steel-Path-[0-9.]+\.zip$' | sort -V | head -n -2 | while read f; do rm -f "$W/$f"; done; fi

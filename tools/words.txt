@@ -362,3 +362,13 @@ Ciszej i głośniej|Quieter and louder|Leiser und lauter
 Graj lub pauza|Play or pause|Wiedergabe oder Pause
 Poprzedni i następny|Previous and next|Vorheriger und nächster
 Odtwarzacz|Player|Player
+Miasto i obwodnica|City and ring road|Stadt und Ringstraße
+Rynek i stare miasto|Market square and old town|Marktplatz und Altstadt
+Pętla przez obwodnicę|Bypass loop|Runde über die Umgehungsstraße
+Sprint nad zbiornikiem|Reservoir sprint|Sprint am Rückhaltebecken
+Przez las na południe|South through the forest|Durch den Wald nach Süden
+Runda przez centrum|Town centre circuit|Runde durchs Zentrum
+Pętla do klasztoru Baldegg|Baldegg convent loop|Runde zum Kloster Baldegg
+Podjazd na Lindenberg|Lindenberg hill climb|Bergfahrt am Lindenberg
+Zjazd Luzernstrasse|Luzernstrasse descent|Abfahrt Luzernstrasse
+Auto wyciągnięte z wody|Car pulled out of the water|Auto aus dem Wasser gezogen
