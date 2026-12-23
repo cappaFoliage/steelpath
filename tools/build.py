@@ -1,5 +1,5 @@
 import re,sys,io,hashlib,json,os
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));V='2.8.0'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));V='2.9.0'
 rd=lambda p:io.open(os.path.join(R,p),encoding='utf-8',newline='').read()
 s=rd('before/index.html')
 def sub(a,b,n=1):
@@ -112,7 +112,7 @@ sub("on?'#ffb449e0':bg","on?'#ecebe4':bg");sub("on?'#14181a':'#b8bcb4'","on?'#3c
 sub("c.shadowColor='#080a09'","c.shadowColor=/^#(17|3c)/.test(col)?'transparent':'#080a09'")
 sub("H-29,9,","H-28,10,")
 sub("if(timer>0)label(msg,x,y-83,17,gold)","if(timer>0)label(msg,x,y-83,17,white)\nif(lock)label('Cel namierzony. Porusz myszą albo kliknij prawym, żeby go puścić',x,y+80,13,dim)\nelse if(freeT&&performance.now()-freeT>900)label('Kliknij, żeby przejąć mysz',x,y+80,14,gold)")
-exec(rd('tools/ram.py'));exec(rd('tools/devhook.py'));exec(rd('tools/update.py'));exec(rd('tools/ridehook.py'));exec(rd('tools/kothhook.py'));exec(rd('tools/coophook.py'));exec(rd('tools/nfshook.py'));exec(rd('tools/gfx.py'));exec(rd('tools/warhook.py'));exec(rd('tools/geohook.py'))
+exec(rd('tools/ram.py'));exec(rd('tools/devhook.py'));exec(rd('tools/update.py'));exec(rd('tools/ridehook.py'));exec(rd('tools/kothhook.py'));exec(rd('tools/coophook.py'));exec(rd('tools/nfshook.py'));exec(rd('tools/gfx.py'));exec(rd('tools/warhook.py'));exec(rd('tools/geohook.py'));exec(rd('tools/maphook.py'))
 io.open(os.path.join(R,'game/index.html'),'w',encoding='utf-8',newline='').write(s)
 b=s.encode('utf-8');print(len(b))
 os.makedirs(os.path.join(R,'github'),exist_ok=True)

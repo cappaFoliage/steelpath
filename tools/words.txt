@@ -372,3 +372,16 @@ Pętla do klasztoru Baldegg|Baldegg convent loop|Runde zum Kloster Baldegg
 Podjazd na Lindenberg|Lindenberg hill climb|Bergfahrt am Lindenberg
 Zjazd Luzernstrasse|Luzernstrasse descent|Abfahrt Luzernstrasse
 Auto wyciągnięte z wody|Car pulled out of the water|Auto aus dem Wasser gezogen
+Zmień tryb gry|Change game mode|Spielmodus wechseln
+Wyjść do wyboru trybu?|Leave to the mode menu?|Zur Moduswahl wechseln?
+Wybór trybu|Mode menu|Moduswahl
+Śródmieście nowego miasta. Oczyść ulice z 6 wozów i zajmij skrzyżowanie na północy.|Downtown. Clear 6 tanks from the streets and take the crossroads in the north.|Innenstadt. Räume 6 Panzer aus den Straßen und nimm die Kreuzung im Norden ein.
+Jedź ulicą od południa. Rozbij 6 wozów i zajmij rynek w Dobrodzieniu.|Drive in from the south. Destroy 6 tanks and take the market square in Dobrodzień.|Rücke von Süden vor. Zerstöre 6 Panzer und nimm den Marktplatz von Dobrodzień ein.
+Zjedź od północy. Rozbij 6 wozów i zajmij centrum Hochdorfu.|Drive in from the north. Destroy 6 tanks and take the centre of Hochdorf.|Rücke von Norden vor. Zerstöre 6 Panzer und nimm das Zentrum von Hochdorf ein.
+Przez wieś na wschód|East through the village|Durchs Dorf nach Osten
+Szosa północ-południe|North-south road|Landstraße Nord-Süd
+Pętla wokół grodu|Loop around the town|Runde um die Stadt
+Przez rynek|Across the market square|Über den Marktplatz
+Polna szosa|Field road|Feldstraße
+Do cegielni|To the brickworks|Zur Ziegelei
+Paliwa|Fuel|Tankstelle

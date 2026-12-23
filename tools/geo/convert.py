@@ -111,7 +111,42 @@ def ring(p,e=.3):
     k=max(range(len(p)),key=lambda i:math.dist(p[0],p[i]));return simp(p[:k+1],e)[:-1]+simp(p[k:]+[p[0]],e)[:-1]
 # ---- drogi
 CL={'motorway':(5,2),'trunk':(4.6,2),'primary':(4.2,2),'secondary':(3.9,2),'tertiary':(3.5,2),'unclassified':(3,2),'residential':(3,1),'living_street':(2.8,1),'pedestrian':(3,5),'service':(2.2,3),'track':(1.7,4),'footway':(.9,5),'path':(.7,6),'cycleway':(1.2,5),'primary_link':(3,2),'secondary_link':(3,2),'tertiary_link':(3,2),'steps':(.8,5)}
-raw=[];rail=[];BR=[]
+WST={};raw=[];rail=[];BR=[];SWK=[];TAG=[]
+# prawdziwe szerokości jezdni: Polska z BDOT10k (atrybut szerNawierzchni), Szwajcaria z klas swissTLM3D
+RWID={int(k):v for k,v in json.load(open(D+'/width.json')).items()} if not HO else {}
+class Seg:   # odcinki w siatce 40 m
+    def __init__(s):s.m={}
+    def add(s,a,b,v):
+        L=math.dist(a,b)
+        if L<.05:return
+        q=(a,b,L,v)
+        for k in {(int((a[0]+(b[0]-a[0])*i/8)//40),int((a[1]+(b[1]-a[1])*i/8)//40)) for i in range(9)}:s.m.setdefault(k,[]).append(q)
+    def near(s,x,z,R):
+        i=int(x//40);j=int(z//40);o={}
+        for I in(-1,0,1):
+            for J in(-1,0,1):
+                for q in s.m.get((i+I,j+J),()):
+                    a,b,L,v=q;ux,uz=(b[0]-a[0])/L,(b[1]-a[1])/L;t=(x-a[0])*ux+(z-a[1])*uz
+                    if -1<t<L+1:
+                        d=(x-a[0])*-uz+(z-a[1])*ux
+                        if abs(d)<R:o[id(q)]=(abs(d),d,ux,uz,v)
+        return sorted(o.values(),key=lambda q:q[0])
+TLM=Seg()
+if HO:
+    for o,G_ in json.load(open(D+'/tlm.json')):
+        if o in(8,20,9,10,11):
+            for l in G_:
+                q=[(c[0]-E0,-(c[1]-N0)) for c in l]
+                for a,b in zip(q,q[1:]):TLM.add(a,b,{8:11,20:9.2,9:7.2,10:5.2,11:3.5}[o])
+def real(i,p,h):
+    if not HO:return RWID.get(i) or {'tertiary':6.6,'secondary':7,'residential':5.3,'unclassified':5}.get(h,0)
+    v=[]
+    for a,b in zip(p,p[1:]):
+        L=math.dist(a,b)
+        for t in(.2,.5,.8):
+            for d,_,ux,uz,w in TLM.near(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,5):
+                if abs(ux*(b[0]-a[0])+uz*(b[1]-a[1]))>.85*L:v+=[w]*max(1,int(L/8));break
+    return sorted(v)[len(v)//2] if v else 0
 for e in EL:
     t=e.get('tags',{});
     if e['type']!='way' or not e.get('geometry'):continue
@@ -126,6 +161,12 @@ for e in EL:
     if h=='track' and t.get('surface') in('grass','ground','dirt'):k=6
     if h in('footway','path') and t.get('surface') in('ground','dirt','grass','unpaved'):k=6
     p=pts(e['geometry'])
+    if HO and t.get('footway')=='sidewalk':SWK.append(p);continue
+    if k<5:
+        rw=real(e['id'],p,h);w0=w
+        if k<3:w=round(max(w,rw/2)+.25,2);TAG.append((p,{q:v for q,v in t.items() if q.startswith('sidewalk')}))
+        else:w=round(max(w,min(rw/2,3.5)),2)
+        WST.setdefault((h,k),[]).append((rw,w*2))
     if t.get('bridge') and k<5:BR.append(p)
     cur=[]
     for q in p+[None]:
@@ -136,7 +177,6 @@ for e in EL:
 # krótkie, wąskie dojazdy osiedlowe z nazwą też należą do sieci
 for r in raw:
     if r['k']==3 and r['n']:r['g']=1;r['k']=1;r['w']=2.7
-def key(q):return q
 def merge(R):
     ch=True
     while ch:
@@ -393,6 +433,126 @@ for e in EL:
 say('buildings',len(BLD),'cat/roof',sorted(stat.items()))
 for b in BLD:
     if b['c']==5 or b['hi']>16:print('   high',b['id'],b['t'].get('name'),b['t'].get('building'),'A',round(b['A']),'hi',round(b['hi'],1),'md',round(b['md'],1),[round(v) for v in b['ctr']],round(b['W']),round(b['D']))
+# budynek wchodzący w poszerzoną jezdnię odsunięty o brakujący kawałek
+NS=Seg();mv=0
+for r in net:
+    for a,b in zip(r['p'],r['p'][1:]):NS.add(a,b,r['w'])
+for b in BLD:
+    if b['c'] in(5,6):continue
+    X=Z=0
+    for _ in range(3):
+        best=(0,)
+        P_=b['p'];Q_=[]
+        for i in range(len(P_)):
+            a,c=P_[i-1],P_[i];n=max(1,int(math.dist(a,c)/3));Q_+=[(a[0]+(c[0]-a[0])*k/n+X,a[1]+(c[1]-a[1])*k/n+Z) for k in range(n)]
+        for x,z in Q_:
+            for d,sd,ux,uz,w in NS.near(x,z,8):
+                if w+.6-d>best[0]:best=(w+.6-d,(-uz if sd>0 else uz),(ux if sd>0 else -ux))
+        if best[0]<.05:break
+        X+=best[1]*best[0];Z+=best[2]*best[0]
+    m=math.hypot(X,Z)
+    if m<.1 or m>3.2:continue
+    mv+=1;b['p']=[(x+X,z+Z) for x,z in b['p']];b['ctr']=(b['ctr'][0]+X,b['ctr'][1]+Z)
+    for q in b.get('parts') or b['rc']:q[0]+=round(X*10);q[1]+=round(Z*10)
+MK=bytearray(v&~2 for v in MK)
+for b in BLD:fill(b['p'],2)
+say('moved buildings',mv,'widths',{k:(len(v),sorted(a for a,_ in v)[len(v)//2],round(sum(c for _,c in v)/len(v),1)) for k,v in WST.items()})
+# ---- chodniki: szerokość po każdej stronie jezdni w każdym punkcie sieci
+if not HO:
+    TL=[[open(f'{D}/sharp/p{I}{J}.bmp','rb').read() for J in range(4)] for I in range(4)]
+    def px(x,z):
+        u=int((x+HW)*4);v=int((z+HW)*4)
+        if not(0<=u<10800 and 0<=v<10800):return None
+        b=TL[3-v//2700][u//2700];k=54+(2699-v%2700)*8100+(u%2700)*3;return b[k+2],b[k+1],b[k]
+else:px=lambda x,z:rgb(x,z)
+def pav(x,z):   # 1 utwardzone, 0 zieleń lub ziemia, None nie widać
+    if chm(x,z)>2.2:return None
+    c=px(x,z)
+    if not c:return 0
+    r,g,b=c;s=r+g+b+1
+    return 0 if (2*g-r-b)/s>.035 or (r-b)/s>.115 else 1
+SG_=Seg();TS=Seg()
+for i,p in enumerate(SWK):
+    for a,b in zip(p,p[1:]):SG_.add(a,b,i)
+for p,t in TAG:
+    for a,b in zip(p,p[1:]):TS.add(a,b,t)
+BN={}
+for b in BLD:
+    if b['c']<4:
+        for i in range(-2,3):
+            for j in range(-2,3):BN[(int(b['ctr'][0]//20)+i,int(b['ctr'][1]//20)+j)]=1
+WK=[];stw=[0,0,0]
+for r in net:
+    p=r['p'];n=len(p);res=[[0]*n,[0]*n]
+    for i in range(n):
+        a,b=p[max(0,i-1)],p[min(n-1,i+1)];L=math.dist(a,b) or 1;ux,uz=(b[0]-a[0])/L,(b[1]-a[1])/L;x,z=p[i]
+        for q,s in((0,-1),(1,1)):
+            nx,nz=-uz*s,ux*s;flag=0;wd=0
+            if HO:
+                for d,sd,vx,vz,t in TS.near(x,z,1.5)[:1]:
+                    side='right' if s*(1 if ux*vx+uz*vz>0 else -1)>0 else 'left'
+                    if t.get('sidewalk') in('both',side) or t.get('sidewalk:both')=='yes' or t.get('sidewalk:'+side)=='yes':flag=2.
+                for d,sd,vx,vz,k in SG_.near(x,z,r['w']+5):
+                    if abs(ux*vx+uz*vz)<.8:continue
+                    sg=sd*(1 if ux*vx+uz*vz>0 else -1)*-1   # po której stronie drogi leży linia chodnika
+                    if sg*s>0 and d>r['w']-1:flag=max(1.8,min(2.6,(d-r['w'])*2 if d>r['w'] else 2));break
+            elif (int(x//20),int(z//20)) not in BN and not r['n']:continue
+            if HO and not flag:continue
+            e=.35;ok=0
+            while e<3.6:
+                S=[pav(x+ux*t+nx*(r['w']+e),z+uz*t+nz*(r['w']+e)) for t in(-4,-2.6,-1.3,0,1.3,2.6,4)];K=[v for v in S if v is not None]
+                bd=sum(at(x+ux*t+nx*(r['w']+e),z+uz*t+nz*(r['w']+e))&2>0 for t in(-3,0,3))
+                if bd>1 or (len(K)>2 and sum(K)<len(K)*.55):break
+                ok=e;e+=.4
+            if HO:wd=max(flag,min(3.4,ok)) if ok>.7 or flag else 0
+            else:wd=min(3.4,ok+.2) if ok>=1.0 else 0
+            if not HO and wd and (int(x//20),int(z//20)) not in BN:wd=0
+            res[q][i]=wd
+    for q in(0,1):
+        R_=res[q]
+        if not HO:   # pojedyncze dziury i pojedyncze trafienia to wjazdy i cienie, nie chodnik
+            c=[1 if v else 0 for v in R_];m=[int(sum(c[max(0,i-2):i+3])*2>=len(c[max(0,i-2):i+3])+1) for i in range(n)];g=sorted(v for v in R_ if v);md=g[len(g)//2] if g else 0
+            R_=[(R_[i] or md) if m[i] else 0 for i in range(n)]
+        R_=[round((R_[max(0,i-1)]+R_[i]*2+R_[min(n-1,i+1)])/4 if R_[max(0,i-1)] and R_[min(n-1,i+1)] else v,1) if (v:=R_[i]) else 0 for i in range(n)]
+        res[q]=R_;stw[0]+=sum(math.dist(p[i],p[i+1]) for i in range(n-1) if R_[i] and R_[i+1])
+    for i in range(n):WK+=[round(res[0][i]*10),round(res[1][i]*10)]
+_k=0
+for r in net:   # żeby drzewa z modelu koron nie stały na środku chodnika
+    p=r['p']
+    for i in range(len(p)-1):
+        for q,s in((0,-1),(1,1)):
+            w=min(WK[_k+i*2+q],WK[_k+i*2+2+q])/10
+            if w:
+                L=math.dist(p[i],p[i+1]) or 1;nx,nz=-(p[i+1][1]-p[i][1])/L*s,(p[i+1][0]-p[i][0])/L*s
+                for e in(.6,1.2):paint([(a+nx*(r['w']+e),b+nz*(r['w']+e)) for a,b in(p[i],p[i+1])],.4,16)
+    _k+=len(p)*2
+# osobne chodniki, których nie zastąpił pas przy jezdni
+for l in SWK:
+    cur=[]
+    for a,b in zip(l,l[1:]):
+        k=max(1,int(math.dist(a,b)/6))
+        for i in range(k):
+            x=a[0]+(b[0]-a[0])*i/k;z=a[1]+(b[1]-a[1])*i/k;far=max(abs(x),abs(z))<LIM and not any(d<w+5 for d,_,ux,uz,w in NS.near(x,z,11) if abs(ux*(b[0]-a[0])+uz*(b[1]-a[1]))>.8*math.dist(a,b)) and not(at(x,z)&3)
+            if far:cur.append((round(x,1),round(z,1)))
+            else:
+                if len(cur)>2:oth.append(dict(p=cur,w=1.1,k=5,o=0,n='',g=0));stw[1]+=1
+                cur=[]
+    if len(cur)>2:oth.append(dict(p=cur,w=1.1,k=5,o=0,n='',g=0));stw[1]+=1
+say('pavement km',round(stw[0]/1000,1),'separate',stw[1])
+# ---- stacje paliw
+FU=[]
+for e in EL:
+    t=e.get('tags',{})
+    if t.get('amenity')!='fuel':continue
+    if e['type']=='node':q=loc(e['lat'],e['lon'])
+    else:
+        R_=rings(e)
+        if not R_:continue
+        q=(sum(a[0] for a in R_[0])/len(R_[0]),sum(a[1] for a in R_[0])/len(R_[0]))
+    if max(map(abs,q))>LIM-40 or any(math.dist(q,f[:2])<45 for f in FU):continue
+    ca=[b for b in BLD if b['c']==6 and math.dist(b['ctr'],q)<45 and b['A']>35];ca.sort(key=lambda b:math.dist(b['ctr'],q))
+    FU.append([round(q[0],1),round(q[1],1),t.get('brand') or t.get('name') or '',*( [round(ca[0]['ctr'][0],1),round(ca[0]['ctr'][1],1),round(ca[0]['ang'],3),round(ca[0]['W'],1),round(ca[0]['D'],1)] if ca else [])])
+say('fuel',FU)
 # ---- drzewa z modelu koron
 TR=[];st=2;n=WS//st;CH=array.array('f',(max(0,chm(i*st-HW+1,j*st-HW+1)) for j in range(n) for i in range(n)));say('chm');cand=[]
 for j in range(2,n-2):
@@ -402,7 +562,7 @@ for j in range(2,n-2):
         if h<2.4 or h>45:continue
         if h<CH[r+i-1] or h<CH[r+i+1] or h<CH[r+i-n] or h<CH[r+i+n] or h<CH[r+i-n-1] or h<CH[r+i+n+1] or h<CH[r+i-n+1] or h<CH[r+i+n-1]:continue
         x,z=i*st-HW+1,j*st-HW+1
-        if any(at(x+a,z+b)&7 for a,b in((0,0),(1.4,0),(-1.4,0),(0,1.4),(0,-1.4))):continue
+        if any(at(x+a,z+b)&23 for a,b in((0,0),(1.4,0),(-1.4,0),(0,1.4),(0,-1.4))):continue
         cand.append((h,x+random.uniform(-.7,.7),z+random.uniform(-.7,.7)))
 cand.sort(reverse=True);occ={};MX=15000 if HO else 13000;FOR=[]
 for e in EL:
@@ -520,7 +680,7 @@ t4=[]
 for x,z,h,k in TR:t4+=[dm(x),dm(z),dm(h)*16+k if dm(h)*16<32000 else 31984+k]
 poi=[[dm(x),dm(z),{k:t[k] for k in('name','amenity','historic','tourism','shop','natural','man_made','railway','highway','emergency','leisure') if k in t}] for (x,z),t in POI if max(abs(x),abs(z))<LIM and (t.get('historic') or t.get('amenity') in('fountain','fuel','shelter') or t.get('highway') in('bus_stop','crossing','street_lamp') or t.get('railway')=='level_crossing' or t.get('tourism') in('artwork','attraction') or t.get('man_made'))]
 out=dict(ws=WS,gn=GN,base=BASE,h=enc(H),nb=len(BLD),names=names,road=lines([((r['k'],dm(r['w']),r['o'],ni.get(r['n'],-1)),r['p']) for r in net]),ex=lines([((r['k'],dm(r['w'])),r['p']) for r in oth]),
- rail=lines([((0,),s) for s in ([q for q in p if max(map(abs,q))<LIM] for p in rail) if len(s)>1]),wat=lines([((round((l-BASE)*100),),p) for p,l,_,_ in WAT]),str=lines([((dm(w),),simp(p,.4)) for p,w in STR]),land=lines([((k,),p) for k,p in LND]),fen=lines([((k,),p) for k,p in FEN]),b=I16(B),bn=bn,tr=I16(t4),poi=poi)
+ rail=lines([((0,),s) for s in ([q for q in p if max(map(abs,q))<LIM] for p in rail) if len(s)>1]),wat=lines([((round((l-BASE)*100),),p) for p,l,_,_ in WAT]),str=lines([((dm(w),),simp(p,.4)) for p,w in STR]),land=lines([((k,),p) for k,p in LND]),fen=lines([((k,),p) for k,p in FEN]),b=I16(B),bn=bn,tr=I16(t4),poi=poi,wk=I16(WK),fuel=FU)
 json.dump(out,open(f'{OUT}/{who}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 say('saved',os.path.getsize(f'{OUT}/{who}.json'),{k:len(v) for k,v in out.items() if isinstance(v,str)})
 for r in rail[:0]:pass
