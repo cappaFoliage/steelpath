@@ -33,5 +33,5 @@ w=lambda p,t:io.open(os.path.join(R,'game',p),'w',encoding='utf-8',newline='').w
 w('main.js',s)
 p=io.open(SRC+r'\preload.js',encoding='utf-8',newline='').read();a="restart:()=>ipcRenderer.send('restart')";assert p.count(a)==1
 w('preload.js',p.replace(a,a+",mod:n=>ipcRenderer.invoke('mod',n),display:d=>ipcRenderer.send('display',d),getDisplay:()=>ipcRenderer.invoke('display-get'),presence:d=>ipcRenderer.send('presence',d),onDisplay:f=>ipcRenderer.on('display',(e,m)=>f(m))"))
-w('package.json','{"name":"steel-path","productName":"Steel Path","version":"2.6.0","shell":"2.5.0","main":"main.js"}\n')
-w('update.json','{"repo":"cappaFoliage/steelpath"}\n')
+w('package.json','{"name":"steel-path","productName":"Steel Path","version":"2.6.1","shell":"2.5.0","main":"main.js"}\n')
+w('update.json','{"drive":"1rp1pTdAgaliKALoB0rmFMwAaCOGrsENu"}\n')
