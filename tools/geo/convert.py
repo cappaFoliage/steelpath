@@ -413,16 +413,17 @@ for e in EL:
                 left-=a
                 if left<tot*.06:break
             if left>tot*.25:roof=0
-            if c==6:roof=0
+            if c==6 or t.get('name') in ('Dom Kultury','Brauiturm'):roof=0   # płaskie dachy ze zdjęć
         d10=lambda v:max(-32768,min(32767,round(v*10)))
         rc=[r,g,b];rec=dict(c=c,col=rc,id=e['id'],t=t,A=A,p=p,W=W,D=Dp,hi=hi,md=md,ctr=((u0+u1)/2*ux-(v0+v1)/2*uz,(u0+u1)/2*uz+(v0+v1)/2*ux),ang=math.atan2(uz,ux))
         if roof:
             rec['parts']=[]
             for k,(a,b_,cc,dd) in enumerate(parts):
-                q=[s[2] for s in S if a<=s[0]<=b_ and cc<=s[1]<=dd] or [md];q.sort();n=len(q);rh=min(14,q[int(n*.95)])
+                q=[s[2] for s in S if a<=s[0]<=b_ and cc<=s[1]<=dd] or [md];q.sort();n=len(q);rh=q[int(n*.95)]
                 w,dp=b_-a,dd-cc;axx=ax
                 if k and max(w,dp)>1.25*min(w,dp):axx=0 if w>dp else 1
-                span=dp if axx==0 else w;ev=max(2.1,q[int(n*.08)]) if n>8 else max(2.1,rh-span*.3)
+                span=dp if axx==0 else w;rh=min(rh,q[n//2]+span*.33+.6,30 if c!=5 else 22)   # kalenica z pomiaru; korony drzew nad dachem jej nie podnoszą
+                ev=max(2.1,q[int(n*.08)]) if n>8 else max(2.1,rh-span*.3)
                 pitch=max(gu,gv);rise=min(rh-2,max(.12*span,min(span*.62,pitch*span/2*1.05)));ev=max(2.1,rh-rise) if rise>.7 else ev;rh=max(rh,ev+.6)
                 u,v=(a+b_)/2,(cc+dd)/2;an=math.atan2(uz,ux);L,Q=(w,dp)
                 if axx:an+=math.pi/2;L,Q=dp,w
@@ -610,6 +611,9 @@ for e in EL:
 say('land',len(LND),'fences',len(FEN))
 # ---- kolor podłoża: piksele budynków, drzew i jezdni zastąpione kolorem otoczenia
 TW=bytearray((WS//10)**2);tn=WS//10   # przy domach liczy się tylko zieleń, nie kostka i dachy sąsiadów
+def lvl(b):   # prawdziwa liczba kondygnacji z mapy (0 = nieznana)
+    try:return max(0,min(30,round(float(b['t'].get('building:levels',0)))))
+    except ValueError:return 0
 for b in BLD:
     if b['c']<5:
         for i in range(-3,4):
@@ -671,10 +675,10 @@ for i,b in enumerate(BLD):
             if t.get('name') and ('shop' in t or t.get('amenity') in('restaurant','bank','fuel','pharmacy','cafe','post_office','fast_food','townhall','police','fire_station','library','pub') or t.get('tourism') in('hotel',)) and math.dist((x,z),b['ctr'])<40 and inside(b['p'],x,z):nm=t['name'];b['t']={**t,**b['t']};break
     if nm:bn[i]=[nm,b['t'].get('shop') or b['t'].get('amenity') or b['t'].get('tourism') or b['t'].get('building')]
     if b.get('parts'):
-        B+=[b['c'],pk,-len(b['parts'])]
+        B+=[b['c']|lvl(b)<<4,pk,-len(b['parts'])]
         for q in b['parts']:B+=q
     else:
-        B+=[b['c'],pk,len(b['p']),dm(b['h'])]+P(b['p'])+[len(b['rc'])]
+        B+=[b['c']|lvl(b)<<4,pk,len(b['p']),dm(b['h'])]+P(b['p'])+[len(b['rc'])]
         for q in b['rc']:B+=q
 t4=[]
 for x,z,h,k in TR:t4+=[dm(x),dm(z),dm(h)*16+k if dm(h)*16<32000 else 31984+k]
