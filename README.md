@@ -1,9 +1,9 @@
-# Steel Path 2.9.0
+# Steel Path 2.10.0
 
-Gra 3D na Windows: czołgi (kampania, Król wzgórza, multiplayer) i auta (jazda swobodna, wyścigi, policja) na ośmiu mapach, wszystkie w obu trybach, w tym Dobrodzień i Hochdorf LU.
+Gra 3D na Windows: czołgi (kampania, Król wzgórza, multiplayer) i auta (jazda swobodna, wyścigi, policja) na ośmiu mapach, wszystkie w obu trybach, w tym Dobrodzień i Hochdorf LU. Budynki w polach walki można burzyć.
 
 ## Jak zagrać
-1. Pobierz cały folder `Gra 2.9.0 (Windows)` i rozpakuj go. Jeśli Dysk poda kilka ZIP-ów, rozpakuj wszystkie w jedno miejsce.
+1. Pobierz cały folder `Gra 2.10.0 (Windows)` i rozpakuj go. Jeśli Dysk poda kilka ZIP-ów, rozpakuj wszystkie w jedno miejsce.
 2. Uruchom `Zloz-gre.bat`. Złoży 20 części w `Steel-Path-Windows.zip` i sprawdzi, czy plik jest cały.
 3. Rozpakuj `Steel-Path-Windows.zip` i uruchom `Steel-Path.exe`.
 
@@ -24,10 +24,10 @@ Ostatnie polecenie tworzy pliki aktualizacji. Wszystkie trzeba wrzucić do folde
 
 Kod jest w dwóch częściach. Po pobraniu trzeba je złożyć w wierszu poleceń:
 
-    copy /b Steel-Path-kod-2.9.0.zip.01+Steel-Path-kod-2.9.0.zip.02 Steel-Path-kod-2.9.0.zip
+    copy /b Steel-Path-kod-2.10.0.zip.01+Steel-Path-kod-2.10.0.zip.02 Steel-Path-kod-2.10.0.zip
     copy /b steel-path.bundle.01+steel-path.bundle.02 steel-path.bundle
 
-Mapy Dobrodzienia i Hochdorfu są w `tools/geo/` i `tools/geomap.js`. Dane: © OpenStreetMap contributors, GUGiK (geoportal.gov.pl), © swisstopo. Szerokości ulic: BDOT10k i swissTLM3D.
+Mapy Dobrodzienia i Hochdorfu są w `tools/geo/` i `tools/geomap.js`. Dane: © OpenStreetMap contributors, GUGiK (geoportal.gov.pl), © swisstopo. Szerokości ulic: BDOT10k i swissTLM3D. Wygląd wybranych budynków dobrano według zdjęć z Wikimedia Commons (samych zdjęć tu nie ma).
 
 ## Czego tu nie ma
 Modele i dźwięki z cudzych paczek (McLaren W1, BMW E36) nie są częścią repozytorium. Bez nich gra używa własnych modeli i dźwięków.
