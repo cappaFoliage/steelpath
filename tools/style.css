@@ -154,3 +154,12 @@ body:has(.side:not([hidden])) #col,body:has(.side:not([hidden])) #upd{visibility
 .choosing #lang{z-index:21}.choosing #menu{z-index:21;background:none;pointer-events:none}.choosing #menu>*:not(#lang){visibility:hidden}.choosing #lang{pointer-events:auto}
 @media(prefers-reduced-motion:reduce){#stank,#scar{transition:none}}
 #keyp h4{margin:16px 0 8px;font:500 16px/1.2 var(--f);color:var(--t2)}#keyp{max-height:62vh;overflow-y:auto}
+
+/* odtwarzacz */
+#musrc{margin-bottom:16px}
+#muctl{display:flex;align-items:center;gap:16px;padding:12px 16px;background:var(--s1);border-radius:6px;margin-bottom:16px}#munow{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#muctl div{display:flex;gap:6px}#muctl button{width:40px;padding:0;display:grid;place-items:center}#muctl svg{width:18px;height:18px}#muplay .b,#muplay.run .a{display:none}#muplay.run .b{display:block}
+.mur{margin:0 0 12px}#mumsg:empty{display:none}#mumsg{margin-bottom:8px}
+#mulist{max-height:180px;overflow:auto;border-top:1px solid var(--line);position:relative}#mulist button{display:block;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:6px 8px;min-height:34px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}#mulist button:hover{background:var(--s1)}#mulist .active{color:var(--ac)}#mulist .bad{color:var(--t3);text-decoration:line-through}
+#mush{position:absolute;left:50%;top:28px;transform:translateX(-50%);width:min(340px,60vw);z-index:5;pointer-events:none;opacity:0;transition:opacity .25s;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}#mush.on{opacity:1}
+#mush b{display:block;font-weight:500;font-size:16px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:6px}#mush [hidden]{display:none!important}#mush i{display:block;height:4px;background:rgba(255,255,255,.28)}#mush i span{display:block;height:4px;background:#fff}

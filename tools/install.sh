@@ -2,7 +2,7 @@
 set -e
 if tasklist | grep -i "steel-path.exe" ; then echo "GRA DZIALA - nie nadpisuje"; exit 3; fi
 G=/c/Users/craso/Desktop/GAMESCLAUDE/Steel-Path
-for f in discord.js index.html main.js package.json preload.js server.js update.json updater.js; do cp game/$f dist/Steel-Path/resources/app/; cp game/$f $G/resources/app/; done
+for f in discord.js index.html main.js package.json preload.js server.js spotify.js spotify.ps1 update.json updater.js; do cp game/$f dist/Steel-Path/resources/app/; cp game/$f $G/resources/app/; done
 for d in $(ls -d /c/Users/craso/Desktop/GAMESCLAUDE/Steel-Path.html Steel-Path.html 2>/dev/null); do cp game/index.html "$d"; done
 python -I - <<'P'
 import zipfile,os

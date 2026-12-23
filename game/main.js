@@ -7,7 +7,7 @@ app.commandLine.appendSwitch('disable-features','WebRtcHideLocalIpsWithMdns');
 app.commandLine.appendSwitch('disable-background-timer-throttling');
 app.commandLine.appendSwitch('disable-renderer-backgrounding');
 app.commandLine.appendSwitch('autoplay-policy','no-user-gesture-required');
-let win,srv,up,bootT,disp={mode:'window',res:0};const pkg=require('./package.json'),dc=require('./discord.js')();
+let win,srv,up,bootT,disp={mode:'window',res:0};const pkg=require('./package.json'),dc=require('./discord.js')(),sp=require('./spotify.js')(m=>{if(win&&!win.isDestroyed())win.webContents.send('spotify',m)});
 if(!app.requestSingleInstanceLock()&&!process.argv.includes('--multi'))app.quit();
 app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus()}});
 const local=e=>e.senderFrame&&e.senderFrame.url.startsWith('file:');
@@ -33,6 +33,7 @@ function setDisplay(d,tell){disp=clean(d);try{fs.writeFileSync(dispF(),JSON.stri
   onTop();if(tell)win.webContents.send('display',disp.mode)}
 ipcMain.on('display',(e,d)=>{if(local(e))setDisplay(d)});
 ipcMain.handle('display-get',e=>local(e)?disp.mode:null);
+ipcMain.on('spotify',(e,c)=>{if(local(e))sp.cmd(c)});
 ipcMain.on('presence',(e,d)=>{if(local(e))dc.set(d)});
 ipcMain.on('quit',e=>{if(local(e))app.quit()});
 app.whenReady().then(()=>{up=require('./updater.js')({dir:app.getPath('userData'),appDir:__dirname,bundled:pkg.version,shell:pkg.shell,fetch:(u,o)=>net.fetch(u,o)});Menu.setApplicationMenu(null);
@@ -43,5 +44,5 @@ app.whenReady().then(()=>{up=require('./updater.js')({dir:app.getPath('userData'
   win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault());
   const load=()=>{const f=up.pick();if(up.running()!==pkg.version){clearTimeout(bootT);bootT=setTimeout(()=>{if(up.failed())load()},60000)}win.loadFile(f)};
   win.webContents.on('render-process-gone',(e,d)=>{if(bootT&&up.failed())load()});load()});
-app.on('before-quit',()=>{dc.stop();up&&up.cancel()});
+app.on('before-quit',()=>{dc.stop();sp.stop();up&&up.cancel()});
 app.on('window-all-closed',()=>app.quit());

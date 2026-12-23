@@ -322,7 +322,7 @@ Enter: zmień lakier i zgub policję|Enter: respray and lose the police|Enter: u
 Auto jest sprawne|The car is fine|Das Auto ist in Ordnung
 Enter: warsztat i ulepszenia|Enter: garage and upgrades|Enter: Werkstatt und Upgrades
 nagroda|prize|Preisgeld
-Shift: nitro   Spacja: ręczny   Enter: wyścig lub warsztat   B: klakson   V: kamera   H: policja   R: na drogę   M: mapa|Shift: nitro   Space: handbrake   Enter: race or garage   B: horn   V: camera   H: police   R: back to road   M: map|Shift: Nitro   Leertaste: Handbremse   Enter: Rennen oder Werkstatt   B: Hupe   V: Kamera   H: Polizei   R: zurück zur Straße   M: Karte
+Shift: nitro   Spacja: ręczny   Enter: wyścig lub warsztat   B: klakson   V: kamera   H: policja   R: na drogę   M: mapa   O: muzyka|Shift: nitro   Space: handbrake   Enter: race or garage   B: horn   V: camera   H: police   R: back to road   M: map   O: music|Shift: Nitro   Leertaste: Handbremse   Enter: Rennen oder Werkstatt   B: Hupe   V: Kamera   H: Polizei   R: zurück zur Straße   M: Karte   O: Musik
 Czołgi czy auta|Tanks or cars|Panzer oder Autos
 Czołgi|Tanks|Panzer
 Auta|Cars|Autos
@@ -340,3 +340,25 @@ Kontrola trakcji|Traction control|Traktionskontrolle
 Skrzynia ręczna lub automat|Manual or automatic gearbox|Schalt- oder Automatikgetriebe
 Zmień auto|Change car|Auto wechseln
 Przerwij wyścig|Abandon race|Rennen abbrechen
+Muzyka|Music|Musik
+Pliki z komputera|Files on this PC|Dateien auf dem PC
+Poprzedni utwór|Previous track|Vorheriger Titel
+Następny utwór|Next track|Nächster Titel
+Odtwarzaj|Play|Wiedergabe
+Głośność muzyki|Music volume|Musiklautstärke
+Losowa kolejność|Shuffle|Zufällige Reihenfolge
+Dodaj pliki|Add files|Dateien hinzufügen
+Dodaj folder|Add folder|Ordner hinzufügen
+Wyczyść listę|Clear list|Liste leeren
+Dodaj pliki MP3, M4A, OGG, FLAC albo WAV.|Add MP3, M4A, OGG, FLAC or WAV files.|Füge MP3-, M4A-, OGG-, FLAC- oder WAV-Dateien hinzu.
+Nie znaleziono nowych plików z muzyką.|No new music files found.|Keine neuen Musikdateien gefunden.
+Ta wersja programu nie obsługuje Spotify. Pobierz nową wersję gry.|This version of the app does not support Spotify. Download the new version of the game.|Diese Programmversion unterstützt Spotify nicht. Lade die neue Version des Spiels herunter.
+Gra steruje aplikacją Spotify na tym komputerze.|The game controls the Spotify app on this PC.|Das Spiel steuert die Spotify-App auf diesem PC.
+Spotify nie jest włączone albo nic w nim nie gra.|Spotify is not running, or nothing is playing in it.|Spotify läuft nicht oder spielt nichts ab.
+Otwórz Spotify|Open Spotify|Spotify öffnen
+Pomoc w jeździe i drifcie|Driving and drift assist|Fahr- und Drifthilfe
+Palenie gumy w miejscu|Burnout on the spot|Burnout im Stand
+Ciszej i głośniej|Quieter and louder|Leiser und lauter
+Graj lub pauza|Play or pause|Wiedergabe oder Pause
+Poprzedni i następny|Previous and next|Vorheriger und nächster
+Odtwarzacz|Player|Player

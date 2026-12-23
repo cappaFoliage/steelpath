@@ -1,13 +1,13 @@
-# Steel Path 2.6.1
+# Steel Path 2.7.0
 
 Gra 3D na Windows: czołgi (kampania, Król wzgórza, multiplayer) i auta (jazda swobodna, wyścigi, policja).
 
 ## Jak zagrać
-1. Pobierz cały folder `Gra 2.6.1 (Windows)` i rozpakuj go. Jeśli Dysk poda kilka ZIP-ów, rozpakuj wszystkie w jedno miejsce.
+1. Pobierz cały folder `Gra 2.7.0 (Windows)` i rozpakuj go. Jeśli Dysk poda kilka ZIP-ów, rozpakuj wszystkie w jedno miejsce.
 2. Uruchom `Zloz-gre.bat`. Złoży 20 części w `Steel-Path-Windows.zip` i sprawdzi, czy plik jest cały.
 3. Rozpakuj `Steel-Path-Windows.zip` i uruchom `Steel-Path.exe`.
 
-Od wersji 2.6.1 gra sama pobiera nowe wersje z folderu `Steel Path OTA` na Dysku. Starsze kopie trzeba raz zainstalować od nowa.
+Od wersji 2.6.1 gra sama pobiera nowe wersje z folderu `Steel Path OTA` na Dysku. Starsze kopie trzeba raz zainstalować od nowa. Sterowanie Spotify i zapamiętywanie listy plików z muzyką (nowe w 2.7.0) działają dopiero po pobraniu całej gry.
 
 ## Kod
 - `before/` – wersja wyjściowa gry, na którą budowanie nakłada zmiany. Nie edytować.

@@ -11,7 +11,7 @@ function lockMouse(){if(escDown||!live()||document.pointerLockElement||!document
 function mouseStep(now){if(!live()||document.pointerLockElement){freeT=0;return}freeT||=now;if(now-grabT>1200)lockMouse()}
 function sysView(v){for(let k of ['main','conf','set'])$('sys'+k).hidden=k!==v;$('sys').hidden=false;sysAt=performance.now();$({main:'sback',conf:'cno',set:'setback'}[v]).focus({preventScroll:true})}
 function sysHide(){$('sys').hidden=true;sysFrom=null}
-function sysBack(){if($('sysmain').hidden&&sysFrom==='main'){openMain();return}let game=sysFrom==='main';sysHide();if(game)resume()}
+function sysBack(){if($('sysmain').hidden&&sysFrom==='main'){openMain();return}let game=sysFrom==='main'||sysFrom==='mus';sysHide();if(game)resume()}
 function openMain(){sysFrom='main';$('systitle').textContent=pvp?'Bitwa trwa':'Pauza';$('srestart').hidden=pvp;$('sleave').textContent=pvp?'Opuść bitwę':'Wróć do menu';$('squit').hidden=!window.desk;sysView('main')}
 function resume(){clearInput();if(pvp)lockMouse();else play()}
 function openSettings(tab){fillSet();setTab(tab||'gfxp');sysView('set')}
@@ -24,7 +24,7 @@ $('srestart').onclick=()=>ask('Zacząć misję od nowa?',loss(),'Zacznij od nowa
 $('sleave').onclick=()=>pvp?ask('Opuścić bitwę?',loss(),'Opuść bitwę',()=>{sysHide();NET.leave()}):ask('Wrócić do menu?',loss(),'Wróć do menu',()=>{sysHide();loadLevel(level)})
 $('settings').onclick=()=>openSettings();$('controls').onclick=()=>openSettings('keyp')
 if(window.desk){$('quit').hidden=false;$('quit').onclick=askQuit}
-function setTab(id){for(let b of $('tabs').children){let on=b.dataset.t===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);$(b.dataset.t).hidden=!on}}
+function setTab(id){for(let b of $('tabs').children){let on=b.dataset.t===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);$(b.dataset.t).hidden=!on}if(id==='musp'){muSig='';setTimeout(muUi)}}
 $('tabs').onclick=e=>{let t=e.target.dataset.t;if(t)setTab(t)}
 if(!deskD)$('disp').querySelector('[value=borderless]').remove()
 const NATIVE='Natywna'
@@ -58,6 +58,7 @@ onkeydown=e=>{
 if(e.code==='Escape'){if(e.repeat)return;escDown=true}
 if(!$('sys').hidden){if(e.code==='Escape'&&performance.now()-sysAt>250)sysBack();return}
 if(!$('mp').hidden){if(e.code==='Escape')$('mp').hidden=true;return}
+if(muKey(e)){e.preventDefault();return}
 if(!playing){if(['SELECT','INPUT'].includes(e.target.tagName))return
 if(inspection){if(e.code==='Escape')garage(false);return}
 if(!$('endbox').hidden)return

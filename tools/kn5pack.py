@@ -50,6 +50,24 @@ k_name=lambda k,p:not p.split('/')[-1].startswith(('R_Knuckles','R_Arms','R_Susp
 walk(A,A.root,I,hi,lambda p,g,w:not w and g in ext and 'COCKPIT' not in p and not any(t in p for t in('SUSP','Suspension','Caliper','knuckle','Spring','DISC','tierod','Damper','Shock')) and k_name(A,p))
 walk(B,B.root,I,hi,lambda p,g,w:bool(w) or 'COCKPIT_LR' in p or '__SUSP' in p)
 walk(C,C.root,I,lo,lambda p,g,w:not w and 'COCKPIT' not in p and '__SUSP' not in p)
+# ---- kokpit z pierwszej osoby: osobno kierownica, wskazówki, dźwignia i pedały
+CKT={'light_interieur_GAUGES':'gau','INT_Cluster_Lights_Icons':None,'Defi_Oil_Press_Decal':'defi1','Volt_Decal':'defi2','Defi_Turbo_Decal':'defi3','INT_Steer':'steer','Material #3032':'red','rpm_emissive':'red'}
+CS={k:{} for k in('ck','sw','nr','ns','sh','pd')};PV={}
+def cwalk(k,n,M,part=None,inn=False):
+    nm=n['name']
+    if n['c']==1:
+        M=mul(n['m'],M)
+        if nm in('CINTURE_ON','CINTURE_OFF') or not n['act']:return
+        if nm=='COCKPIT_HR':inn=True
+        q={'STEER_HR':'sw','ARROW_RPM':'nr','ARROW_SPEED':'ns','SHIFT_Handle':'sh'}.get(nm)
+        if inn and q:part=q;PV[q]=(M[12:15],M[8:11])
+    elif n['c']==2 and n['act'] and (inn or k.mat[n['mat']]['name']=='INT_Pedals'):
+        a=k.mat[n['mat']];m0=a['name'];pt=part or('pd' if m0=='INT_Pedals' else 'ck')
+        if m0=='INT_Pedals':PV['pd']=((0,0,0),(0,0,1))
+        c=(CKT[m0],(255,255,255),.6,0) if m0 in CKT else cls(k,n['mat'])
+        if c and c[0]:add(CS[pt],c[0],k,n,M,PV[pt][0] if pt in PV else (0,0,0),*c[1:])
+    for x in n['ch']:cwalk(k,x,M,part,inn)
+cwalk(A,A.root,I)
 zc=(WC['RF'][2]+WC['RR'][2])/2;blob=bytearray();H={'groups':{},'tex':{},'info':{}}
 def put(b):
     global blob
@@ -71,7 +89,12 @@ rad={w:max(abs(a[1]) for a in hi['W'][w]['tyre']['v']) for w in WC};H['info']={'
 dy=-((WC['RF'][1]-rad['RF'])+(WC['RR'][1]-rad['RR']))/2
 for g,q in hi['B'].items():pack('hi.'+g,q,(0,dy,zc))
 for g,q in lo['B'].items():pack('lo.'+g,q,(0,dy,zc))
+for w,s in CS.items():
+    for g,q in s.items():pack(w+'.'+g,q,(0,dy,zc) if w in('ck','pd') else (0,0,0))
+H['info']['ck']={w:[[-p[0],p[1]+dy,-p[2]+zc],[-z[0],z[1],-z[2]]] for w,(p,z) in PV.items()};print(H['info'])
 for w,s in hi['W'].items():
     for g,q in s.items():pack(('f.' if w=='RF' else 'r.')+g,q,(0,0,0))
 for f in sorted(os.listdir(TX+'/webp')):H['tex'][f[:-5]]=put(open(TX+'/webp/'+f,'rb').read())
+for k,f in {'gau':'signs_bmw_glow','defi1':'defi_oil_press','defi2':'defi_volts','defi3':'defi_turbo_press','steer':'steer'}.items():H['tex'][k]=put(open(TX+'/../cktex/'+f+'.dds.jpg','rb').read())
+H['srgb']=['tyre','disk','bmwlogo','plate_d','gau','defi1','defi2','defi3','steer']
 j=json.dumps(H,separators=(',',':')).encode();j+=b' '*((-len(j))%4);open(OUT,'wb').write(b'SPM1'+struct.pack('<I',len(j))+j+blob);print(os.path.getsize(OUT))

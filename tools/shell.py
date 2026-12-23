@@ -22,8 +22,9 @@ ipcMain.on('display',(e,d)=>{if(local(e))setDisplay(d)});
 ipcMain.handle('display-get',e=>local(e)?disp.mode:null);
 ipcMain.on('presence',(e,d)=>{if(local(e))dc.set(d)});
 ipcMain.on('quit',""")
-sub("app.on('before-quit',()=>up&&up.cancel());","app.on('before-quit',()=>{dc.stop();up&&up.cancel()});")
-sub("const pkg=require('./package.json');","const pkg=require('./package.json'),dc=require('./discord.js')();")
+sub("app.on('before-quit',()=>up&&up.cancel());","app.on('before-quit',()=>{dc.stop();sp.stop();up&&up.cancel()});")
+sub("const pkg=require('./package.json');","const pkg=require('./package.json'),dc=require('./discord.js')(),sp=require('./spotify.js')(m=>{if(win&&!win.isDestroyed())win.webContents.send('spotify',m)});")
+sub("ipcMain.on('presence',","ipcMain.on('spotify',(e,c)=>{if(local(e))sp.cmd(c)});\nipcMain.on('presence',")
 sub("title:'Żelazny Szlak'","title:'Steel Path'")
 sub("backgroundColor:'#0b0f10'","backgroundColor:'#121413'")
 sub("win.once('ready-to-show',()=>{win.maximize();win.show()});","try{disp=clean(JSON.parse(fs.readFileSync(dispF(),'utf8')))}catch{}\n  win.once('ready-to-show',()=>{sizeWindow();win.show();if(disp.mode!=='window')win.setFullScreen(true);onTop()});win.on('focus',onTop);win.on('blur',onTop);")
@@ -32,6 +33,7 @@ sub("ipcMain.on('booted',","ipcMain.handle('mod',(e,n)=>{if(!local(e)||!/^[a-z0-
 w=lambda p,t:io.open(os.path.join(R,'game',p),'w',encoding='utf-8',newline='').write(t)
 w('main.js',s)
 p=io.open(SRC+r'\preload.js',encoding='utf-8',newline='').read();a="restart:()=>ipcRenderer.send('restart')";assert p.count(a)==1
-w('preload.js',p.replace(a,a+",mod:n=>ipcRenderer.invoke('mod',n),display:d=>ipcRenderer.send('display',d),getDisplay:()=>ipcRenderer.invoke('display-get'),presence:d=>ipcRenderer.send('presence',d),onDisplay:f=>ipcRenderer.on('display',(e,m)=>f(m))"))
-w('package.json','{"name":"steel-path","productName":"Steel Path","version":"2.6.1","shell":"2.5.0","main":"main.js"}\n')
+b='{contextBridge,ipcRenderer}';assert p.count(b)==1;p=p.replace(b,'{contextBridge,ipcRenderer,webUtils}')
+w('preload.js',p.replace(a,a+",mod:n=>ipcRenderer.invoke('mod',n),display:d=>ipcRenderer.send('display',d),getDisplay:()=>ipcRenderer.invoke('display-get'),presence:d=>ipcRenderer.send('presence',d),onDisplay:f=>ipcRenderer.on('display',(e,m)=>f(m)),filePath:f=>webUtils.getPathForFile(f),spotify:{send:c=>ipcRenderer.send('spotify',c),on:f=>ipcRenderer.on('spotify',(e,m)=>f(m))}"))
+w('package.json','{"name":"steel-path","productName":"Steel Path","version":"2.7.0","shell":"2.7.0","main":"main.js"}\n')
 w('update.json','{"drive":"1rp1pTdAgaliKALoB0rmFMwAaCOGrsENu"}\n')

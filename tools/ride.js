@@ -115,10 +115,10 @@ function heliDraw(dt,now){let h=HELI;if(heliSpot)heliSpot.intensity=0;if(!h)retu
 if(heliSpot&&period&&RP.on){heliSpot.intensity=period===2?1500:2600;heliSpot.position.set(h.x,h.y-.8,h.z);heliSpot.target.position.set(h.tx,rideY(h.tx,h.tz),h.tz)}}
 // ---- opony, ślady, światła
 function skidInit(){let g=new T.PlaneGeometry(1,1);g.rotateX(-PI/2);skids=new T.InstancedMesh(g,new T.MeshStandardMaterial({color:0x050505,transparent:true,opacity:.5,depthWrite:false,roughness:.8,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-14}),1600);skids.count=0;skids.frustumCulled=false;skids.renderOrder=2;skids.receiveShadow=true;skids.userData.own=1;scene.add(skids);skidI=0}
-function tyres(c,dt){let sp=hypot(c.u,c.v),s=c.s,on=sp>3&&(c.slip>.16||c.lock||c.ws>2.5||c.brk>.9&&sp>14&&c===RC&&c.s.mu<1.3),surf=rideSurf(c.x,c.z);if(hypot(c.x-camera.position.x,c.z-camera.position.z)>130){c.sk=null;return}
+function tyres(c,dt){let sp=hypot(c.u,c.v),s=c.s,ws=c.ws||0,on=ws>2.5||sp>3&&(c.slip>.16||c.lock||c.brk>.9&&sp>14&&c===RC&&c.s.mu<1.3),surf=rideSurf(c.x,c.z);if(hypot(c.x-camera.position.x,c.z-camera.position.z)>130){c.sk=null;return}
 let q=[-1,1].map(d=>{let ca=cos(c.a),sa=sin(c.a);return [c.x+sa*s.zr+ca*s.wx[1]*d,c.z+ca*s.zr-sa*s.wx[1]*d]})
 if(on&&surf){if(c.sk&&hypot(c.sk[0][0]-q[0][0],c.sk[0][1]-q[0][1])>.45){q.forEach(([x,z],i)=>{let [a,b]=c.sk[i],L=hypot(x-a,z-b);if(L>4)return;dummy.position.set((x+a)/2,rideY((x+a)/2,(z+b)/2)+.012,(z+b)/2);dummy.rotation.set(0,atan2(x-a,z-b),0);dummy.scale.set(s.tr*.85,1,L*1.06);dummy.updateMatrix();skids.setMatrixAt(skidI,dummy.matrix);skidI=(skidI+1)%1600;skids.count=min(1600,skids.count+1);skids.instanceMatrix.needsUpdate=true});c.sk=q}c.sk||=q
-if(Math.random()<dt*(16+c.slip*50))for(let [x,z] of q)emit(0,V(x,rideY(x,z)+.15,z),V(R(-.4,.4),R(.3,.8),R(-.4,.4)),{s0:.35,s1:R(1.6,2.8),life:R(.8,1.7),c:0xd2d3d4,a:clamp(c.slip*.7,.12,.42),dr:1,up:.2})}else c.sk=null
+let hv=clamp((c.df||0)*.6+ws*.09+c.slip*.5,0,1);if(Math.random()<dt*(16+c.slip*40+hv*34)*(sp<4?.45:1)){let f=dir(c.a);for(let [x,z] of q)emit(0,V(x+R(-.12,.12),rideY(x,z)+.13,z+R(-.12,.12)),V(R(-.5,.5)*(sp<4?3.2:1)-f.x*ws*(sp<4?.08:.22),R(.25,.8)+hv*.35,R(-.5,.5)*(sp<4?3.2:1)-f.z*ws*(sp<4?.08:.22)),{s0:.32+hv*.12,s1:(R(1.6,2.8)+hv*2.2)*(sp<4?.7:1),life:R(.9,1.7)+hv*1.3,c:0xd6d7d8,a:clamp(.12+c.slip*.4+hv*.26,.12,sp<4?.19:.5),dr:1.1,up:.22+hv*.12})}}else c.sk=null
 if(!surf&&sp>5&&Math.random()<dt*sp*1.1)for(let [x,z] of q)emit(0,V(x,height(x,z)+.2,z),V(R(-.5,.5),R(.4,1.1),R(-.5,.5)),{s0:.4,s1:R(1.8,3),life:R(1,2),c:0x8d7c5e,a:.26,dr:1})}
 function copLights(c,now){if(!c.bar)return;let on=c.chase;c.bar.forEach(([e,h],i)=>{let f=on&&((now/75|0)%8<4)===!i&&(now/75|0)%2===0;e.material.color.setRGB(...(f?[.6,2,26]:[.004,.02,.12]));h.material.opacity=f?.95:0})}
 // ---- dźwięk
@@ -138,7 +138,7 @@ let cs=[RC,...RALL.filter(c=>c!==RC).map(c=>[dist(c,RC),c]).sort((a,b)=>a[0]-b[0
 let cam=camera.position,pan=(x,z)=>sin(yaw-atan2(cam.x-x,cam.z-z))*-1*.7
 for(let c of cs){let e=engVoice(c),own=c===RC,g=c.gas??.4,d=own?0:dist(c,RC),r=clamp(c.rpm||1500,900,9300);approach(e.s.playbackRate,r/3000*(own?1:1+clamp((c.dv||0)/340,-.2,.2)),.03);approach(e.l.frequency,(420+r*.22+g*(c.type?1900:3000)*(r/7000+.35)),.05);approach(e.v.gain,(own?.36:.30/(1+(d/16)**1.6))*(.42+.58*g)*(.7+r/14000),.05);approach(e.p.pan,own?0:pan(c.x,c.z),.05)}
 let sp=hypot(RC.u,RC.v),s=rideSurf(RC.x,RC.z),r=RC.rpm/RC.s.red;approach(RA.wind.v.gain,min(.30,sp*sp*.000045));approach(RA.wind.l.frequency,300+sp*14);approach(RA.road.v.gain,s?min(.24,sp*.0055):0);approach(RA.grass.v.gain,s?0:min(.6,sp*.03))
-let sl=s?clamp((RC.slip-.12)*2.4+(RC.lock?.35:0)+(RC.ws>2.5?.3:0),0,1)*min(1,sp/6):0;approach(RA.sq.v.gain,sl*.9,.05);approach(RA.sq.l.frequency,820+sl*260+sp*3,.05);approach(RA.turbo.v.gain,RC.gas*r*r*(RC.type?.30:.36),.18);approach(RA.turbo.l.frequency,2600+r*4600,.2)
+let sl=s?clamp((RC.slip-.12)*2.4+(RC.lock?.35:0)+(RC.ws>2.5?.34:0),0,1)*min(1,max(sp,RC.ws)/6):0;approach(RA.sq.v.gain,sl*.9,.05);approach(RA.sq.l.frequency,820+sl*260+sp*3,.05);approach(RA.turbo.v.gain,RC.gas*r*r*(RC.type?.30:.36),.18);approach(RA.turbo.l.frequency,2600+r*4600,.2)
 if(RC.shifted){RC.shifted=0;if(RC.gas>.5)rideSfx('pop',RC.type?.5:.75)}if(RA.gas>.7&&RC.gas<.1&&r>.5)rideSfx('bov',.5);RA.gas=RC.gas
 let hd=HELI?hypot(HELI.x-cam.x,HELI.z-cam.z,HELI.y-cam.y):999,hv=HELI?1/(1+(hd/55)**2):0;approach(RA.heli.v.gain,hv*1.3,.1);approach(RA.whine.v.gain,hv*.10,.1)
 let cp=COPS.filter(c=>c.chase).map(c=>[dist(c,RC),c]).sort((a,b)=>a[0]-b[0]),t=audio.currentTime;RA.si.forEach((q,i)=>{let c=cp[i];approach(q.v.gain,c&&c[0]<320?.055/(1+(c[0]/38)**1.5):0,.1);if(c){let k=((t*(i?.29:.25)+c[1].role*.37)%1),w=c[1].role%3===1&&c[0]<60;q.o.frequency.setTargetAtTime(w?(t*7%1<.5?720:1250):620+720*sin(PI*k)**1.3,t,.02);approach(q.p.pan,pan(c[1].x,c[1].z))}})}
@@ -147,6 +147,7 @@ let s=audio.createBufferSource(),g=audio.createGain();s.buffer=b;s.playbackRate.
 // ---- kamera
 function rideView(dt,now){let c=RC,sp=hypot(c.u,c.v)
 if(!playing&&mode!=='pause'){let a=rideShow+=dt*.12;camera.position.set(c.x+sin(a)*6.4,c.y+1.55,c.z+cos(a)*6.4);camera.fov=40;camera.updateProjectionMatrix();let r=V(cos(a),0,-sin(a));camera.lookAt(c.x-r.x*1.5,c.y+.62,c.z-r.z*1.5);yaw=a;camera.updateMatrixWorld();return}
+if(rideCam===3){ckView(dt,now);return}
 let dy=yaw-RY.ly,dp=pitch-RY.lp;if(abs(dy)+abs(dp)>1e-6){RY.y=diff(RY.y+dy);RY.p=clamp(RY.p+dp,-.6,.35);RY.idle=0}else RY.idle+=dt;if(RY.idle>1.4&&sp>3){let k=Math.exp(-dt*2.6);RY.y*=k;RY.p*=k}
 let mv=sp>4&&c.u>0?diff(atan2(c.v,max(c.u,1))*.55):0;if(c.u<-3)mv=PI;RY.a+=diff(c.a+mv-RY.a)*(1-Math.exp(-dt*(4.2+sp*.05)))
 let y=RY.a+RY.y,p=-.13+RY.p,hood=rideCam===2,D=[5.3,7.6][rideCam]||0,b=dir(y,p);RY.f+=((hood?66:57)+min(20,sp*.21)-RY.f)*(1-Math.exp(-dt*3));D*=1+clamp(c.ax*.006,-.06,.10)
@@ -156,7 +157,7 @@ let q=shake+(sp>55?(sp-55)*.00022:0);camera.position.y+=q*(Math.random()-.5)*.5;
 yaw=RY.ly=y;pitch=RY.lp=clamp(p,-.5,.3);c.o.visible=!hood}
 function rideFrame(dt,now){if(!RC)return;let live_=playing;age+=dt;timer-=dt;shake=max(0,shake-dt*.7);red=0
 if(live_){if(pvp)NET.tick(dt);if(!playing)return
-let k=keys,busy=rideEnd>0||!$('sys').hidden,mine={th:busy?-1:(+!!k.KeyW)-(+!!k.KeyS),st:busy?0:(+!!k.KeyA)-(+!!k.KeyD),hb:busy||k.Space};if(busy&&RC.u<1)mine.th=0
+let k=keys,busy=rideEnd>0||!$('sys').hidden,mine={th:busy?-1:(+!!k.KeyW)-(+!!k.KeyS),st:busy?0:(+!!k.KeyA)-(+!!k.KeyD),hb:busy||k.Space};if(busy&&RC.u<1)mine.th=0;if(!busy&&k.KeyW&&k.KeyS&&abs(RC.u)<4){mine.th=1;mine.bo=1}
 RC.tc=RT_.tc;RALL=[RC,...RCARS.values(),...COPS,...TRAF];if(rideEnd>0&&(rideEnd-=dt)<=0)rideReset(true)
 let N=Math.ceil(dt/.02);for(let i=0;i<N;i++){let h=dt/N;carStep(RC,mine,h);if(rideHost()){for(let c of TRAF)traffic(c,h);policeStep(h)}
 RALL=[RC,...RCARS.values(),...COPS,...TRAF];for(let c of RALL)if(!c.net)carCollide(c,RALL)}
@@ -164,7 +165,7 @@ if(rideHost())trafficStep();else{for(let c of [...COPS,...TRAF])rideLerp(c,dt);i
 for(let c of RALL){carPose(c,dt,c===RC?c.brk>.05||c.lock:c.brk>.2);tyres(c,dt);copLights(c,now)}
 if(falling.length)falling=falling.filter(t=>{t.v+=dt*3*sin(t.f+.12)*2;t.f=min(t.top,t.f+t.v*dt);if(t.f>=t.top){lodPos=null;return false}return true})
 heliDraw(dt,now);me.x=RC.x;me.z=RC.z;me.body.position.set(RC.x,RC.y,RC.z)}
-rideView(dt,now);if(rideSpot){let f=dir(RC.a),h=RC.type?.72:.62;rideSpot.position.set(RC.x+f.x*2.4,RC.y+h,RC.z+f.z*2.4);rideSpot.target.position.set(RC.x+f.x*30,RC.y+h-1.6+sin(RC.o.rotation.x)*27,RC.z+f.z*30)}
+ckFrame(live_?dt:0,now);rideView(dt,now);if(rideSpot){let f=dir(RC.a),h=RC.type?.72:.62;rideSpot.position.set(RC.x+f.x*2.4,RC.y+h,RC.z+f.z*2.4);rideSpot.target.position.set(RC.x+f.x*30,RC.y+h-1.6+sin(RC.o.rotation.x)*27,RC.z+f.z*30)}
 if(hypot(farLight.target.position.x-RC.x,farLight.target.position.z-RC.z)>90){farAim(RC.x+dir(RC.a).x*60,RC.z+dir(RC.a).z*60)}
 scene.updateMatrixWorld();fxStep(dt);rideMix();if(live_)rideHud(now)}
 function farAim(x,z){farLight.target.position.set(x,0,z);farLight.position.copy(farLight.target.position).addScaledVector(sunDir,600);farLight.updateMatrixWorld();farLight.target.updateMatrixWorld();farLight.shadow.needsUpdate=true}
@@ -186,10 +187,10 @@ let dot=(o,k,r)=>{let a=(o.x-cx)*z,b=(o.z-cz)*z;if(!big){let l=hypot(a,b),q=m/2-
 for(let o of COPS)if(o.chase||big||dist(o,c_)<150)dot(o,o.chase?((now/250|0)%2?'#e8503a':'#4f8dff'):'#8fb7ff',4.5);for(let o of RCARS.values())dot(o,green,5);if(HELI){dot(HELI,'#fff',4);c.strokeStyle='#ffffff55';c.lineWidth=1.5;c.beginPath();c.arc((HELI.x-cx)*z,(HELI.z-cz)*z,60*z,0,7);c.stroke()}
 c.translate((c_.x-cx)*z,(c_.z-cz)*z);c.rotate(-c_.a);c.beginPath();c.moveTo(0,-9);c.lineTo(6,7);c.lineTo(0,4);c.lineTo(-6,7);c.closePath();c.fillStyle='#fff';c.fill();c.lineWidth=1.5;c.strokeStyle='#101211';c.stroke();c.restore();c.lineWidth=2}
 // ---- start, wyjście, menu
-function rideClean(){ride=false;rideHush();RC=null;RCARS.clear();COPS=[];TRAF=[];HELI=null;rideSpot=heliSpot=skids=null;RALL=[];mapCv=null;$('ridem').hidden=true;document.body.classList.remove('riding')}
+function rideClean(){ride=false;CK=null;camera.near=.18;rideHush();RC=null;RCARS.clear();COPS=[];TRAF=[];HELI=null;rideSpot=heliSpot=skids=null;RALL=[];mapCv=null;$('ridem').hidden=true;document.body.classList.remove('riding')}
 function rideLoad(){loadLevel(5);ride=true;document.body.classList.add('riding');me.body.visible=false;goalObj.visible=false;hush();Object.assign(RP,{heat:0,on:false,lost:0,t:0,next:0,grace:0});RY.y=RY.p=0;age=0;skidInit()
 if(period){rideSpot=new T.SpotLight(0xe6ecff,period===2?1500:1700,110,.52,.7,1.5);heliSpot=new T.SpotLight(0xeaf2ff,0,240,.085,.45,1.35);scene.add(rideSpot,rideSpot.target,heliSpot,heliSpot.target)}
-RC=carAt(RT_.type,RT_.color,0,0,0);rideReset(true);me.x=RC.x;me.z=RC.z;farAim(RC.x,RC.z);mode='ride'
+rideCam=[0,1,2,3].includes(RT_.cam)?RT_.cam:0;RC=carAt(RT_.type,RT_.color,0,0,0);rideReset(true);me.x=RC.x;me.z=RC.z;farAim(RC.x,RC.z);mode='ride'
 let w=[0,1,2].map(t=>carAt(t,0,RC.x+6,RC.z+t*7,0)),h=heliMake();renderer.compile(scene,camera);w.forEach(carDrop);scene.remove(h.o)}
 function rideCar(){let c=RC;if(!c)return;let n=carAt(RT_.type,RT_.color,c.x,c.z,c.a);n.u=c.u;n.i=c.i;carDrop(c);RC=n;RA?.eng.get(c)?.s.stop();RA?.eng.delete(c)}
 function rideGo(){$('ridem').hidden=true;$('menu').style.display='none';sysHide();playing=true;mode='ride';age=0;clearInput();RY.a=RC.a;RY.ly=yaw;RY.lp=pitch;RY.y=RY.p=0;rideAudio();lockMouse()}
@@ -200,18 +201,18 @@ $('rcar').onchange=e=>{RT_.type=+e.target.value;RT_.color=0;saveRide();rideCar()
 $('mpcar').onchange=e=>{RT_.type=+e.target.value;RT_.color=0;saveRide()}
 $('rcops').onchange=e=>{RT_.cops=e.target.checked;saveRide()};$('rtime').onclick=e=>{if(!e.target.matches('button'))return;period=+e.target.value;Array.from($('time').children).forEach((el,i)=>el.classList.toggle('active',period===i));rideLoad();rideUi();$('menu').style.display='none';$('ridem').hidden=false}
 function rideKey(e){switch(e.code){
-case 'KeyV':rideCam=(rideCam+1)%3;return true
+case 'KeyV':rideCam=[3,0,1,2][rideCam];RY.y=RY.p=0;RT_.cam=rideCam;saveRide();return true
 case 'KeyR':if(!rideEnd)rideReset(false);return true
 case 'KeyT':RT_.tc=RT_.tc===false;saveRide();tell(RT_.tc===false?'Kontrola trakcji wyłączona':'Kontrola trakcji włączona');timer=2;return true
 case 'KeyH':if(!RP.on){if(rideHost())chaseOn();else NET.send({t:'rh'})}return true
 case 'KeyX':if(abs(RC.u)<6){RT_.type=1-RT_.type;RT_.color=0;saveRide();rideCar()}else{tell('Zwolnij, żeby zmienić auto');timer=2}return true
 case 'Escape':case 'KeyF':case 'KeyG':return false}return true}
 // ---- pokój
-const rideState=()=>[RC.x,RC.z,RC.a,RC.u,RC.st,RC.type,RC.color,RC.brk>.05?1:0,RC.v,RC.rpm,RC.gas||0]
+const rideState=()=>[RC.x,RC.z,RC.a,RC.u,RC.st,RC.type,RC.color,RC.brk>.05?1:0,RC.v,RC.rpm,RC.gas||0,RC.ws||0]
 function rideJoin(m){NET.cfg=m.cfg;NET.left=1e7;NET.teams=false;NET.over=false;devReset();period=m.cfg.period;pvp=true;rideLoad();me.id=NET.id;me.wait=false;$('mp').hidden=true;$('endbox').hidden=true;rideGo()}
 function rideUnit(id,s){let o=RCARS.get(id);if(!s)return o;if(o&&(o.type!==s[5]||o.color!==s[6])){carDrop(o);RCARS.delete(id);o=null}if(!o){o=carAt(CARS[s[5]]?s[5]:0,s[6]|0,s[0],s[1],s[2]);o.net=true;o.id=id;o.buf=[];RCARS.set(id,o)}return o}
 function rideLerp(c,dt){let B=c.buf;if(!B?.length)return;let n=performance.now()-120,i=B.length-1;while(i>0&&B[i].n>n)i--;let a=B[i],b=B[i+1],s=a.s,q;if(b){let k=clamp((n-a.n)/(b.n-a.n||1),0,1);q=s.map((v,j)=>typeof v!=='number'?v:j===2?v+diff(b.s[2]-v)*k:v+(b.s[j]-v)*k)}else{let e=clamp((n-a.n)/1000,0,.2);q=[...s];q[0]-=s[3]*e*sin(s[2]);q[1]-=s[3]*e*cos(s[2])}
-[c.x,c.z,c.a,c.u,c.st]=q;c.brk=q[7]||0;c.v=q[8]||0;c.rpm=q[9]||1500+abs(c.u)*90;c.gas=q[10]??.4;c.w=0;c.ax=c.ay=0;c.lock=false;c.slip=abs(c.v)/max(6,abs(c.u))}
+[c.x,c.z,c.a,c.u,c.st]=q;c.brk=q[7]||0;c.v=q[8]||0;c.rpm=q[9]||1500+abs(c.u)*90;c.gas=q[10]??.4;c.ws=c.cop||c.traffic?0:q[11]||0;c.w=0;c.ax=c.ay=0;c.lock=false;c.slip=abs(c.v)/max(6,abs(c.u))}
 const r2=v=>Math.round(v*100)/100
 function rideCast(){let f=c=>[c.x,c.z,c.a,c.u,c.st].map(r2).concat(c.type,c.color,c.brk>.2?1:0,r2(c.v),0,.5,c.i,c.chase?1:0);NET.cast({t:'rw',c:COPS.map(f),v:TRAF.map(f),h:HELI?[HELI.x,HELI.y,HELI.z,HELI.a,HELI.pi||0,HELI.ro||0,HELI.tx,HELI.tz].map(r2):0,p:[RP.on?1:0,r2(RP.heat),r2(RP.lost)],b:[...RCARS].map(([i,c])=>[i,r2(c.bust||0)])})}
 function rideWorldIn(m){let n=performance.now(),S=(A,l)=>{let ids=new Set(l.map(s=>s[11]));for(let c of A)if(!ids.has(c.i))carDrop(c);A=A.filter(c=>ids.has(c.i));for(let s of l){let c=A.find(c=>c.i===s[11]);if(!c){c=carAt(s[5],s[6],s[0],s[1],s[2]);c.i=s[11];c.net=true;c.buf=[];c.cop=s[5]===2;c.role=A.length;A.push(c)}c.chase=!!s[12];c.buf.push({n,s});if(c.buf.length>10)c.buf.shift()}return A}
