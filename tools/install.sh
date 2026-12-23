@@ -1,0 +1,15 @@
+# zapis na dysku: kopia w GAMESCLAUDE + czysty ZIP bez cudzych modów
+set -e
+if tasklist | grep -i "steel-path.exe" ; then echo "GRA DZIALA - nie nadpisuje"; exit 3; fi
+G=/c/Users/craso/Desktop/GAMESCLAUDE/Steel-Path
+for f in discord.js index.html main.js package.json preload.js server.js update.json updater.js; do cp game/$f dist/Steel-Path/resources/app/; cp game/$f $G/resources/app/; done
+for d in $(ls -d /c/Users/craso/Desktop/GAMESCLAUDE/Steel-Path.html Steel-Path.html 2>/dev/null); do cp game/index.html "$d"; done
+python -I - <<'P'
+import zipfile,os
+z=zipfile.ZipFile('Steel-Path-Windows.zip.new','w',zipfile.ZIP_DEFLATED,compresslevel=5)
+for r,_,fs in os.walk('dist/Steel-Path'):
+    for f in fs:
+        p=os.path.join(r,f);a=os.path.relpath(p,'dist').replace('\\','/');assert '/mods/' not in a,a;z.write(p,a)
+z.close();os.replace('Steel-Path-Windows.zip.new','Steel-Path-Windows.zip');print('zip',os.path.getsize('Steel-Path-Windows.zip')>>20,'MB')
+P
+grep -o '"version": *"[^"]*"' $G/resources/app/package.json; ls $G/resources/app/mods

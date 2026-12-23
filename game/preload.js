@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('desk',{lan:()=>ipcRenderer.invoke('lan'),quit:()=>ipcRenderer.send('quit'),ver:()=>ipcRenderer.invoke('ver'),check:()=>ipcRenderer.invoke('check'),booted:()=>ipcRenderer.send('booted'),restart:()=>ipcRenderer.send('restart'),mod:n=>ipcRenderer.invoke('mod',n),display:d=>ipcRenderer.send('display',d),getDisplay:()=>ipcRenderer.invoke('display-get'),presence:d=>ipcRenderer.send('presence',d),onDisplay:f=>ipcRenderer.on('display',(e,m)=>f(m))});

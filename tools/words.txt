@@ -1,0 +1,342 @@
+Ładowanie gry|Loading the game|Spiel wird geladen
+Język|Language|Sprache
+Ultra|Ultra|Ultra
+Jeden wóz|Single tank|Ein Panzer
+Porównaj wozy|Compare tanks|Panzer vergleichen
+Słabe przebicie|Partial penetration|Schwacher Durchschlag
+Przebicie|Penetration|Durchschlag
+Rykoszet|Ricochet|Abpraller
+bok|side|Seite
+tył|rear|Heck
+Odłamki|Splinters|Splitter
+Taran|Ramming|Rammstoß
+Pancerz wytrzymał|Armour held|Panzerung hielt
+Cel zniszczony|Target destroyed|Ziel zerstört
+APS zestrzelił pocisk|APS stopped the shell|APS hat das Geschoss abgefangen
+APS ładuje się|APS reloading|APS lädt
+APS gotowy|APS ready|APS bereit
+Działo|Gun|Kanone
+Zniszczony|Destroyed|Zerstört
+zniszczył|destroyed|zerstörte
+Trafienie|Hit taken|Treffer erhalten
+Ładowanie|Loading|Laden
+Cel zniknął z widoku|Target out of sight|Ziel außer Sicht
+Cel puszczony|Lock released|Ziel losgelassen
+Cel namierzony|Target locked|Ziel erfasst
+Brak celu|No target|Kein Ziel
+Kliknij, żeby przejąć mysz|Click to capture the mouse|Klicken, um die Maus zu fangen
+Jakość grafiki|Graphics quality|Grafikqualität
+Gotów|Ready|Bereit
+Tempomat wstecz|Cruise reverse|Tempomat rückwärts
+Tempomat szybciej|Cruise control up|Tempomat schneller
+Tempomat wolniej|Cruise control down|Tempomat langsamer
+Tempomat|Cruise|Tempomat
+Powrót za|Respawn in|Rückkehr in
+Pozostałe czołgi|Tanks remaining|Verbleibende Panzer
+Zn.|Kills|Absch.
+Str.|Deaths|Tode
+wozów|tanks|Panzer
+Wygrywają niebiescy|Blue team wins|Team Blau gewinnt
+Wygrywają czerwoni|Red team wins|Team Rot gewinnt
+Wygrywa|Winner:|Sieger:
+Remis|Draw|Unentschieden
+Niebiescy|Blue|Blau
+Czerwoni|Red|Rot
+Wróć do pokoju|Back to room|Zurück zum Raum
+Kod pokoju|Room code|Raumcode
+Adres w sieci lokalnej|Local network address|Adresse im lokalen Netzwerk
+Kopiuj|Copy|Kopieren
+Skopiowano|Copied|Kopiert
+Nie udało się|Copy failed|Fehlgeschlagen
+Mecz trwa|Match in progress|Spiel läuft
+Wóz utracony|Tank lost|Panzer verloren
+Kampania ukończona|Campaign complete|Kampagne geschafft
+Sektor zdobyty|Sector secured|Sektor erobert
+Pauza|Paused|Pause
+Rozpocznij|Start|Starten
+Spróbuj ponownie|Try again|Nochmal versuchen
+Zagraj od początku|Play from the beginning|Von vorn spielen
+Następna misja|Next mission|Nächste Mission
+Własny dźwięk działa do zamknięcia gry|Your sound stays until you close the game|Dein Sound bleibt, bis du das Spiel schließt
+Obejrzyj wóz|Inspect tank|Panzer ansehen
+Wyjdź z pokoju|Leave room|Raum verlassen
+Wyjdź z gry|Quit game|Spiel beenden
+Wyjdź|Quit|Beenden
+Ustawienia|Settings|Einstellungen
+Sterowanie|Controls|Steuerung
+Sprawdź aktualizacje|Check for updates|Nach Updates suchen
+Uruchom ponownie|Restart now|Jetzt neu starten
+Powrót|Back|Zurück
+Lewy przycisk: obrót. Prawy przycisk: wysokość. Rolka: zbliżenie.|Left button: rotate. Right button: height. Wheel: zoom.|Linke Taste: drehen. Rechte Taste: Höhe. Mausrad: Zoom.
+Posłuchaj silnika|Play engine|Motor anhören
+Wczytaj dźwięk|Load sound|Sound laden
+Usuń dźwięk|Remove sound|Sound entfernen
+Dołącz|Join|Beitreten
+Załóż pokój|Create room|Raum erstellen
+Wróć do menu|Back to menu|Zurück zum Menü
+Wróć do gry|Back to game|Zurück ins Spiel
+Opuść bitwę|Leave battle|Schlacht verlassen
+Zacznij misję od nowa|Restart mission|Mission neu starten
+Zacznij od nowa|Restart|Neu starten
+Anuluj|Cancel|Abbrechen
+Gotowe|Done|Fertig
+Wyjść z gry?|Quit the game?|Spiel beenden?
+Opuścić bitwę?|Leave the battle?|Schlacht verlassen?
+Wrócić do menu?|Go back to the menu?|Zurück zum Menü?
+Zacząć misję od nowa?|Restart the mission?|Mission neu starten?
+Hostujesz ten mecz, więc zakończy się dla wszystkich.|You are hosting, so the match will end for everyone.|Du bist der Host, also endet das Spiel für alle.
+Możesz wrócić tym samym kodem, dopóki mecz trwa.|You can rejoin with the same code while the match is running.|Mit demselben Code kannst du zurückkehren, solange das Spiel läuft.
+Stracisz postęp w tej misji.|You will lose your progress in this mission.|Dein Fortschritt in dieser Mission geht verloren.
+Obraz|Video|Bild
+Dźwięk|Sound|Ton
+Tryb wyświetlania|Display mode|Anzeigemodus
+Pełny ekran w oknie|Borderless window|Randloses Fenster
+Pełny ekran|Full screen|Vollbild
+Okno|Window|Fenster
+Rozdzielczość|Resolution|Auflösung
+Natywna|Native|Nativ
+Obniżaj rozdzielczość, gdy gra zwalnia|Lower the resolution when the game slows down|Auflösung senken, wenn das Spiel langsam wird
+Pokaż licznik FPS|Show FPS counter|FPS-Zähler anzeigen
+Licznik FPS|FPS counter|FPS-Zähler
+Głośność|Volume|Lautstärke
+Czułość myszy|Mouse sensitivity|Mausempfindlichkeit
+Odwróć oś pionową|Invert vertical axis|Vertikale Achse umkehren
+Lewy|Left|Links
+Prawy|Right|Rechts
+Namierz lub puść cel|Lock or release target|Ziel erfassen oder loslassen
+Duża mapa|Large map|Große Karte
+Przeładowanie|Reload|Nachladen
+Prędkość maks.|Top speed|Höchstgeschw.
+Masa|Weight|Gewicht
+Moc|Power|Leistung
+W pokoju multiplayer|In a multiplayer room|In einem Mehrspielerraum
+W menu|In the menu|Im Menü
+Kampania|Campaign|Kampagne
+Twoje straty|Own damage|Eigener Schaden
+Menu deweloperskie działa tylko w kampanii|The developer menu only works in the campaign|Das Entwicklermenü funktioniert nur in der Kampagne
+Menu deweloperskie|Developer menu|Entwicklermenü
+Różowy|Pink|Pink
+Bursztynowy|Amber|Bernstein
+Zielony|Green|Grün
+Niebieski|Blue|Blau
+Brak wolnego miejsca|No free space|Kein freier Platz
+Dodano|Added|Hinzugefügt
+Przeciwnicy|Enemies|Gegner
+Misja|Mission|Mission
+Świat|World|Welt
+Kamera|Camera|Kamera
+Nieśmiertelność|God mode|Unverwundbar
+Pociski i taranowanie nie odbierają ci punktów.|Shells and ramming do not damage you.|Granaten und Rammen verursachen keinen Schaden.
+Szybkie przeładowanie|Rapid reload|Schnelles Nachladen
+Działo strzela kilka razy na sekundę.|The gun fires several times per second.|Die Kanone feuert mehrmals pro Sekunde.
+APS zawsze gotowy|APS always ready|APS immer bereit
+Działa tylko w M1A2 Abrams.|Only works in the M1A2 Abrams.|Funktioniert nur im M1A2 Abrams.
+Mnożnik obrażeń|Damage multiplier|Schadensfaktor
+Zwiększa obrażenia twoich pocisków.|Increases the damage of your shells.|Erhöht den Schaden deiner Granaten.
+Mnożnik prędkości|Speed multiplier|Tempofaktor
+Zwiększa moc, przyczepność i prędkość maksymalną.|Increases power, grip and top speed.|Erhöht Leistung, Haftung und Höchstgeschwindigkeit.
+Napraw czołg|Repair tank|Panzer reparieren
+Czołg naprawiony|Tank repaired|Panzer repariert
+Przywraca pełne punkty wytrzymałości.|Restores full hit points.|Stellt alle Trefferpunkte wieder her.
+Zmień czołg|Change tank|Panzer wechseln
+Podmienia twój czołg bez restartu misji.|Swaps your tank without restarting the mission.|Wechselt den Panzer ohne Neustart der Mission.
+Teleport|Teleport|Teleport
+Do celownika|To crosshair|Zum Fadenkreuz
+Do flagi|To flag|Zur Flagge
+Na start misji|To mission start|Zum Missionsstart
+Przenosi czołg w najbliższe wolne miejsce.|Moves the tank to the nearest free spot.|Setzt den Panzer an die nächste freie Stelle.
+Zatrzymaj|Freeze|Einfrieren
+Przeciwnicy stoją i nie celują.|Enemies stand still and do not aim.|Gegner stehen still und zielen nicht.
+Wstrzymaj ogień|Hold fire|Feuer einstellen
+Przeciwnicy jeżdżą, ale nie strzelają.|Enemies drive but do not shoot.|Gegner fahren, schießen aber nicht.
+Pokaż przez ściany|Show through walls|Durch Wände anzeigen
+Oznacza wszystkich na ekranie i na mapie.|Marks everyone on screen and on the map.|Markiert alle auf dem Bildschirm und der Karte.
+Dodaj przeciwnika|Spawn enemy|Gegner hinzufügen
+Stawia czołg 35 m przed tobą.|Places a tank 35 m in front of you.|Stellt einen Panzer 35 m vor dir auf.
+Lista przeciwników|Enemy list|Gegnerliste
+Działania na wybranym czołgu.|Actions for the selected tank.|Aktionen für den gewählten Panzer.
+Teleportuj się do niego|Teleport to it|Zu ihm teleportieren
+Przyciągnij do siebie|Bring to me|Zu mir holen
+Napraw|Repair|Reparieren
+Zniszcz wszystkich|Destroy all|Alle zerstören
+Zniszcz|Destroy|Zerstören
+Usuń wszystkich|Remove all|Alle entfernen
+Usuń|Remove|Entfernen
+Usuwa też wraki.|Also removes wrecks.|Entfernt auch Wracks.
+Nie kończ misji|Keep mission running|Mission nicht beenden
+Misja trwa mimo zajęcia punktu.|The mission continues after the point is captured.|Die Mission läuft nach der Eroberung weiter.
+Wczytuje mapę i od razu zaczyna misję.|Loads the map and starts the mission.|Lädt die Karte und startet die Mission.
+Zostawia czołgi na miejscach, usuwa wraki.|Keeps tanks in place, removes wrecks.|Panzer bleiben stehen, Wracks verschwinden.
+Wygraj misję|Win mission|Mission gewinnen
+Tempo czasu|Time speed|Zeittempo
+1 to normalna prędkość gry.|1 is normal game speed.|1 ist normale Spielgeschwindigkeit.
+Grawitacja pocisków|Shell gravity|Granaten-Schwerkraft
+0 oznacza lot po linii prostej.|0 means shells fly in a straight line.|0 bedeutet geradliniger Flug.
+Wolna kamera|Free camera|Freie Kamera
+WASD: lot, Spacja i C: góra i dół, Shift: szybciej.|WASD: fly, Space and C: up and down, Shift: faster.|WASD: fliegen, Leertaste und C: hoch und runter, Shift: schneller.
+Ukryj interfejs|Hide interface|Oberfläche ausblenden
+Przydatne do zrzutów ekranu.|Useful for screenshots.|Nützlich für Screenshots.
+Dane techniczne|Technical data|Technische Daten
+Pozycja, prędkość i liczba rysowań.|Position, speed and draw calls.|Position, Tempo und Zeichenaufrufe.
+Kolor|Colour|Farbe
+Wyłącz wszystkie opcje|Turn off all options|Alle Optionen ausschalten
+Opcje wyłączone|Options turned off|Optionen ausgeschaltet
+Brak przeciwników|No enemies|Keine Gegner
+Strzałki: wybór, Enter: użyj, Backspace: wstecz|Arrows: select, Enter: use, Backspace: back|Pfeile: wählen, Enter: nutzen, Rücktaste: zurück
+Sprawdzono o|Checked at|Geprüft um
+Jazda swobodna|Free drive|Freie Fahrt
+Miasto, obwodnica i kręta droga przez las. Policja reaguje na szybką jazdę obok radiowozu.|A city, a ring road and a winding forest road. Police react when you speed past a patrol car.|Stadt, Ringstraße und eine kurvige Waldstraße. Die Polizei reagiert, wenn du an einem Streifenwagen vorbeirast.
+Samochód|Car|Auto
+Kolor|Colour|Farbe
+Silnik|Engine|Motor
+V8 4,0 l biturbo, hybryda|4.0 l twin-turbo V8 hybrid|4,0-l-V8-Biturbo, Hybrid
+R6 3,0 l turbo|3.0 l turbo inline-6|3,0-l-Reihensechszylinder, Turbo
+1275 KM|1275 hp|1275 PS
+306 KM|306 hp|306 PS
+1,4 t|1.4 t|1,4 t
+1,6 t|1.6 t|1,6 t
+Pomarańczowy|Orange|Orange
+Srebrny|Silver|Silber
+Czarny|Black|Schwarz
+Niebieski|Blue|Blau
+Zielony|Green|Grün
+Biały|White|Weiß
+Czerwony|Red|Rot
+Szary|Grey|Grau
+Policja na drogach|Police on the roads|Polizei auf den Straßen
+Jedź|Drive|Losfahren
+Samochód w trybie jazdy|Car for free drive|Auto für die freie Fahrt
+Policja cię ściga|The police are after you|Die Polizei verfolgt dich
+Helikopter w powietrzu|Helicopter in the air|Hubschrauber in der Luft
+Pościg zgubiony|You lost the police|Polizei abgehängt
+Zatrzymany|Busted|Geschnappt
+Zatrzymują cię! Odjedź|They are stopping you! Drive away|Sie halten dich an! Fahr weg
+Pościg|Pursuit|Verfolgung
+Szukają cię|They are searching for you|Sie suchen dich
+Kontrola trakcji wyłączona|Traction control off|Traktionskontrolle aus
+Kontrola trakcji włączona|Traction control on|Traktionskontrolle an
+Zwolnij, żeby zmienić auto|Slow down to switch cars|Fahr langsamer, um das Auto zu wechseln
+Król wzgórza|King of the Hill|King of the Hill
+Przejęcie flagi trwa minutę. Drużyna, która ją trzyma, dostaje punkt co sekundę. Wolne miejsca zajmują boty.|Capturing the flag takes one minute. The team holding it scores a point every second. Bots fill the empty places.|Die Flagge einzunehmen dauert eine Minute. Das Team, das sie hält, bekommt jede Sekunde einen Punkt. Bots füllen freie Plätze.
+Drużyna|Team|Team
+Twoja drużyna|Your team|Dein Team
+Dowolna|Any|Beliebig
+Wielkość drużyn|Team size|Teamgröße
+3 na 3|3 vs 3|3 gegen 3
+5 na 5|5 vs 5|5 gegen 5
+7 na 7|7 vs 7|7 gegen 7
+Poziom botów|Bot difficulty|Bot-Stärke
+Łatwy|Easy|Leicht
+Normalny|Normal|Normal
+Trudny|Hard|Schwer
+Punkty do wygranej|Points to win|Punkte zum Sieg
+przejmują flagę|captured the flag|haben die Flagge eingenommen
+przejmowanie|capturing|nimmt ein
+Walka o flagę|Flag contested|Flagge umkämpft
+Flaga|Flag|Flagge
+Flaga niczyja|Flag is neutral|Flagge ist neutral
+Rozkazy dla botów: Z atak, X obrona, V za mną|Bot orders: Z attack, X defend, V follow me|Befehle für Bots: Z Angriff, X Verteidigung, V mir folgen
+Zbieramy się przed atakiem|Grouping up before the attack|Wir sammeln uns vor dem Angriff
+Bronimy flagi|Defending the flag|Wir verteidigen die Flagge
+Czekamy na resztę drużyny|Waiting for the rest of the team|Wir warten auf das Team
+Wszyscy na flagę!|Everyone on the flag!|Alle zur Flagge!
+Jedziemy za tobą|Following you|Wir folgen dir
+Mocno oberwałem, wycofuję się|Badly hit, pulling back|Schwer getroffen, ziehe mich zurück
+Szturm! Ruszamy razem|Assault! Moving together|Sturm! Wir rücken gemeinsam vor
+Bronić flagi!|Defend the flag!|Flagge verteidigen!
+Za mną!|Follow me!|Mir nach!
+Zagraj jeszcze raz|Play again|Noch einmal spielen
+Stracisz postęp w tym meczu.|You will lose your progress in this match.|Du verlierst den Fortschritt in diesem Match.
+442 KM|442 hp|442 PS
+270 km/h|270 km/h|270 km/h
+1,3 t|1.3 t|1,3 t
+Żółty|Yellow|Gelb
+Kampania|Campaign|Kampagne
+Razem przeciwko botom|Together against bots|Gemeinsam gegen Bots
+Walka drużyn o flagę|Teams fight for the flag|Teams kämpfen um die Flagge
+Niebiescy na czerwonych|Blue against red|Blau gegen Rot
+Bez drużyn|No teams|Ohne Teams
+Auta, policja i helikopter|Cars, police and a helicopter|Autos, Polizei und Hubschrauber
+Tryb gry|Game mode|Spielmodus
+Dołącz do pokoju|Join room|Raum beitreten
+Wszystkie czołgi zniszczone. Zajmij flagę|All tanks destroyed. Capture the flag|Alle Panzer zerstört. Nimm die Flagge ein
+Życia drużyny|Team lives|Teamleben
+Pozostałe czołgi|Tanks remaining|Verbleibende Panzer
+Przejmowanie|Capturing|Einnahme
+Misja wykonana|Mission complete|Mission erfüllt
+Misja przegrana|Mission failed|Mission gescheitert
+Skrzynia ręczna: E w górę, Q w dół|Manual gearbox: E up, Q down|Schaltgetriebe: E hoch, Q runter
+Skrzynia automatyczna|Automatic gearbox|Automatikgetriebe
+H: policja   V: kamera   X: auto   R: na drogę   T: kontrola trakcji   G: skrzynia   E/Q: biegi|H: police   V: camera   X: car   R: back to road   T: traction control   G: gearbox   E/Q: gears|H: Polizei   V: Kamera   X: Auto   R: zur Straße   T: Traktionskontrolle   G: Getriebe   E/Q: Gänge
+Cel namierzony. Porusz myszą albo wciśnij E, żeby go puścić|Target locked. Move the mouse or press E to release|Ziel erfasst. Maus bewegen oder E zum Loslassen
+Lewa gąsienica|Left track|Linke Kette
+Prawa gąsienica|Right track|Rechte Kette
+Mechanizm wieży|Turret ring|Turmkranz
+Optyka|Optics|Optik
+wieża zablokowana|turret jammed|Turm klemmt
+zerwana|broken|gerissen
+nie działa|knocked out|ausgefallen
+naprawiono|repaired|repariert
+Trafiony moduł|Module hit|Modul getroffen
+Karabin przegrzany|Machine gun overheated|MG überhitzt
+Moduły sprawne|All modules working|Alle Module intakt
+Moduły uszkodzone|Modules damaged|Module beschädigt
+Dopalacz|Boost|Boost
+Karabin|MG|MG
+Karabin maszynowy|Machine gun|Maschinengewehr
+Silnik ledwo działa. Jedź do warsztatu|The engine barely runs. Drive to a garage|Der Motor läuft kaum noch. Fahr zur Werkstatt
+Drift stracony|Drift lost|Drift verloren
+Radiowóz wyłączony|Police car disabled|Streifenwagen ausgeschaltet
+Zniszczony fotoradar|Speed camera destroyed|Blitzer zerstört
+Drift|Drift|Drift
+Blisko!|Near miss|Knapp vorbei
+Fotoradar|Speed camera|Blitzer
+rekord|record|Rekord
+Przebita opona|Tyre punctured|Reifen geplatzt
+Blokada na drodze|Roadblock ahead|Straßensperre voraus
+Najpierw zgub policję|Lose the police first|Häng zuerst die Polizei ab
+Naprawa|Repair|Reparatur
+Policja straciła trop|The police lost your trail|Die Polizei hat deine Spur verloren
+Ucieczka przed policją|Escaped the police|Der Polizei entkommen
+Mandat|Fine|Bußgeld
+Ulepszenia|Upgrades|Upgrades
+Opony|Tyres|Reifen
+Hamulce|Brakes|Bremsen
+Odchudzenie|Weight reduction|Gewichtsreduktion
+Nitro|Nitro|Nitro
+Komplet|Maxed|Maximal
+Tunel powietrzny|Slipstream|Windschatten
+Runda po mieście|City laps|Stadtrunden
+Obwodnica|Ring road|Ringstraße
+Leśna serpentyna|Forest switchbacks|Waldserpentinen
+Wschodni sprint|Eastern sprint|Ostsprint
+Start!|Go!|Los!
+Okrążenie|Lap|Runde
+Meta|Finish|Ziel
+Koniec wyścigu|Race over|Rennen beendet
+Wygrana!|You won|Gewonnen
+miejsce|place|Platz
+Enter: zamknij|Enter: close|Enter: schließen
+napraw auto|repair the car|Auto reparieren
+Enter: zmień lakier i zgub policję|Enter: respray and lose the police|Enter: umlackieren und Polizei abhängen
+Auto jest sprawne|The car is fine|Das Auto ist in Ordnung
+Enter: warsztat i ulepszenia|Enter: garage and upgrades|Enter: Werkstatt und Upgrades
+nagroda|prize|Preisgeld
+Shift: nitro   Spacja: ręczny   Enter: wyścig lub warsztat   B: klakson   V: kamera   H: policja   R: na drogę   M: mapa|Shift: nitro   Space: handbrake   Enter: race or garage   B: horn   V: camera   H: police   R: back to road   M: map|Shift: Nitro   Leertaste: Handbremse   Enter: Rennen oder Werkstatt   B: Hupe   V: Kamera   H: Polizei   R: zurück zur Straße   M: Karte
+Czołgi czy auta|Tanks or cars|Panzer oder Autos
+Czołgi|Tanks|Panzer
+Auta|Cars|Autos
+Kampania, Król wzgórza, multiplayer|Campaign, King of the Hill, multiplayer|Kampagne, König des Hügels, Mehrspieler
+Jazda swobodna, wyścigi, policja|Free drive, races, police|Freie Fahrt, Rennen, Polizei
+Ręczny|Handbrake|Handbremse
+Wyścig lub warsztat|Race or garage|Rennen oder Werkstatt
+Klakson|Horn|Hupe
+Światła|Lights|Licht
+Kierunkowskaz w lewo|Left indicator|Blinker links
+Kierunkowskaz w prawo|Right indicator|Blinker rechts
+Wróć na drogę|Back to road|Zurück zur Straße
+Wezwij policję|Call the police|Polizei rufen
+Kontrola trakcji|Traction control|Traktionskontrolle
+Skrzynia ręczna lub automat|Manual or automatic gearbox|Schalt- oder Automatikgetriebe
+Zmień auto|Change car|Auto wechseln
+Przerwij wyścig|Abandon race|Rennen abbrechen
