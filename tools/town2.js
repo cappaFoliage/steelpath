@@ -78,6 +78,9 @@ const vdOver=(b,y)=>b.vd!==undefined&&(b.vdk||(b.vr?y<b.vd-1.7:y>b.vd-1.7))
 let vdNr=null
 const vdEx=(x,z)=>GEO.ex.some(r=>r.k>2&&r.k<6&&r.p.some((p,i)=>i&&onSeg(r.p[i-1],p,x,z)[1]<r.w+.7))
 function vdBuild(G,put){let X=GEO;if(!X.vd?.length)return;vdNr=tcIdx(X);let gm=ground.material;if(!X.vd?.length)return;for(let v of X.vd){let a=atan2(v.uz,v.ux),w=v.w,cc=NATW[3].clone().multiplyScalar(1.25),bl=v.sty===1?col(.05,.17,.50):v.sty===2?col(.40,.43,.45):col(.17,.24,.32),ye=v.sty===1?col(.62,.40,.03):cc,rl=v.sty===1?col(.36,.38,.40):bl,i0=G.P.length,st=col(.36,.38,.40),lw=(v.lw+3.1)*v.sk,top=v.y-.02,lo=v.y0-3
+// droga pod spodem bywa łukiem: liczy się jej prawdziwy przebieg, a nie prosta przez środek mostu
+let sLo=(s,l)=>{let x=v.x+v.ux*s-v.uz*l,z=v.z+v.uz*s+v.ux*l,m=1e9;for(let r of X.rr){if(r.n!==v.r.n)continue;for(let i=1;i<r.p.length;i++){let [a,b]=r.p[i-1],[c,d]=r.p[i],k=(c-a)**2+(d-b)**2;if(k<.01||abs(a-x)>300)continue;let t=clamp(((x-a)*(c-a)+(z-b)*(d-b))/k,0,1);m=min(m,hypot(a+(c-a)*t-x,b+(d-b)*t-z)-r.w)}}return m}
+if(v.r)for(let q of [-1,1])for(let l of [-w-1.4,0,w+1.4])while(lw<VLH-4&&sLo(q*lw,l)<1.2)lw+=.25;
 let D=new Drape;VDY=(x,z)=>v.y+v.sl*vdLocal(v,x,z)[0];let e=s=>[v.x+v.ux*s,v.z+v.uz*s],pl=[];for(let s=-VLH-.9;s<=VLH+.91;s+=(VLH*2+1.8)/8)pl.push(e(s));D.ribbon(pl,w,v.dk?2:5,.05);D.build(roadMat());VDY=null
 G.at(v.x,0,v.z,a)
 // ustrój: płyta, belka skrajna, gzyms
@@ -87,9 +90,9 @@ let n=Math.round((lw*2+4)/1.6),L=lw*2+4;for(let i=0;i<=n;i++)G.box(-L/2+L*i/n,to
 sgAdd({x:v.x-v.uz*q*(w+1.05),z:v.z+v.ux*q*(w+1.05),w:lw+2.4,d:.12,rot:true,cos:v.ux,sin:v.uz,vd:v.y,vr:1})}
 // przyczółki ze skośną ścianą i nasypy za nimi
 // najmniejsza odległość wzdłuż pomostu, przy której bok przyczółka nie wchodzi na skośną drogę pod spodem
-let sIn=(q,l)=>{let a=-v.ux*v.lz+v.uz*v.lx,b=v.uz*v.lz+v.ux*v.lx,g=Math.sign(q*a)||1;return (v.lw+1.7-g*l*b)/max(.35,abs(a))};for(let q of [-1,1]){let x0=q*lw,x1=q*(lw+1.5),W=w+1.25;let P=(x,y,z)=>[x,y,z],qd=(p,l,c)=>{if(q<0)p=p.slice().reverse();G.poly(p,p.map(t=>[t[2]+t[0],-t[1]]),l,c)}
+let sIn=(q,l)=>{let a=-v.ux*v.lz+v.uz*v.lx,b=v.uz*v.lz+v.ux*v.lx,g=Math.sign(q*a)||1;let s=(v.lw+1.7-g*l*b)/max(.35,abs(a));if(v.r)while(s<VLH-1&&sLo(q*s,l)<1.1)s+=.3;return s};for(let q of [-1,1]){let x0=q*lw,x1=q*(lw+1.5),W=w+1.25;let P=(x,y,z)=>[x,y,z],qd=(p,l,c)=>{if(q<0)p=p.slice().reverse();G.poly(p,p.map(t=>[t[2]+t[0],-t[1]]),l,c)}
 qd([P(x0,lo,W),P(x0,lo,-W),P(x0,top-.84,-W),P(x0,top-.84,W)].reverse(),LAY.concrete,cc);for(let k of [-1,1]){let z=k*W,p=[P(x0,lo,z),P(x1+q*2.6,lo,z),P(x1+q*6.2,top-.5,z),P(x0,top-.5,z)];if(q*k<0)p.reverse();G.poly(p,p.map(t=>[t[0],-t[1]]),LAY.concrete,cc.clone().multiplyScalar(.92))}
-let g=new T.BufferGeometry,V=[],I=[],N=[],U=[],M=10,xe=VLH+7,xs=lw+.4;for(let i=0;i<=M;i++){let t=i/M,x=xs+(xe-xs)*t,hw=w+1.35,cap=max(.12,(i?1:0)*min(1,t*3.2)),y=(x>VLH-1?min(v.y+v.sl*q*x,v.pf(q*x)-.06):v.y+v.sl*q*x)-.05;for(let [l,h] of [[-hw-(VCL+3)*1.55*cap,-(VCL+3)*(i?1:1)],[-hw,0],[hw,0],[hw+(VCL+3)*1.55*cap,-(VCL+3)]]){let X_=q*x,wx=v.x+v.ux*X_-v.uz*l,wz=v.z+v.uz*X_+v.ux*l;V.push(wx,y+h,wz);U.push(wx,wz);let ny=h||1;let nl=h?Math.sign(l)*.54:0,nn=h?.84:1;N.push(-v.uz*nl,nn,v.ux*nl)}}
+let g=new T.BufferGeometry,V=[],I=[],N=[],U=[],M=10,xe=VLH+7,xs=lw+.4;for(let i=0;i<=M;i++){let t=i/M,x=xs+(xe-xs)*t,hw=w+1.35,cap=max(.12,(i?1:0)*min(1,t*3.2)),y=(x>VLH-1?min(v.y+v.sl*q*x,v.pf(q*x)-.06):v.y+v.sl*q*x)-.05;let toe=k=>{let e=(VCL+3)*1.55*cap;if(v.r)while(e>.4&&sLo(q*x,k*(hw+e))<1)e-=.25;return k*(hw+e)};for(let [l,h] of [[toe(-1),-(VCL+3)],[-hw,0],[hw,0],[toe(1),-(VCL+3)]]){let X_=q*x,wx=v.x+v.ux*X_-v.uz*l,wz=v.z+v.uz*X_+v.ux*l;V.push(wx,y+h,wz);U.push(wx,wz);let ny=h||1;let nl=h?Math.sign(l)*.54:0,nn=h?.84:1;N.push(-v.uz*nl,nn,v.ux*nl)}}
 for(let i=0;i<M;i++)for(let k=0;k<3;k++){let o=i*4+k,b=o+4;q>0?I.push(o,b+1,b,o,o+1,b+1):I.push(o,b,b+1,o,b+1,o+1)}
 g.setAttribute('position',new T.Float32BufferAttribute(V,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);let m=new T.Mesh(g,gm);m.receiveShadow=true;m.userData.own=1;scene.add(m)
 // schody na skarpie

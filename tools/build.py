@@ -1,5 +1,5 @@
 import re,sys,io,hashlib,json,os
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));V='2.19.0'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));V='2.19.1'
 rd=lambda p:io.open(os.path.join(R,p),encoding='utf-8',newline='').read()
 s=rd('before/index.html')
 def sub(a,b,n=1):
