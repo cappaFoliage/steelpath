@@ -1,10 +1,10 @@
-# Steel Path 2.19.1
+# Steel Path 2.20.0
 
-Gra 3D na Windows: czołgi (kampania, Król wzgórza, multiplayer) i auta (jazda swobodna, wyścigi, policja) na ośmiu mapach, wszystkie w obu trybach, w tym Dobrodzień i Hochdorf LU. Budynki można burzyć na wszystkich mapach. Do tego pogoda, pora dnia, ruch uliczny jeżdżący pasami i zgodnie z kierunkami ulic oraz wyścigi bez ruchu.
+Gra 3D na Windows: czołgi (kampania, Król wzgórza, multiplayer) i auta (jazda swobodna, wyścigi, policja) na dziewięciu mapach, wszystkie w obu trybach, w tym Dobrodzień, Hochdorf LU i Dobrodzień 2: miasto z okolicą w promieniu 5 km w skali 1:1, odtworzone z danych. Budynki można burzyć na wszystkich mapach. Do tego pogoda, pora dnia, ruch uliczny jeżdżący pasami i zgodnie z kierunkami ulic oraz wyścigi bez ruchu.
 
 ## Jak zagrać
-1. Pobierz cały folder `Gra 2.19.1 (Windows)` i rozpakuj go. Jeśli Dysk poda kilka ZIP-ów, rozpakuj wszystkie w jedno miejsce.
-2. Uruchom `Zloz-gre.bat`. Złoży 20 części w `Steel-Path-Windows.zip` i sprawdzi, czy plik jest cały.
+1. Pobierz cały folder `Gra 2.20.0 (Windows)` i rozpakuj go. Jeśli Dysk poda kilka ZIP-ów, rozpakuj wszystkie w jedno miejsce.
+2. Uruchom `Zloz-gre.bat`. Złoży 21 części w `Steel-Path-Windows.zip` i sprawdzi, czy plik jest cały.
 3. Rozpakuj `Steel-Path-Windows.zip` i uruchom `Steel-Path.exe`.
 
 Od wersji 2.6.1 gra sama pobiera nowe wersje z folderu `Steel Path OTA` na Dysku. Starsze kopie trzeba raz zainstalować od nowa. Sterowanie Spotify i zapamiętywanie listy plików z muzyką (nowe w 2.7.0) działają dopiero po pobraniu całej gry.
@@ -22,12 +22,12 @@ Budowanie (Python 3.12):
 
 Ostatnie polecenie tworzy pliki aktualizacji. Wszystkie trzeba wrzucić do folderu `Steel Path OTA`.
 
-Kod jest w dwóch częściach. Po pobraniu trzeba je złożyć w wierszu poleceń:
+Kod jest w trzech częściach. Po pobraniu trzeba je złożyć w wierszu poleceń:
 
-    copy /b Steel-Path-kod-2.19.1.zip.01+Steel-Path-kod-2.19.1.zip.02 Steel-Path-kod-2.19.1.zip
-    copy /b steel-path.bundle.01+steel-path.bundle.02 steel-path.bundle
+    copy /b Steel-Path-kod-2.20.0.zip.01+Steel-Path-kod-2.20.0.zip.02+Steel-Path-kod-2.20.0.zip.03 Steel-Path-kod-2.20.0.zip
+    copy /b steel-path.bundle.01+steel-path.bundle.02+steel-path.bundle.03 steel-path.bundle
 
-Mapy Dobrodzienia i Hochdorfu są w `tools/geo/` i `tools/geomap.js`. Dane: © OpenStreetMap contributors, GUGiK (geoportal.gov.pl), © swisstopo. Szerokości ulic: BDOT10k i swissTLM3D. Wygląd wybranych budynków dobrano według zdjęć z Wikimedia Commons (samych zdjęć tu nie ma).
+Mapa Dobrodzień 2 powstaje ze skryptów w `tools/geo2/` (opis, źródła i ograniczenia w `tools/geo2/README.md`). Mapy Dobrodzienia i Hochdorfu są w `tools/geo/` i `tools/geomap.js`. Dane: © OpenStreetMap contributors (ODbL), GUGiK (geoportal.gov.pl), © swisstopo. Szerokości ulic: BDOT10k i swissTLM3D. Wygląd wybranych budynków dobrano według zdjęć z Wikimedia Commons (samych zdjęć tu nie ma).
 
 ## Czego tu nie ma
 Modele i dźwięki z cudzych paczek (McLaren W1, BMW E36, E60, E92, F36 i kierowca) nie są częścią repozytorium. Bez nich gra używa własnych modeli i dźwięków.
