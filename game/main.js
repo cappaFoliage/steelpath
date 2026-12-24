@@ -18,6 +18,16 @@ ipcMain.handle('lan',async e=>{ // serwer pokoju w sieci lokalnej startuje dopie
 ipcMain.handle('ver',e=>local(e)?{v:up.running(),on:up.configured()}:null);
 ipcMain.handle('check',async e=>{if(!local(e))return null;try{return await up.check()}catch(x){console.warn('update:',x.message);return {state:'error'}}});
 ipcMain.handle('mod',(e,n)=>{if(!local(e)||!/^[a-z0-9]{1,20}$/.test(n))return null;try{return fs.readFileSync(path.join(__dirname,'mods',n+'.bin'))}catch{return null}});
+// ===== uwagi głosowe: dźwięk, dziennik i zdjęcia tylko na tym dysku =====
+let nt=null;const ntEnd=()=>{if(!nt)return;try{fs.writeFileSync(path.join(nt,'koniec.txt'),'ok')}catch{}nt=null};
+ipcMain.handle('note',(e,o)=>{if(!local(e)||!o)return false;try{
+  if(o.op==='start'){ntEnd();const d=new Date(),p=n=>String(n).padStart(2,'0');nt=path.join(app.getPath('userData'),'uwagi',d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes())+'-'+p(d.getSeconds()));fs.mkdirSync(nt,{recursive:true});return true}
+  if(!nt)return false;
+  if(o.op==='wav'&&o.d?.length<1e6)fs.appendFileSync(path.join(nt,'glos.pcm'),Buffer.from(o.d));
+  else if(o.op==='log'&&typeof o.s==='string'&&o.s.length<4000)fs.appendFileSync(path.join(nt,'trasa.jsonl'),o.s+'\n');
+  else if(o.op==='img'&&Number.isInteger(o.k)&&o.d?.length<5e6)fs.writeFileSync(path.join(nt,'z'+o.k+'.jpg'),Buffer.from(o.d));
+  else if(o.op==='end')ntEnd();return true}catch(x){console.warn('uwagi:',x.message);return false}});
+app.on('before-quit',ntEnd);
 ipcMain.on('booted',e=>{if(local(e)){clearTimeout(bootT);up.booted()}});
 ipcMain.on('restart',e=>{if(local(e)){app.relaunch();app.exit(0)}});
 // ===== tryb wyświetlania =====

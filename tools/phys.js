@@ -8,17 +8,21 @@ CARS[3].ph={m:1375,wf:.50,h:.47,t:1.50,I:1950,mu:1.10,sy:.135,rf:.60,clf:.05,clr
 C:[[0,110],[1000,185],[1500,235],[2000,290],[2500,365],[3000,480],[3500,570],[4000,586],[4500,580],[5000,500],[5500,500],[6000,480],[6500,484],[7000,392],[7500,300],[8000,100]]}
 for(let i of [0,1,3])CARS[i].ph.T=pch(CARS[i].ph.C)
 // drift: ręczny w skręcie, gaz w ostrym zakręcie albo uślizg z gazem. Kierownica ustala kąt, kontra prostuje albo przerzuca auto na drugą stronę
-function drift(c,k,dt,gas,rev){let V=hypot(c.u,c.v),b=c.u>2?atan2(c.v,c.u):0,ok=c.tc!==false&&!rev&&c.u>1&&V>2.6&&abs(b)<1.5,st=abs(k.st);c.dq=ok&&gas>.6&&st>.6&&V<28?(c.dq||0)+dt:0
-let on=ok&&(k.hb&&st>.3||abs(b)>.2&&gas>.3&&V>5||c.dq>.3)&&!(c.brk>.5),d=c.df||0;d+=((on?1:0)-d)*(1-Math.exp(-dt*(on?7:gas<.1||c.brk>.5?5:2.4)));if(!ok)d*=.8
+// raz zaczęty drift trwa, dopóki auto naprawdę jedzie bokiem: puszczenie gazu, skrętu albo hamulec nie oddają przyczepności od razu
+function drift(c,k,dt,gas,rev){let V=hypot(c.u,c.v),b=c.u>.5?atan2(c.v,c.u):0,ok=c.tc!==false&&!rev&&c.u>.5&&V>2.6&&abs(b)<1.5,st=abs(k.st),was=(c.df||0)>.3;c.dq=ok&&gas>.6&&st>.6&&V<28?(c.dq||0)+dt:0
+let on=ok&&(k.hb&&st>.3||abs(b)>.2&&gas>.3&&V>5||c.dq>.3||was&&abs(b)>.1&&V>3.5)&&!(c.brk>.5&&!was),d=c.df||0;d+=((on?1:0)-d)*(1-Math.exp(-dt*(on?7:gas<.1||c.brk>.5?3:1.8)));if(!ok)d*=Math.exp(-dt*4)
 if(abs(b)>.09)c.dd=-Math.sign(b);else if(st>.3)c.dd=Math.sign(k.st);c.dd||=1;c.di=(c.di||0)+(k.st*c.dd-(c.di||0))*(1-Math.exp(-dt*5))
-c.dT=clamp((.09+.58*c.di)*(.62+.38*gas)+(k.hb?.14:0),-.25,.85)*clamp(1.35-V/85,.55,1)*clamp(V/9,.5,1);return c.df=d<.01?0:d}
+// kąt bez trzymania skrętu: z gazem zostaje, bez gazu powoli się domyka, kontra domyka go szybko
+let a=clamp(-b*c.dd,0,.75);if(st>.2&&k.st*c.dd>0)c.dh=a;else c.dh=min(c.dh||0,a+.06)*Math.exp(-dt*(k.st*c.dd<-.2?3.2:c.brk>.3?1.6:.22+(1-gas)*1.2))
+let w=clamp((.09+.58*c.di)*(.62+.38*gas)+(k.hb?.14:0),-.25,.85)*clamp(1.35-V/85,.55,1)*clamp(V/9,.5,1);c.dT=k.st*c.dd<-.2?w+c.dh*.5:max(w,c.dh);c.dm=max(d,(c.dm||0)-dt*.8);return c.df=d<.01?0:d}
 const TB=2.32,TCx=1.35,SX0=.09
 function carStep(c,k,dt){let s=c.s,p=s.ph;if(k.ai||!p)return carStepAI(c,k,dt)
 let W=c.wh;if(!W||c.wt!==1){let q=c.u/s.rr;W=c.wh=[c.u/s.rf,c.u/s.rf,q,q];c.wt=1;c.fy=[0,0,0,0];c.bo=0;c.axp=c.ayp=0}
 let m=p.m,lf=s.wb*(1-p.wf),lr=s.wb*p.wf,xo=lf-s.wb/2,esc=c.tc!==false&&!k.hb,n=Math.ceil(dt*500),h=dt/n,f=dir(c.a),rx=cos(c.a),rz=-sin(c.a)
-if(abs(c.u)<1.2&&!(abs(W[2])*s.rr>4)){if(k.th<0)c.rev=true;if(k.th>0)c.rev=false}
+// gaz zawsze napędza do przodu, także w locie bokiem i tyłem; wsteczny włącza się dopiero, gdy auto naprawdę stoi
+if(k.th>0)c.rev=false;else if(k.th<0&&abs(c.u)<1.2&&(abs(c.v)<1.5||c.rev)&&!(abs(W[2])*s.rr>4))c.rev=true
 let rev=c.rev,gas=rev?max(0,-k.th):max(0,k.th),brk=rev?max(0,k.th):max(0,-k.th);c.gas=gas;c.brk=brk
-let df=drift(c,k,dt,gas,rev),mk=df*.24,sg_=min(1,abs(k.st)*gas),spin=k.bo?3:.04+sg_*.2*clamp(1.6-abs(c.u)/22,0,1)+gas*.3*clamp(1-abs(c.u)/7,0,1)+df*.75
+let df=drift(c,k,dt,gas,rev),dm=c.dm||0,mk=dm*.24,side=!rev&&hypot(c.u,c.v)>2.5?clamp((abs(atan2(c.v,max(c.u,.01)))-.3)/.4,0,1):0,sg_=min(1,abs(k.st)*gas),spin=k.bo?3:.04+sg_*.2*clamp(1.6-abs(c.u)/22,0,1)+gas*.3*clamp(1-abs(c.u)/7,0,1)+max(df*.75,side*1.15*gas)
 let su=[0,1,2,3].map(i=>{let a=i<2?s.wb/2:-s.wb/2,b=(i%2?.5:-.5)*p.t;return rideSurf(c.x+f.x*a+rx*b,c.z+f.z*a+rz*b)?1:.52}),off=su.filter(v=>v<1).length
 let slope=(height(c.x+f.x*1.5,c.z+f.z*1.5)-height(c.x-f.x*1.5,c.z-f.z*1.5))/3
 // skrzynia: automat patrzy na prędkość auta, nie na buksujące koła
@@ -41,7 +45,7 @@ let lim=c.rpm>s.red||rev&&av>11?0:1,Te=on?p.T(c.rpm)*(p.na+(1-p.na)*c.bo)*gas*li
 let Tb=on&&rpmW>1000?p.eb*rpmW/1000*(1-gas):0,Td=(Te*.90-Tb)*G*(rev?-1:1)/2,I2=p.Iw+(eng?p.Ie*G*G/2:0)
 let dl=clamp((W[2]-W[3])*420,-(p.pre+p.lock*abs(Td)),p.pre+p.lock*abs(Td)),X=0,Y=0,M=0
 for(let i=0;i<4;i++){let F=i<2,x=F?lf:-lr,y=(i%2?-.5:.5)*p.t,vx=u-w*y,vy=v+w*x,cs=F?cos(c.st):1,sn=F?sin(c.st):0,vl=vx*cs+vy*sn,vs=-vx*sn+vy*cs,r=R[i],N=Z[i],mu=p.mu*su[i]*(F?1+df*.12:1-mk)*clamp(1.09-.09*N/Fz0,.72,1.15),mN=mu*N+1,de=max(abs(vl),3)
-let left=Math.sqrt(max(.09,1-min(1,abs(c.fy[i])/mN)**2)),t=0,J=F?p.Iw:I2,b=brk*(F?p.bf:p.br)
+let left=Math.sqrt(max(.09,1-min(1,abs(c.fy[i])/mN)**2)),t=0,J=F?p.Iw:I2,b=brk*(F?p.bf:p.br)+(F&&gas&&!rev&&u<-1?gas*p.bf*.7:0)
 if(!F){t=Td+(i===2?-dl:dl);if(c.tc!==false&&Te){let sl=((rev?-1:1)*(W[i]*r-vl))/de-spin,q2=mN*r*(left+(1-left)*max(df,spin>1?1:sg_*.6))*(.96+spin*.8)*clamp(1.9-sl*9,0,1);if(abs(t)>q2)tcn++;t=clamp(t,-q2,q2)}if(k.hb)b+=p.hb;if(k.bo)b=0}else if(k.bo)b=p.bf*2
 if(b&&!k.bo&&!(k.hb&&!F)&&V2>2)b=min(b,mN*r*left*.97*clamp(1.9-(vl-W[i]*r)/de*Math.sign(vl)*9,0,1))
 let sx=(W[i]*r-vl)/de,sy=vs/de,rho=hypot(sx/SX0,sy/p.sy)+1e-6,P=mN*sin(TCx*Math.atan(TB*rho))/rho,kx=P/SX0,D=J+h*kx*r*r/de
@@ -49,7 +53,7 @@ let o=(W[i]*J+h*(t+kx*vl/de*r))/D,d=h*b/D;o=abs(o)<=d?0:o-Math.sign(o)*d;W[i]=o
 let fx=clamp(kx*(o*r-vl)/de,-mN,mN),fy=-P/p.sy*sy;c.fy[i]=fy;let bx=fx*cs-fy*sn,by=fx*sn+fy*cs;X+=bx;Y+=by;M+=x*by-y*bx
 if(!F)ws=max(ws,abs(o*r-vl));al[F?0:1]=max(al[F?0:1]*.9,abs(atan2(vs,max(abs(vl),2))))}
 let dr=s.k*u*av+m*G9*.012*Math.sign(u)*min(1,av)+off*.25*m*1.1*Math.sign(u)*min(1,av/2)
-if(esc&&V2>4){let ref=clamp(u*Math.tan(c.st-be*.75)/s.wb,-p.mu*G9*.95/V2,p.mu*G9*.95/V2),e=ref-w,sl=abs(atan2(v,av));if(abs(e)>.05||sl>.09){M+=(1-df)*clamp(e*p.I*5,-m*4.2,m*4.2);if(sl>.09)dr+=(1-df)*m*min(3,(sl-.09)*16)*Math.sign(u)}}
+if(esc&&V2>4){let ref=clamp(u*Math.tan(c.st-be*.75)/s.wb,-p.mu*G9*.95/V2,p.mu*G9*.95/V2),e=ref-w,sl=abs(atan2(v,av));if(abs(e)>.05||sl>.09){M+=(1-dm)*clamp(e*p.I*5,-m*4.2,m*4.2);if(sl>.09)dr+=(1-dm)*(1-side*gas)*m*min(3,(sl-.09)*16)*Math.sign(u)}}
 let px=0,py=0;if(df>.02&&V2>4&&u>0){let b=atan2(v,u),g=c.ayp/max(V2,5),q=clamp(g+3.4*(b+c.dT*c.dd),-2.7,2.7);M+=p.I*df*clamp(7*(q-w),-17,17);let z=df*gas*1.5*(1+1.2*clamp(1-V2/9,0,1))*clamp((34-V2)/8,0,1);px=z*u/V2;py=z*v/V2;let y=df*c.dd*max(0,c.di)*(.4+.6*gas)*5.2*clamp(V2/14,.3,1);px-=y*v/V2;py+=y*u/V2}
 let ax=(X-dr)/m-G9*slope+px,ay=Y/m+py;c.u+=(ax+w*v)*h;c.v+=(ay-w*u)*h;c.w+=M/p.I*h
 let kf=1-Math.exp(-h*14);c.axp+=(X/m-c.axp)*kf;c.ayp+=(ay-c.ayp)*kf;c.ax+=(ax-c.ax)*h*9;c.ay+=(-ay-c.ay)*h*9

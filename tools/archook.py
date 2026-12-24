@@ -9,7 +9,7 @@ sub("(speed*me.turnRate*(k.Space?1.6:1)-me.lateral*grip*(k.Space?5:11))","(speed
 sub("*max(.42,1.12-abs(speed)*.026)*pt*","*max(.62,1.22-abs(speed)*.022)*pt*")
 sub("Math.exp(-h*LD*(turn?5.2*pt+1:8))","Math.exp(-h*LD*(turn?8*pt+1:12))")
 # auto
-sub("mk=df*.24,","mk=df*.42,")
+sub("mk=dm*.24,","mk=dm*.42,")
 sub("if(V2<.6&&!gas){let q2=","carGrip(c,k,df,brk,h);if(V2<.6&&!gas){let q2=")
 # tryb jazdy
 sub("const saveRide=","if(RT_.cpv!==1){RT_.cpv=1;RT_.cops=false}\nconst saveRide=")

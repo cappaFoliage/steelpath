@@ -517,3 +517,13 @@ Mgła|Fog|Nebel
 Zmienia się od razu, bez wczytywania mapy.|Changes at once, without reloading the map.|Ändert sich sofort, ohne die Karte neu zu laden.
 Miasto i okolica w promieniu 5 km. Rozbij 6 wozów i zajmij rynek. Dane mapy: © OpenStreetMap contributors, GUGiK.|The town and everything within 5 km. Destroy 6 tanks and take the market square. Map data: © OpenStreetMap contributors, GUGiK.|Die Stadt und alles im Umkreis von 5 km. Zerstöre 6 Panzer und nimm den Marktplatz ein. Kartendaten: © OpenStreetMap contributors, GUGiK.
 Koniec mapy|Edge of the map|Ende der Karte
+Nagrywaj uwagi głosem|Record voice notes|Sprachnotizen aufnehmen
+Uwagi głosowe działają dopiero po zainstalowaniu nowej wersji gry.|Voice notes need the new version of the game installed.|Sprachnotizen brauchen die neu installierte Spielversion.
+Włączam mikrofon|Turning on the microphone|Mikrofon wird eingeschaltet
+Nie ma dostępu do mikrofonu. Sprawdź go w ustawieniach prywatności Windows.|No access to the microphone. Check it in Windows privacy settings.|Kein Zugriff auf das Mikrofon. Prüfe es in den Windows-Datenschutzeinstellungen.
+Mikrofon został odłączony. Nagranie jest zapisane.|The microphone was unplugged. The recording is saved.|Das Mikrofon wurde getrennt. Die Aufnahme ist gespeichert.
+Nie udało się zacząć nagrywania.|Could not start recording.|Aufnahme konnte nicht gestartet werden.
+Nagranie zapisane na tym komputerze. Napisz do Claude: gotowe.|Recording saved on this computer. Tell Claude: done.|Aufnahme auf diesem Computer gespeichert. Schreib Claude: fertig.
+Nagrywam uwagi|Recording notes|Notizen werden aufgenommen
+koniec|stop|Ende
+Gęstość ruchu|Traffic density|Verkehrsdichte
