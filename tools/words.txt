@@ -385,3 +385,133 @@ Przez rynek|Across the market square|Über den Marktplatz
 Polna szosa|Field road|Feldstraße
 Do cegielni|To the brickworks|Zur Ziegelei
 Paliwa|Fuel|Tankstelle
+Wytrzymałość|Hit points|Strukturpunkte
+Obrażenia|Damage|Schaden
+Strzałki: kategoria, Enter: wejdź, Backspace: zamknij|Arrows: category, Enter: open, Backspace: close|Pfeile: Kategorie, Enter: öffnen, Rücktaste: schließen
+Górna płyta|Upper plate|Obere Platte
+Dolna płyta|Lower plate|Untere Platte
+Bok kadłuba|Hull side|Wannenseite
+Tył kadłuba|Hull rear|Wannenheck
+Czoło wieży|Turret front|Turmfront
+Bok wieży|Turret side|Turmseite
+Tył wieży|Turret rear|Turmheck
+Strop|Roof|Dach
+Jarzmo działa|Gun mantlet|Geschützblende
+Gąsienica|Track|Kette
+górna płyta|upper plate|obere Platte
+dolna płyta|lower plate|untere Platte
+bok kadłuba|hull side|Wannenseite
+tył kadłuba|hull rear|Wannenheck
+czoło wieży|turret front|Turmfront
+bok wieży|turret side|Turmseite
+tył wieży|turret rear|Turmheck
+strop|roof|Dach
+jarzmo działa|gun mantlet|Geschützblende
+gąsienica|track|Kette
+Wybuch na pancerzu|Burst on armour|Explosion auf der Panzerung
+Nie przebito|No penetration|Kein Durchschlag
+Pancerz reaktywny zatrzymał pocisk|Reactive armour stopped the shell|Reaktivpanzerung hat das Geschoss gestoppt
+Pancerz reaktywny|Reactive armour|Reaktivpanzerung
+Pancerz kadłuba|Hull armour|Wannenpanzerung
+Pancerz wieży|Turret armour|Turmpanzerung
+brak|none|keine
+Toniesz! Wyjedź z wody|You are drowning! Leave the water|Du sinkst! Fahr aus dem Wasser
+Czołg utonął|Tank drowned|Panzer versunken
+utonął|drowned|ist ertrunken
+Dymy|Smoke|Rauch
+Dymy gotowe za|Smoke ready in|Rauch bereit in
+Naprawa gotowa za|Repair ready in|Reparatur bereit in
+Moduły naprawione|Modules repaired|Module repariert
+Ten czołg nie ma APS|This tank has no APS|Dieser Panzer hat kein APS
+APS włączony|APS on|APS an
+APS wyłączony|APS off|APS aus
+Wyłączony|Off|Aus
+Gotowy|Ready|Bereit
+Dymy i naprawa bez czekania|Reset smoke and repair|Rauch und Reparatur zurücksetzen
+Mysz|Mouse|Maus
+Klawisze|Keys|Tasten
+Kliknij klawisz, a potem naciśnij nowy. Esc anuluje.|Click a key, then press the new one. Esc cancels.|Taste anklicken, dann die neue drücken. Esc bricht ab.
+Przywróć domyślne|Restore defaults|Standard wiederherstellen
+Stałe: Esc menu, F4 menu deweloperskie, F11 pełny ekran, rolka zbliżenie.|Fixed: Esc menu, F4 developer menu, F11 full screen, wheel zoom.|Fest: Esc Menü, F4 Entwicklermenü, F11 Vollbild, Mausrad Zoom.
+Naciśnij klawisz|Press a key|Taste drücken
+Brak|None|Keine
+Jazda do przodu|Drive forward|Vorwärts
+Jazda do tyłu|Reverse|Rückwärts
+Skręt w lewo|Turn left|Links lenken
+Skręt w prawo|Turn right|Rechts lenken
+Hamulec|Brake|Bremse
+Strzał|Fire|Feuern
+Celownik|Gun sight|Zielfernrohr
+Pocisk podkalibrowy|APCR shell|APCR-Geschoss
+Pocisk kumulacyjny|HEAT shell|HEAT-Geschoss
+Pocisk burzący|HE shell|HE-Geschoss
+Włącz lub wyłącz APS|Turn APS on or off|APS ein- oder ausschalten
+Wyniki|Scoreboard|Punktestand
+Rozkaz: atak|Order: attack|Befehl: Angriff
+Rozkaz: obrona|Order: defend|Befehl: Verteidigen
+Rozkaz: za mną|Order: follow me|Befehl: Mir folgen
+Gaz|Throttle|Gas
+Hamulec i cofanie|Brake and reverse|Bremse und rückwärts
+Bieg w górę|Shift up|Hochschalten
+Bieg w dół|Shift down|Herunterschalten
+Ciszej|Quieter|Leiser
+Głośniej|Louder|Lauter
+Spacja|Space|Leertaste
+Lewy Shift|Left Shift|Linke Umschalttaste
+Prawy Shift|Right Shift|Rechte Umschalttaste
+Lewy Ctrl|Left Ctrl|Strg links
+Prawy Ctrl|Right Ctrl|Strg rechts
+Lewy Alt|Left Alt|Alt links
+Prawy Alt|Right Alt|Alt rechts
+Lewy przycisk myszy|Left mouse button|Linke Maustaste
+Środkowy przycisk myszy|Middle mouse button|Mittlere Maustaste
+Prawy przycisk myszy|Right mouse button|Rechte Maustaste
+Boczny przycisk myszy 1|Side mouse button 1|Seitliche Maustaste 1
+Boczny przycisk myszy 2|Side mouse button 2|Seitliche Maustaste 2
+Strzałka w górę|Up arrow|Pfeil hoch
+Strzałka w dół|Down arrow|Pfeil runter
+Strzałka w lewo|Left arrow|Pfeil links
+Strzałka w prawo|Right arrow|Pfeil rechts
+Godzina|Time|Uhrzeit
+Kółko z porą dnia. Przejście między dniem, wieczorem i nocą wczytuje mapę od nowa.|Time of day dial. Moving between day, evening and night reloads the map.|Tageszeit-Rad. Der Wechsel zwischen Tag, Abend und Nacht lädt die Karte neu.
+Mysz lub strzałki: godzina, Enter: ustaw, Backspace: cofnij|Mouse or arrows: time, Enter: set, Backspace: undo|Maus oder Pfeile: Uhrzeit, Enter: setzen, Backspace: zurück
+Świt|Dawn|Morgen
+Dzień|Day|Tag
+Wieczór|Evening|Abend
+Noc|Night|Nacht
+Karabin maszynowy, drugi klawisz|Machine gun, second key|Maschinengewehr, zweite Taste
+Ogólne|General|Allgemein
+Mod menu|Mod menu|Mod-Menü
+Mod menu, gdy jest otwarte|Mod menu, while open|Mod-Menü, wenn geöffnet
+Ściągawka klawiszy (przytrzymaj)|Key overview (hold)|Tastenübersicht (halten)
+W górę|Up|Hoch
+W dół|Down|Runter
+W lewo lub mniej|Left or less|Links oder weniger
+W prawo lub więcej|Right or more|Rechts oder mehr
+Wejdź lub wybierz|Open or select|Öffnen oder wählen
+Cofnij|Back|Zurück
+Poprzednia kategoria|Page up|Seite hoch
+Następna kategoria|Page down|Seite runter
+Tryb|Mode|Modus
+Bez policji|Free drive|Freie Fahrt
+Z policją|With police|Mit Polizei
+Jazda bez policji. Tryb zmienisz w menu.|Police are off. Change the mode in the menu.|Polizei ist aus. Modus im Menü ändern.
+ręczny|handbrake|Handbremse
+wyścig lub warsztat|race or garage|Rennen oder Werkstatt
+klakson|horn|Hupe
+kamera|camera|Kamera
+na drogę|back to road|zurück zur Straße
+mapa|map|Karte
+nitro|nitro|Nitro
+wszystkie klawisze|all keys|alle Tasten
+Stałe: Esc menu, F11 pełny ekran, rolka zbliżenie. W grze przytrzymaj F1, żeby zobaczyć wszystkie klawisze.|Fixed: Esc menu, F11 full screen, wheel zoom. In game, hold F1 to see every key.|Fest: Esc Menü, F11 Vollbild, Mausrad Zoom. Im Spiel F1 halten, um alle Tasten zu sehen.
+Wielka obwodnica|Grand bypass|Große Umgehung
+Pogoda|Weather|Wetter
+Słonecznie|Sunny|Sonnig
+Częściowe zachmurzenie|Partly cloudy|Teils bewölkt
+Pochmurno|Overcast|Bedeckt
+Deszcz|Rain|Regen
+Burza|Thunderstorm|Gewitter
+Mgła|Fog|Nebel
+Śnieg|Snow|Schnee
+Zmienia się od razu, bez wczytywania mapy.|Changes at once, without reloading the map.|Ändert sich sofort, ohne die Karte neu zu laden.

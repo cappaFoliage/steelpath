@@ -1,0 +1,23 @@
+// ===== TEREN: równe jezdnie i głęboki park =====
+const PARKP=[[-11,179],[-7,180],[13,181],[150,210],[196,117],[191,92],[177,43],[171,39],[111,56],[102,19],[75,26],[71,3],[54,6],[48,-47],[74,-69],[61,-98],[31,-90],[-15,-82],[-31,-78],[-34,-89],[-60,-85],[-44,11]]
+const segD=(p,x,z,cl=true)=>{let m=1e9;for(let i=cl?0:1;i<p.length;i++){let a=p[i?i-1:p.length-1],b=p[i],X=b[0]-a[0],Z=b[1]-a[1],t=clamp(((x-a[0])*X+(z-a[1])*Z)/(X*X+Z*Z||1),0,1);m=min(m,hypot(a[0]+X*t-x,a[1]+Z*t-z))}return m},ss=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
+const PUP=4.7,PDN=1.9,PEAST=[[49,-150],[64,-104],[77,-71],[52,-47],[58,4],[74,1],[79,23],[104,17],[108,56],[128,46],[150,42],[161,50],[170,92],[174,117],[143,215],[165,420]]
+// park w dół, strona stawów i droga za parkiem w górę; dalej na wschód i północ schodzi łagodnie do pomiaru
+function parkUp(x,z){if(x<40||x>1345||z<-300||z>420)return 0;let ex=null;for(let i=1;i<PEAST.length;i++){let [a,b]=PEAST[i-1],[c,d]=PEAST[i];if(z>=min(b,d)&&z<=max(b,d)&&b!==d){let q=a+(c-a)*(z-b)/(d-b);ex=ex===null?q:max(ex,q)}}if(ex===null||x<=ex)return 0;let n=ss(500,640,x),lo=-190-65*n,hi=-55-78*n
+return PUP*ss(0,26,min(x-ex,segD(PEAST,x,z,false)))*ss(lo,hi,z)*(1-ss(190,400,z))*(1-ss(1205,1335,x))}
+function parkCarve(E){let g=E.gn,h=E.ws/2;for(let j=0;j<g;j++)for(let i=0;i<g;i++){let x=i*E.c-h,z=j*E.c-h;if(x<-70||x>1345||z<-300||z>420)continue;let k=j*g+i;if(x<205&&gInside(PARKP,x,z))E.H[k]+=parkUp(x,z)-PDN*ss(1,15,segD(PARKP,x,z));else E.H[k]+=parkUp(x,z)}let up=(x,z)=>x<205&&gInside(PARKP,x,z)?parkUp(x,z)-PDN*ss(1,15,segD(PARKP,x,z)):parkUp(x,z),steep=(x,z)=>abs(up(x+4,z)-up(x-4,z))+abs(up(x,z+4)-up(x,z-4))>.35;
+// rów na skarpie idzie przepustem, bo woda nie płynie pod górę
+E.str=E.str.flatMap(q=>{let P=[],R=[],c=[];for(let i=1;i<q.p.length;i++){let a=q.p[i-1],b=q.p[i],n=max(1,Math.ceil(hypot(b[0]-a[0],b[1]-a[1])/6));for(let k=0;k<n;k++)P.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}P.push(q.p.at(-1));if(!P.some(a=>steep(...a)))return [q];for(let a of P)if(steep(...a)){if(c.length>2)R.push(c);c=[]}else c.push(a);if(c.length>2)R.push(c);return R.map(p=>({...q,p}))});
+for(let w of E.wat)w.y+=parkUp((w.b[0]+w.b[1])/2,(w.b[2]+w.b[3])/2)}
+// jezdnia: wysokość liczona wzdłuż osi, bez garbów od domów i dziur po mostach; w poprzek płasko
+function roadFlat(E){let g=E.gn,C=E.c,h=E.ws/2,H=E.H,at=(x,z)=>{let u=clamp((x+h)/C,0,g-1.001),v=clamp((z+h)/C,0,g-1.001),i=u|0,j=v|0,k=j*g+i;u-=i;v-=j;return (H[k]*(1-u)+H[k+1]*u)*(1-v)+(H[k+g]*(1-u)+H[k+g+1]*u)*v},mid=(x,z)=>{let l=[at(x,z)];for(let i=0;i<8;i++)l.push(at(x+7*cos(i*.785),z+7*sin(i*.785)));l.sort((a,b)=>a-b);return (l[3]+l[4]+l[5])/3},GR=E.l===6?.07:.15,S=new Float32Array(g*g),W=new Float32Array(g*g),K=new Float32Array(g*g),wet=new Uint8Array(g*g)
+for(let w of E.wat)for(let j=max(0,Math.floor((w.b[2]+h)/C));j<=min(g-1,Math.ceil((w.b[3]+h)/C));j++)for(let i=max(0,Math.floor((w.b[0]+h)/C));i<=min(g-1,Math.ceil((w.b[1]+h)/C));i++)if(gInside(w.p,i*C-h,j*C-h)||segD(w.p,i*C-h,j*C-h)<3)wet[j*g+i]=1
+// odcinki tej samej drogi dzielą węzły: podjazd rozciąga się przez granicę odcinka
+let ND=new Map,key=q=>Math.round(q[0])+','+Math.round(q[1]),RS=E.rr.map(r=>{let P=[];for(let i=1;i<r.p.length;i++){let [a,b]=r.p[i-1],[c,d]=r.p[i],L=hypot(c-a,d-b),n=max(1,Math.round(L/3));for(let k=0;k<n;k++)P.push([a+(c-a)*k/n,b+(d-b)*k/n])}P.push(r.p.at(-1));return {r,P,y:P.map(p=>mid(...p)),D:P.map((p,i)=>i?hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0),k0:key(P[0]),k1:key(P.at(-1))}})
+let lim=q=>{let {y,D}=q,n=y.length;for(let i=1;i<n;i++)y[i]=max(y[i],y[i-1]-GR*D[i]);for(let i=n-2;i>=0;i--)y[i]=max(y[i],y[i+1]-GR*D[i+1])}
+for(let t=0;t<5;t++){for(let q of RS){lim(q);for(let [k,v] of [[q.k0,q.y[0]],[q.k1,q.y.at(-1)]])ND.set(k,max(ND.get(k)??-1e9,v))}for(let q of RS){q.y[0]=ND.get(q.k0);q.y[q.y.length-1]=ND.get(q.k1)}}
+for(let t=0;t<26;t++){let N2=new Map,ad=(k,v)=>{let e=N2.get(k)||[0,0];e[0]+=v;e[1]++;N2.set(k,e)};for(let q of RS){let y=q.y,n=y.length,o=y.slice();for(let i=1;i<n-1;i++)y[i]=(o[i-1]+2*o[i]+o[i+1])/4;ad(q.k0,o[min(1,n-1)]);ad(q.k1,o[max(0,n-2)])}
+for(let q of RS){let a=N2.get(q.k0),b=N2.get(q.k1),y=q.y,n=y.length;y[0]=(y[0]+a[0]/a[1])/2;y[n-1]=(y[n-1]+b[0]/b[1])/2}}
+for(let {r,P,y} of RS){
+let Rk=r.w+6.4,Rm=r.w+14;P.forEach(([x,z],q)=>{for(let j=max(0,Math.ceil((z-Rm+h)/C));j<=min(g-1,Math.floor((z+Rm+h)/C));j++)for(let i=max(0,Math.ceil((x-Rm+h)/C));i<=min(g-1,Math.floor((x+Rm+h)/C));i++){let d=hypot(i*C-h-x,j*C-h-z);if(d>Rm)continue;let k=j*g+i,w=1/(.6+d*d*.12)**2;S[k]+=y[q]*w;W[k]+=w;K[k]=max(K[k],1-ss(Rk,Rm,d))}})}
+for(let k=0;k<g*g;k++)if(W[k]&&!wet[k])H[k]+=(S[k]/W[k]-H[k])*K[k]}

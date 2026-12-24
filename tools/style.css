@@ -116,6 +116,7 @@ body:has(#mp:not([hidden])) #col,body:has(#mp:not([hidden])) #upd{visibility:hid
 #dev .dt div,#dev .dl div{padding:5px 10px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:30px}
 #dev .dt div{color:#c9cac5}#dev .dt .on{color:#fff;box-shadow:inset 3px 0 var(--dc);background:rgba(255,255,255,.08)}
 #dev .dl .on{background:var(--dc);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#dev .cat .dt .on{background:var(--dc);box-shadow:none;text-shadow:0 1px 2px rgba(0,0,0,.45)}#dev .cat .dl{opacity:.55}
 #dev .dl em{white-space:nowrap}
 #dev i{width:14px;height:14px;border:1px solid #fff;flex:none}#dev i.on{background:#fff;box-shadow:inset 0 0 0 2px #222}
 #dev .df{margin-top:4px;background:rgba(0,0,0,.72);color:#dcddd8;padding:6px 10px;font-size:14px}

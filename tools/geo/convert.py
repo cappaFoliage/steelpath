@@ -3,7 +3,8 @@
 import json,math,struct,array,sys,os,base64,time,random
 from bisect import bisect
 who,D,OUT=sys.argv[1:4];T0=time.time();say=lambda *a:print(f'{time.time()-T0:5.1f}s',*a,flush=True)
-HO=who=='hoch';WS=3960 if HO else 2700;HW=WS/2;random.seed(7)
+HO=who=='hoch';BX=who=='dobx';WS=3960 if HO else 6075 if BX else 2700;HW=WS/2;HZ=2025 if BX else HW;LZ=HZ-12;OX,OZ=(-675,337.5) if BX else (0,0)   # BX: większy Dobrodzień, dokładany do dob0.json
+random.seed(7)
 if HO:
     E0,N0=2664556,1224989
     def loc(lat,lon):
@@ -18,7 +19,7 @@ else:
         return k*(M+N*math.tan(p)*(A*A/2+(5-t+9*c+4*c*c)*A**4/24))-5300000,k*N*(A+(1-t+c)*A**3/6)+500000
     X0,Y0=pl92(50.7266,18.4463)
     def loc(lat,lon):
-        n,e=pl92(lat,lon);return e-Y0,-(n-X0)
+        n,e=pl92(lat,lon);return e-Y0-OX,-(n-X0)-OZ
 # ---- rastry: wartość w punkcie (x wschód, z południe)
 class Ras:
     def __init__(s,cell):s.cell=cell;s.n=int(WS/cell);s.a=array.array('f',bytes(4*s.n*s.n))
@@ -54,16 +55,66 @@ def load(kind):
     for i,v in enumerate(R.a):
         if not 50<v<3000:R.a[i]=R.a[i-1];bad+=1
     say(kind,'min/max',min(R.a),max(R.a),'bad',bad);return R
-DT=load('t');DS=load('s');chm=lambda x,z:DS(x,z)-DT(x,z)
+def dec(b,g,m):   # siatka wysokości zapisana w json
+    b=base64.b64decode(b);o=0;q=[0]*(g*m)
+    for j in range(m):
+        for i in range(g):
+            k=j*g+i;e=q[k-1]+q[k-g]-q[k-g-1] if i and j else q[k-1] if i else q[k-g] if j else 0;d=b[o]-256 if b[o]>127 else b[o];o+=1
+            if d==-128:d=struct.unpack_from('<h',b,o)[0];o+=2
+            q[k]=e+d
+    return [v/50 for v in q]
+if BX:
+    OLD=json.load(open(OUT+'/dob0.json',encoding='utf-8'));OH=dec(OLD['h'],449,449);GC=675/112
+    class Node:   # węzły siatki gry
+        a=array.array('f')
+        def __call__(s,x,z):
+            u=min(max((x+HW)/GC,0),1007.999);v=min(max((z+HZ)/GC,0),671.999);i=int(u);j=int(v);u-=i;v-=j;k=j*1009+i;a=s.a
+            return (a[k]*(1-u)+a[k+1]*u)*(1-v)+(a[k+1009]*(1-u)+a[k+1010]*u)*v
+    DT=Node();DT.a.frombytes(open(D+'/dtm.bin','rb').read())
+    for j in range(1,448):
+        for i in range(1,448):DT.a[(j+56)*1009+i+392]=OH[j*449+i]+228
+    for k in range(len(DT.a)):
+        if DT.a[k]!=DT.a[k]:
+            q=[DT.a[k+d] for d in(1,2,3,-1,-2,-3,1009,-1009,2018,-2018) if 0<=k+d<len(DT.a) and DT.a[k+d]==DT.a[k+d]];DT.a[k]=sum(q)/len(q) if q else DT.a[k-1]
+    say('dtm',min(DT.a),max(DT.a))
+    class Surf:   # model pokrycia 1 m, 0 = brak pomiaru
+        a=array.array('f',bytes(4*6075*4050))
+        def __call__(s,x,z):
+            i=min(6074,max(0,int(x+HW)));j=min(4049,max(0,int(z+HZ)));return s.a[j*6075+i]
+    DS=Surf()
+    def asc(f,x0,x1,z0,z1):   # prostokąt w układzie starej mapy
+        L=open(f,encoding='latin1').read().split('\n');k=next(i for i,l in enumerate(L) if l.startswith('ncols'));hd={}
+        while L[k][:1].isalpha() or L[k][:1]=='N':
+            q=L[k].split();hd[q[0].lower()]=float(q[1]);k+=1
+        nc,nr=int(hd['ncols']),int(hd['nrows']);V=array.array('f',map(float,' '.join(L[k:]).split('--')[0].split()));a=int(x0-OX+HW);b=int(x1-OX+HW);c=int(z0-OZ+HZ);d=int(z1-OZ+HZ)
+        for j in range(max(0,c),min(4050,d+1)):
+            r_=min(nr-1,max(0,int((j+.5+OZ-HZ-z0)/(z1-z0)*nr)))*nc
+            for i in range(max(0,a),min(6075,b+1)):
+                v=V[r_+min(nc-1,max(0,int((i+.5+OX-HW-x0)/(x1-x0)*nc)))]
+                if 50<v<3000:DS.a[j*6075+i]=v
+    for I in range(4):
+        for J in range(4):asc(f'{D}/../dob/h/s{I}{J}.asc',J*675-1350,J*675-675,1350-675*I-675,1350-675*I)
+    HAVE=0
+    for l in open(D+'/list.txt'):
+        q=l.split();f=f'{D}/h/s{q[1]}.asc'
+        if q[0]=='s' and os.path.exists(f) and os.path.getsize(f)>1e5:
+            a,b,c,d=map(float,q[2:6]);asc(f,c-460931,d-460931,317882-b,317882-a);HAVE+=1
+    say('dsm',HAVE);chm0=lambda x,z:(v-DT(x,z) if (v:=DS(x,z)) else 0)
+else:DT=load('t');DS=load('s')
+chm=chm0 if BX else lambda x,z:DS(x,z)-DT(x,z)
 # ---- zdjęcie, 1 m na piksel
-PN=WS;PH=bytearray(PN*PN*3)
-for I in 0,1:
+PN=WS;PH=bytearray(PN*int(2*HZ)*3)
+if BX:
+    b=open(D+'/all.bmp','rb').read();o=struct.unpack('<I',b[10:14])[0];w,h=struct.unpack('<ii',b[18:26]);st=(w*3+3)&~3;assert w==6075 and abs(h)==4050
+    for r in range(4050):
+        y=r if h<0 else 4049-r;PH[y*w*3:(y+1)*w*3]=b[o+r*st:o+r*st+w*3]
+for I in () if BX else (0,1):
     for J in 0,1:
         b=open(f'{D}/o{I}{J}.bmp','rb').read();o=struct.unpack('<I',b[10:14])[0];w,h=struct.unpack('<ii',b[18:26]);st=(w*3+3)&~3
         for r in range(abs(h)):
             y=r if h<0 else h-1-r;t=((1-I)*w+y)*PN+J*w;PH[t*3:(t+w)*3]=b[o+r*st:o+r*st+w*3]
 def rgb(x,z):
-    i=min(PN-1,max(0,int(x+HW)));j=min(PN-1,max(0,int(z+HW)));k=(j*PN+i)*3;return PH[k+2],PH[k+1],PH[k]
+    i=min(PN-1,max(0,int(x+HW)));j=min(int(2*HZ)-1,max(0,int(z+HZ)));k=(j*PN+i)*3;return PH[k+2],PH[k+1],PH[k]
 say('photo')
 # ---- OSM
 EL=json.load(open(D+'/osm.json',encoding='utf-8'))['elements'];way={};LIM=HW-12
@@ -87,8 +138,9 @@ def rings(e):
         o.append(c)
     return o
 def clip(p,L=None):
-    L=L or HW
+    L0=L or HW
     for ax,s in ((0,1),(0,-1),(1,1),(1,-1)):
+        L=L0-ax*(HW-HZ)
         o=[]
         for i in range(len(p)):
             a,b=p[i-1],p[i];u,v=a[ax]*s<=L,b[ax]*s<=L
@@ -113,7 +165,7 @@ def ring(p,e=.3):
 CL={'motorway':(5,2),'trunk':(4.6,2),'primary':(4.2,2),'secondary':(3.9,2),'tertiary':(3.5,2),'unclassified':(3,2),'residential':(3,1),'living_street':(2.8,1),'pedestrian':(3,5),'service':(2.2,3),'track':(1.7,4),'footway':(.9,5),'path':(.7,6),'cycleway':(1.2,5),'primary_link':(3,2),'secondary_link':(3,2),'tertiary_link':(3,2),'steps':(.8,5)}
 WST={};raw=[];rail=[];BR=[];SWK=[];TAG=[]
 # prawdziwe szerokości jezdni: Polska z BDOT10k (atrybut szerNawierzchni), Szwajcaria z klas swissTLM3D
-RWID={int(k):v for k,v in json.load(open(D+'/width.json')).items()} if not HO else {}
+RWID={int(k):v for k,v in json.load(open(D+('/../dob' if BX else '')+'/width.json')).items()} if not HO else {}
 class Seg:   # odcinki w siatce 40 m
     def __init__(s):s.m={}
     def add(s,a,b,v):
@@ -170,7 +222,7 @@ for e in EL:
     if t.get('bridge') and k<5:BR.append(p)
     cur=[]
     for q in p+[None]:
-        if q and abs(q[0])<LIM and abs(q[1])<LIM:cur.append((round(q[0],1),round(q[1],1)))
+        if q and abs(q[0])<LIM and abs(q[1])<LZ:cur.append((round(q[0],1),round(q[1],1)))
         else:
             if len(cur)>1:raw.append(dict(p=cur,w=w,k=k,o=int(one),n=t.get('name') or t.get('ref') or '',g=int(k in(1,2))))
             cur=[]
@@ -276,34 +328,34 @@ for e in EL:
     if e['type']=='way' and t.get('waterway') in('stream','river','ditch','canal','drain') and not t.get('tunnel') and e.get('geometry'):
         cur=[]
         for q in pts(e['geometry'])+[(9e9,0)]:
-            if max(map(abs,q))<LIM:cur.append(q)
+            if abs(q[0])<LIM and abs(q[1])<LZ:cur.append(q)
             else:
                 if len(cur)>1:STR.append((cur,1.5 if t['waterway'] in('stream','river') else .7))
                 cur=[]
     if e['type']!='node' and (t.get('natural')=='water' or t.get('landuse') in('basin','reservoir')):
         for p in rings(e):
             p=clip(ring(p,.6 if len(p)<400 else 3),3200)
-            if len(p)<3 or max(min(q[0] for q in p),-max(q[0] for q in p),min(q[1] for q in p),-max(q[1] for q in p))>HW:continue
+            if len(p)<3 or max(min(q[0] for q in p),-max(q[0] for q in p),min(q[1] for q in p)+HW-HZ,-max(q[1] for q in p)+HW-HZ)>HW:continue
             if len(p)<3 or abs(area(p))<60:continue
-            xs=[q[0] for q in p];zs=[q[1] for q in p];S=sorted(DT(x,z) for x,z in ((random.uniform(max(-HW,min(xs)),min(HW,max(xs))),random.uniform(max(-HW,min(zs)),min(HW,max(zs)))) for _ in range(1500)) if inside(p,x,z))
+            xs=[q[0] for q in p];zs=[q[1] for q in p];S=sorted(DT(x,z) for x,z in ((random.uniform(max(-HW,min(xs)),min(HW,max(xs))),random.uniform(max(-HZ,min(zs)),min(HZ,max(zs)))) for _ in range(1500)) if inside(p,x,z))
             if not S:continue
             WAT.append((p,S[len(S)//4]+.05,e['id'],t.get('name','')));fill(p,4)
 WAT.sort(key=lambda w:-abs(area(w[0])))
 say('water',[(w[2],w[3],round(abs(area(w[0]))),round(w[1],1)) for w in WAT],'streams',len(STR))
 # ---- wysokości na siatce gry
-GN=449;C=WS/(GN-1);H=[0.]*(GN*GN)
+GN=1009 if BX else 449;GR=673 if BX else GN;C=WS/(GN-1);H=[0.]*(GN*GR)
 BASE=475 if HO else 228
-for j in range(GN):
+for j in range(GR):
     for i in range(GN):
-        x,z=i*C-HW,j*C-HW;q=C*.3;H[j*GN+i]=(DT(x,z)*2+DT(x-q,z-q)+DT(x+q,z-q)+DT(x-q,z+q)+DT(x+q,z+q))/6-BASE
+        x,z=i*C-HW,j*C-HZ;q=C*.3;H[j*GN+i]=(DT(x,z)*2+DT(x-q,z-q)+DT(x+q,z-q)+DT(x-q,z+q)+DT(x+q,z+q))/6-BASE
 # mosty i przepusty: teren pod jezdnią wyrównany między przyczółkami
 for p in BR:
     a,b=p[0],p[-1];L=math.dist(a,b)
     if L<3 or L>90:continue
     ux,uz=(b[0]-a[0])/L,(b[1]-a[1])/L;A,B=a[0]-ux*8,a[1]-uz*8;L2=L+16;ha=DT(A,B)-BASE;hb=DT(b[0]+ux*8,b[1]+uz*8)-BASE
-    for j in range(max(0,int((min(a[1],b[1])+HW)/C)-3),min(GN,int((max(a[1],b[1])+HW)/C)+5)):
+    for j in range(max(0,int((min(a[1],b[1])+HZ)/C)-3),min(GR,int((max(a[1],b[1])+HZ)/C)+5)):
         for i in range(max(0,int((min(a[0],b[0])+HW)/C)-3),min(GN,int((max(a[0],b[0])+HW)/C)+5)):
-            x,z=i*C-HW-A,j*C-HW-B;t=x*ux+z*uz;s=abs(-x*uz+z*ux)
+            x,z=i*C-HW-A,j*C-HZ-B;t=x*ux+z*uz;s=abs(-x*uz+z*ux)
             if -C<t<L2+C and s<4+C:H[j*GN+i]=max(H[j*GN+i],ha+(hb-ha)*min(1,max(0,t/L2)))
 def segd(p,x,z):
     m=1e9
@@ -312,16 +364,19 @@ def segd(p,x,z):
     return m
 for p,lv,_,_ in WAT:
     lv-=BASE;xs=[q[0] for q in p];zs=[q[1] for q in p]
-    for j in range(max(0,int((min(zs)+HW)/C)-2),min(GN,int((max(zs)+HW)/C)+4)):
+    for j in range(max(0,int((min(zs)+HZ)/C)-2),min(GR,int((max(zs)+HZ)/C)+4)):
         for i in range(max(0,int((min(xs)+HW)/C)-2),min(GN,int((max(xs)+HW)/C)+4)):
-            x,z=i*C-HW,j*C-HW;d=segd(p,x,z);k=j*GN+i
-            edge=max(abs(x),abs(z))>HW-1
+            x,z=i*C-HW,j*C-HZ;d=segd(p,x,z);k=j*GN+i
+            edge=abs(x)>HW-1 or abs(z)>HZ-1
             if inside(p,x,z):H[k]=lv-min(2.6,.5+d*.16) if not edge or d>30 else H[k]
             elif d<C*1.2:H[k]=max(H[k],lv+.45)
+if BX:   # stara część co do milimetra taka sama
+    for j in range(1,448):
+        for i in range(1,448):H[(j+56)*GN+i+392]=OH[j*449+i]
 say('terrain',round(min(H),1),round(max(H),1))
 def enc(v):
     o=bytearray();q=[round(h*50) for h in v];pr=0
-    for j in range(GN):
+    for j in range(GR):
         for i in range(GN):
             k=j*GN+i;e=(q[k-1] if i else (q[k-GN] if j else 0))
             if i and j:e=q[k-1]+q[k-GN]-q[k-GN-1]
@@ -354,7 +409,7 @@ for e in EL:
     if e['type']=='node' or 'building' not in t or t['building'] in('no','ruins'):continue
     for p in rings(e):
         p=ring(p,.25)
-        if len(p)<3 or max(max(abs(a),abs(b)) for a,b in p)>HW-20:continue
+        if len(p)<3 or any(abs(a)>HW-20 or abs(b)>HZ-20 for a,b in p):continue
         A=abs(area(p))
         if A<9:continue
         if area(p)<0:p=p[::-1]
@@ -384,7 +439,10 @@ for e in EL:
                 a=abs(chm(x+ux*d,z+uz*d)-chm(x-ux*d,z-uz*d));b=abs(chm(x-uz*d,z+ux*d)-chm(x+uz*d,z-ux*d))
                 if a<4:gu+=a;ku+=1
                 if b<4:gv+=b;kv+=1
-        gu/=ku*2.4;gv/=kv*2.4;big=max(gu,gv)
+        gu/=ku*2.4;gv/=kv*2.4
+        if BX and not DS(p[0][0],p[0][1]) and not DS(S[0][0]*ux-S[0][1]*uz,S[0][0]*uz+S[0][1]*ux) and c in(1,2,4) and min(W,Dp)>3.5:   # bez pomiaru: dach dwuspadowy z proporcji domu
+            sp=min(W,Dp);e_=(lv*2.8 if lv else 2.5 if c==4 else 5.6 if A>150 else 3.4);rs=sp*(.36 if c==1 else .2);mu,mv=(u0+u1)/2,(v0+v1)/2;S=[(a,b,e_+rs*(1-abs((b-mv) if W>=Dp else (a-mu))/(sp/2))) for a,b,_ in S];hs=sorted(q[2] for q in S);n=len(hs);lo,hi,md=hs[int(n*.18)],hs[int(n*.95)],hs[n//2];gu,gv=(.01,rs/sp*2) if W>=Dp else (rs/sp*2,.01)
+        big=max(gu,gv)
         r,g,b=(med([q[i] for q in col]) for i in range(3))
         flat=hi-lo<1.3 or big<.13 or c==3 and hi-lo<2.6 or A>1500 and c!=5
         roof=0
@@ -459,7 +517,7 @@ MK=bytearray(v&~2 for v in MK)
 for b in BLD:fill(b['p'],2)
 say('moved buildings',mv,'widths',{k:(len(v),sorted(a for a,_ in v)[len(v)//2],round(sum(c for _,c in v)/len(v),1)) for k,v in WST.items()})
 # ---- chodniki: szerokość po każdej stronie jezdni w każdym punkcie sieci
-if not HO:
+if not HO and not BX:
     TL=[[open(f'{D}/sharp/p{I}{J}.bmp','rb').read() for J in range(4)] for I in range(4)]
     def px(x,z):
         u=int((x+HW)*4);v=int((z+HW)*4)
@@ -533,7 +591,7 @@ for l in SWK:
     for a,b in zip(l,l[1:]):
         k=max(1,int(math.dist(a,b)/6))
         for i in range(k):
-            x=a[0]+(b[0]-a[0])*i/k;z=a[1]+(b[1]-a[1])*i/k;far=max(abs(x),abs(z))<LIM and not any(d<w+5 for d,_,ux,uz,w in NS.near(x,z,11) if abs(ux*(b[0]-a[0])+uz*(b[1]-a[1]))>.8*math.dist(a,b)) and not(at(x,z)&3)
+            x=a[0]+(b[0]-a[0])*i/k;z=a[1]+(b[1]-a[1])*i/k;far=abs(x)<LIM and abs(z)<LZ and not any(d<w+5 for d,_,ux,uz,w in NS.near(x,z,11) if abs(ux*(b[0]-a[0])+uz*(b[1]-a[1]))>.8*math.dist(a,b)) and not(at(x,z)&3)
             if far:cur.append((round(x,1),round(z,1)))
             else:
                 if len(cur)>2:oth.append(dict(p=cur,w=1.1,k=5,o=0,n='',g=0));stw[1]+=1
@@ -550,12 +608,12 @@ for e in EL:
         R_=rings(e)
         if not R_:continue
         q=(sum(a[0] for a in R_[0])/len(R_[0]),sum(a[1] for a in R_[0])/len(R_[0]))
-    if max(map(abs,q))>LIM-40 or any(math.dist(q,f[:2])<45 for f in FU):continue
+    if abs(q[0])>LIM-40 or abs(q[1])>LZ-40 or any(math.dist(q,f[:2])<45 for f in FU):continue
     ca=[b for b in BLD if b['c']==6 and math.dist(b['ctr'],q)<45 and b['A']>35];ca.sort(key=lambda b:math.dist(b['ctr'],q))
     FU.append([round(q[0],1),round(q[1],1),t.get('brand') or t.get('name') or '',*( [round(ca[0]['ctr'][0],1),round(ca[0]['ctr'][1],1),round(ca[0]['ang'],3),round(ca[0]['W'],1),round(ca[0]['D'],1)] if ca else [])])
 say('fuel',FU)
 # ---- drzewa z modelu koron
-TR=[];st=2;n=WS//st;CH=array.array('f',(max(0,chm(i*st-HW+1,j*st-HW+1)) for j in range(n) for i in range(n)));say('chm');cand=[]
+TR=[];st=2;n=WS//st;CH=array.array('f',(max(0,chm(i*st-HW+1,j*st-HW+1)) if abs(j*st-HW+1)<HZ else 0 for j in range(n) for i in range(n)));say('chm');cand=[]
 for j in range(2,n-2):
     r=j*n
     for i in range(2,n-2):
@@ -564,8 +622,9 @@ for j in range(2,n-2):
         if h<CH[r+i-1] or h<CH[r+i+1] or h<CH[r+i-n] or h<CH[r+i+n] or h<CH[r+i-n-1] or h<CH[r+i+n+1] or h<CH[r+i-n+1] or h<CH[r+i+n-1]:continue
         x,z=i*st-HW+1,j*st-HW+1
         if any(at(x+a,z+b)&23 for a,b in((0,0),(1.4,0),(-1.4,0),(0,1.4),(0,-1.4))):continue
+        if BX and abs(x+OX)<1348 and abs(z+OZ)<1348:continue
         cand.append((h,x+random.uniform(-.7,.7),z+random.uniform(-.7,.7)))
-cand.sort(reverse=True);occ={};MX=15000 if HO else 13000;FOR=[]
+cand.sort(reverse=True);occ={};MX=24000 if BX else 15000 if HO else 13000;FOR=[]
 for e in EL:
     t=e.get('tags',{})
     if e['type']!='node' and (t.get('landuse')=='forest' or t.get('natural')=='wood'):FOR+=[q for q in(clip(ring(p,2)) for p in rings(e)) if len(q)>2]
@@ -576,14 +635,33 @@ for p in FOR:
         for i in range(max(0,int((min(xs)+HW)/10)),min(fn,int((max(xs)+HW)/10)+1)):
             if inside(p,i*10-HW+5,j*10-HW+5):FM[j*fn+i]=1
 isf=lambda x,z:FM[min(fn-1,max(0,int((z+HW)/10)))*fn+min(fn-1,max(0,int((x+HW)/10)))]
+if BX:   # tam, gdzie nie ma pomiaru wysokości: las z obrysu, pojedyncze drzewa ze zdjęcia (ciemna, nierówna zieleń)
+    nz_=lambda x,z:(math.sin(x*.013+1.7)+math.sin(z*.017+.4)+math.sin((x+z)*.009))/3;ad=[0,0];st5=5
+    for j in range(2,int(2*HZ)//st5-2):
+        for i in range(2,WS//st5-2):
+            x=i*st5-HW+random.uniform(0,4);z=j*st5-HZ+random.uniform(0,4)
+            if DS(x,z) or abs(x+OX)<1348 and abs(z+OZ)<1348 or at(x,z)&23:continue
+            if isf(x,z):cand.append((17+3.5*nz_(x,z)+random.uniform(-2,2),x,z));ad[0]+=1;continue
+            q=[rgb(x+a,z+b) for a in(-3,-1,1,3) for b in(-3,-1,1,3)];L=[(r+g+b)/3 for r,g,b in q];m=sum(L)/16;v=math.sqrt(sum((l-m)**2 for l in L)/16);g=sum(c[1]*2-c[0]-c[2] for c in q)/16
+            if m<72 and v>11.5 and g>2:cand.append((5+min(6,v*.28)+random.uniform(-1,1.5),x,z));ad[1]+=1
+    cand.sort(reverse=True);say('trees without height data: forest',ad[0],'photo',ad[1])
+RM=bytearray(fn*fn);RNG=(-3,-2,-1,0,1,2,3) if BX else (-2,-1,0,1,2)
+if BX:
+    for r_ in net:   # przy drogach leśnych gęściej, bo tam las widać z bliska
+        for (a,b),(c,d) in zip(r_['p'],r_['p'][1:]):
+            for q in range(int(math.dist((a,b),(c,d))//20)+1):
+                t=min(1,q*20/(math.dist((a,b),(c,d)) or 1));i0=int((a+(c-a)*t+HW)/10);j0=int((b+(d-b)*t+HW)/10)
+                for J in range(max(0,j0-4),min(fn,j0+5)):
+                    for I in range(max(0,i0-4),min(fn,i0+5)):RM[J*fn+I]=1
 for pas in(0,1):
+    if BX and pas:random.shuffle(cand)   # las: równo wszędzie, a nie od najwyższych
     for h,x,z in cand:
         f=isf(x,z)
         if f!=pas:continue
         if len(TR)>=MX:break
         # w głębi lasu rzadziej, bo i tak go nie widać; na skraju i w mieście każde drzewo
-        deep=f and all(isf(x+a,z+b) for a,b in((45,0),(-45,0),(0,45),(0,-45)));m=max(2.1 if h<4 else 3.2,min(8,h*.23))*(1.9 if deep else 1.15 if f else 1);k=(int(x//8),int(z//8))
-        if any(math.hypot(a-x,b-z)<m for I in(-2,-1,0,1,2) for J in(-2,-1,0,1,2) for a,b in occ.get((k[0]+I,k[1]+J),())):continue
+        deep=f and all(isf(x+a,z+b) for a,b in((45,0),(-45,0),(0,45),(0,-45)));m=max(2.1 if h<4 else 3.2,min(8,h*.23))*((1.7 if RM[min(fn-1,int((z+HW)/10))*fn+min(fn-1,int((x+HW)/10))] else 3.4) if deep and BX else 1.9 if deep else 1.15 if f else 1);k=(int(x//8),int(z//8))
+        if any(math.hypot(a-x,b-z)<m for I in RNG for J in RNG for a,b in occ.get((k[0]+I,k[1]+J),())):continue
         occ.setdefault(k,[]).append((x,z));r,g,b=rgb(x,z);lum=(r+g+b)/3
         con=(lum<62 if f else lum<50) if h>7 else 0;kk=(random.choice((0,1)) if con else 2+random.choice((0,0,1,1,2,3,4)) if h>4.5 else 7+random.choice((0,0,1)));TR.append((x,z,h,kk))
 say('trees',len(TR),'of',len(cand),'conifer',sum(t[3]<2 for t in TR))
@@ -607,7 +685,7 @@ for e in EL:
             if len(p)>2 and abs(area(p))>8:LND.append((k,p if area(p)>0 else p[::-1]))
     if e['type']=='way' and t.get('barrier') in('fence','wall','hedge','retaining_wall') and e.get('geometry'):
         p=simp(pts(e['geometry']),.3) if math.dist(*[loc(e['geometry'][i]['lat'],e['geometry'][i]['lon']) for i in(0,-1)])>.1 else pts(e['geometry'])
-        if max(max(map(abs,q)) for q in p)<LIM:FEN.append(({'fence':0,'wall':1,'retaining_wall':1,'hedge':2}[t['barrier']],p))
+        if all(abs(q[0])<LIM and abs(q[1])<LZ for q in p):FEN.append(({'fence':0,'wall':1,'retaining_wall':1,'hedge':2}[t['barrier']],p))
 say('land',len(LND),'fences',len(FEN))
 # ---- kolor podłoża: piksele budynków, drzew i jezdni zastąpione kolorem otoczenia
 TW=bytearray((WS//10)**2);tn=WS//10   # przy domach liczy się tylko zieleń, nie kostka i dachy sąsiadów
@@ -621,12 +699,12 @@ for b in BLD:
                 a_=int((b['ctr'][0]+HW)/10)+i;c_=int((b['ctr'][1]+HW)/10)+j
                 if 0<=a_<tn and 0<=c_<tn:TW[c_*tn+a_]=1
 town=lambda x,z:TW[min(tn-1,max(0,int((z+HW)/10)))*tn+min(tn-1,max(0,int((x+HW)/10)))]
-PS=1024;f=WS/PS;acc=[[0.]*(PS*PS) for _ in range(4)]
+PS=2048 if BX else 1024;f=WS/PS;fz=2*HZ/PS;acc=[[0.]*(PS*PS) for _ in range(4)]
 for j in range(PS):
     for i in range(PS):
-        k=j*PS+i;x=(i+.5)*f-HW;z=(j+.5)*f-HW
+        k=j*PS+i;x=(i+.5)*f-HW;z=(j+.5)*fz-HZ
         for a,b in((-.3,-.3),(.3,.3),(.3,-.3),(-.3,.3)):
-            X,Z=x+a*f,z+b*f
+            X,Z=x+a*f,z+b*fz
             if at(X,Z)&7 or CH[min(n-1,int((Z+HW)/st))*n+min(n-1,int((X+HW)/st))]>.9:continue
             r,g,b_=rgb(X,Z)
             if town(X,Z) and g<max(r,b_)*1.04:continue
@@ -656,7 +734,7 @@ bm=bytearray()
 for j in range(PS-1,-1,-1):
     for i in range(PS):
         k=j*PS+i;bm+=bytes(min(255,max(0,round(cur[c][k]))) for c in(2,1,0))
-open(f'{OUT}/{who}.bmp','wb').write(b'BM'+struct.pack('<IHHI',54+len(bm),0,0,54)+struct.pack('<IiiHHIIiiII',40,PS,PS,1,24,0,len(bm),2835,2835,0,0)+bm)
+open(f'{OUT}/{"dob" if BX else who}.bmp','wb').write(b'BM'+struct.pack('<IHHI',54+len(bm),0,0,54)+struct.pack('<IiiHHIIiiII',40,PS,PS,1,24,0,len(bm),2835,2835,0,0)+bm)
 say('ground colour')
 # ---- zapis
 I16=lambda l:base64.b64encode(array.array('h',l).tobytes()).decode();dm=lambda v:round(v*10)
@@ -682,10 +760,63 @@ for i,b in enumerate(BLD):
         for q in b['rc']:B+=q
 t4=[]
 for x,z,h,k in TR:t4+=[dm(x),dm(z),dm(h)*16+k if dm(h)*16<32000 else 31984+k]
-poi=[[dm(x),dm(z),{k:t[k] for k in('name','amenity','historic','tourism','shop','natural','man_made','railway','highway','emergency','leisure') if k in t}] for (x,z),t in POI if max(abs(x),abs(z))<LIM and (t.get('historic') or t.get('amenity') in('fountain','fuel','shelter') or t.get('highway') in('bus_stop','crossing','street_lamp') or t.get('railway')=='level_crossing' or t.get('tourism') in('artwork','attraction') or t.get('man_made'))]
-out=dict(ws=WS,gn=GN,base=BASE,h=enc(H),nb=len(BLD),names=names,road=lines([((r['k'],dm(r['w']),r['o'],ni.get(r['n'],-1)),r['p']) for r in net]),ex=lines([((r['k'],dm(r['w'])),r['p']) for r in oth]),
- rail=lines([((0,),s) for s in ([q for q in p if max(map(abs,q))<LIM] for p in rail) if len(s)>1]),wat=lines([((round((l-BASE)*100),),p) for p,l,_,_ in WAT]),str=lines([((dm(w),),simp(p,.4)) for p,w in STR]),land=lines([((k,),p) for k,p in LND]),fen=lines([((k,),p) for k,p in FEN]),b=I16(B),bn=bn,tr=I16(t4),poi=poi,wk=I16(WK),fuel=FU)
-json.dump(out,open(f'{OUT}/{who}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
-say('saved',os.path.getsize(f'{OUT}/{who}.json'),{k:len(v) for k,v in out.items() if isinstance(v,str)})
+poi=[[dm(x),dm(z),{k:t[k] for k in('name','amenity','historic','tourism','shop','natural','man_made','railway','highway','emergency','leisure') if k in t}] for (x,z),t in POI if abs(x)<LIM and abs(z)<LZ and (t.get('historic') or t.get('amenity') in('fountain','fuel','shelter') or t.get('highway') in('bus_stop','crossing','street_lamp') or t.get('railway')=='level_crossing' or t.get('tourism') in('artwork','attraction') or t.get('man_made'))]
+if BX:   # stare domy, drzewa, wody i chodniki zostają; nowe dochodzą na końcu, więc numery domów się nie zmieniają
+    rd=lambda k:array.array('h',base64.b64decode(OLD[k]));dx,dz=round(-OX*10),round(-OZ*10)
+    a=rd('b');i=0;OB=[];oc=[];no=0
+    while i<len(a):
+        hd=a[i:i+3];OB+=hd;n=hd[2];i+=3;no+=1
+        if n<0:
+            q0=a[i];q1=a[i+1]
+            for _ in range(-n):q=list(a[i:i+8]);q[0]+=dx;q[1]+=dz;OB+=q;i+=8
+        else:
+            OB.append(a[i]);i+=1;q0=a[i];q1=a[i+1]
+            for _ in range(n):OB+=[a[i]+dx,a[i+1]+dz];i+=2
+            m=a[i];OB.append(m);i+=1
+            for _ in range(m):q=list(a[i:i+5]);q[0]+=dx;q[1]+=dz;OB+=q;i+=5
+        oc.append((q0/10,q1/10))
+    assert no==OLD['nb']
+    NB=[];nbn={**OLD['bn']};i=0;kept=0
+    for bi,b in enumerate(BLD):
+        k0=i;n=B[i+2];i+=3
+        if n<0:i+=8*-n
+        else:i+=1+2*n;i+=1+5*B[i]
+        X,Z=b['ctr'][0]+OX,b['ctr'][1]+OZ
+        if abs(X)<1329 and abs(Z)<1329 and all(abs(q[0]+OX)<1330 and abs(q[1]+OZ)<1330 for q in b['p']):continue
+        if any(abs(q[0]-X)<4 and abs(q[1]-Z)<4 for q in oc):continue
+        if bi in bn:nbn[str(no+kept)]=bn[bi]
+        kept+=1;NB+=B[k0:i]
+    assert i==len(B);say('buildings old',no,'new',kept);B=OB+NB;bn=nbn;nb=no+kept
+    a=rd('tr');t4=[v for i in range(0,len(a),3) for v in(a[i]+dx,a[i+1]+dz,a[i+2])]+t4;say('trees all',len(t4)//3)
+    a=rd('wat');i=0;OW=[]
+    while i<len(a):n=a[i+1];OW.append(([(a[i+2+2*k]/10-OX,a[i+3+2*k]/10-OZ) for k in range(n)],a[i]/100+BASE,0,''));i+=2+2*n
+    WAT=OW+[w for w in WAT if not any(inside(o[0],*v) for o in OW for v in w[0][::3]) and not any(inside(w[0],*v) for o in OW for v in o[0][::3])];say('water old',len(OW),'all',len(WAT))
+    # chodniki w starej części: z dokładnego pomiaru, który już był
+    a=rd('road');w=rd('wk');i=k=0;G_={}
+    while i<len(a):
+        n=a[i+4];p=[(a[i+5+2*j]/10-OX,a[i+6+2*j]/10-OZ) for j in range(n)];i+=5+2*n
+        for j in range(n):
+            u,v=p[max(0,j-1)],p[min(n-1,j+1)];G_.setdefault((int(p[j][0]//12),int(p[j][1]//12)),[]).append((*p[j],v[0]-u[0],v[1]-u[1],w[k],w[k+1]));k+=2
+    k=hit=0
+    for r in net:
+        p=r['p']
+        for j,q in enumerate(p):
+            if abs(q[0]+OX)<1325 and abs(q[1]+OZ)<1325:
+                u,v=p[max(0,j-1)],p[min(len(p)-1,j+1)];X,Z=v[0]-u[0],v[1]-u[1];L_=math.hypot(X,Z) or 1;c=[]
+                for I in(-1,0,1):
+                    for J in(-1,0,1):
+                        for o in G_.get((int(q[0]//12)+I,int(q[1]//12)+J),()):
+                            d=math.dist(q,o[:2]);t=(X*o[2]+Z*o[3])/L_/(math.hypot(o[2],o[3]) or 1)
+                            if d<12:c.append((d+(6 if abs(t)<.7 else 0),t,o))
+                if c:
+                    _,t,o=min(c,key=lambda c:c[0]);WK[k],WK[k+1]=(o[4],o[5]) if t>0 else (o[5],o[4]);hit+=1
+            k+=2
+    say('walks kept',hit,'of',k//2);FU=[[f[0]-OX,f[1]-OZ,f[2],*([f[3]-OX,f[4]-OZ,*f[5:]] if len(f)>3 else [])] for f in OLD['fuel']]+[f for f in FU if abs(f[0]+OX)>1300 or abs(f[1]+OZ)>1300]
+    FU=[[f[0]+OX,f[1]+OZ,f[2],*([f[3]+OX,f[4]+OZ,*f[5:]] if len(f)>3 else [])] for f in FU]
+else:nb=len(BLD)
+out=dict(ws=WS,**(dict(wd=4050,gr=GR,wx=OX,wz=OZ) if BX else {}),gn=GN,base=BASE,h=enc(H),nb=nb,names=names,road=lines([((r['k'],dm(r['w']),r['o'],ni.get(r['n'],-1)),r['p']) for r in net]),ex=lines([((r['k'],dm(r['w'])),r['p']) for r in oth]),
+ rail=lines([((0,),s) for s in ([q for q in p if abs(q[0])<LIM and abs(q[1])<LZ] for p in rail) if len(s)>1]),wat=lines([((round((l-BASE)*100),),p) for p,l,_,_ in WAT]),str=lines([((dm(w),),simp(p,.4)) for p,w in STR]),land=lines([((k,),p) for k,p in LND]),fen=lines([((k,),p) for k,p in FEN]),b=I16(B),bn=bn,tr=I16(t4),poi=poi,wk=I16(WK),fuel=FU)
+json.dump(out,open(f'{OUT}/{"dob" if BX else who}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+say('saved',os.path.getsize(f'{OUT}/{"dob" if BX else who}.json'),{k:len(v) for k,v in out.items() if isinstance(v,str)})
 for r in rail[:0]:pass
-print('named',[(v[0],v[1],[round(q) for q in BLD[i]['ctr']]) for i,v in list(bn.items())[:200]])
+if not BX:print('named',[(v[0],v[1],[round(q) for q in BLD[i]['ctr']]) for i,v in list(bn.items())[:200]])

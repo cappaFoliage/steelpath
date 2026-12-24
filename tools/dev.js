@@ -1,9 +1,9 @@
 // ===== MENU DEWELOPERSKIE (F4, tylko kampania) =====
 const DEV0={god:false,load:false,aps:false,dmg:1,spd:1,freeze:false,hold:false,esp:false,noend:false,time:1,grav:1,cam:false,nohud:false,stat:false},DEV={...DEV0}
-const DV={open:false,tab:0,path:[],i:0,sig:'',pos:null,col:0}
+const DV={open:false,in:false,tab:0,path:[],i:0,sig:'',pos:null,col:0}
 const DCOL=[['Różowy','#ff2d9b'],['Bursztynowy','#d9ae49'],['Zielony','#5fbf6a'],['Niebieski','#4a9bff']]
 try{DV.col=clamp(+localStorage.getItem('zs-dev')||0,0,3)}catch{}
-function devReset(){Object.assign(DEV,DEV0);DV.open=false;DV.path=[];DV.i=0;devDraw()}
+function devReset(){Object.assign(DEV,DEV0);DV.open=DV.in=false;DV.path=[];DV.i=0;devDraw()}
 function devSpot(x,z,o){ // najbliższe wolne miejsce wokół punktu
 let L=LV[level];for(let r=0;r<40;r+=2)for(let n=r?12:1,j=0;j<n;j++){let X=clamp(x+r*sin(j/n*6.283),-L.lx+4,L.lx-4),Z=clamp(z+r*cos(j/n*6.283),-L.lz+4,L.lz-4)
 if(solids.some(s=>hitBlock({...s,w:s.w+1.5,d:s.d+1.5},X,Z))||[me,...bots].some(b=>b!==o&&hypot(b.x-X,b.z-Z)<8))continue;return [X,Z]}return null}
@@ -37,12 +37,13 @@ if(e.code==='F4'){e.preventDefault();if(e.repeat)return true;if(pvp){tell('Menu 
 if(!DV.open||pvp)return false
 let k={ArrowUp:'u',Numpad8:'u',ArrowDown:'d',Numpad2:'d',ArrowLeft:'l',Numpad4:'l',ArrowRight:'r',Numpad6:'r',Enter:'e',Numpad5:'e',NumpadEnter:'e',Backspace:'b',Numpad0:'b',PageUp:'pu',Numpad9:'pu',PageDown:'pd',Numpad3:'pd'}[e.code];if(!k)return false
 e.preventDefault();let l=devList(),n=l.length,it=l[DV.i]
-let enter=()=>{DV.path.push({i:DV.i,n:it.n});DV.i=0},back=()=>{DV.i=DV.path.pop().i},tab=d=>{DV.tab=(DV.tab+d+DMENU.length)%DMENU.length;DV.path=[];DV.i=0}
+let enter=()=>{DV.path.push({i:DV.i,n:it.n});DV.i=0},back=()=>{DV.i=DV.path.pop().i},tab=d=>{DV.tab=(DV.tab+d+DMENU.length)%DMENU.length;DV.path=[];DV.i=0},out=()=>{if(DV.path.length)back();else DV.in=false}
+// najpierw wybór kategorii, dopiero Enter wpuszcza do środka
+if(!DV.in){if(k==='u'||k==='pu')tab(-1);else if(k==='d'||k==='pd')tab(1);else if(!e.repeat){if(k==='e'){DV.in=true;DV.path=[];DV.i=0}else if(k==='b')DV.open=false}return true}
 if(k==='u')DV.i=(DV.i-1+n)%(n||1);else if(k==='d')DV.i=(DV.i+1)%(n||1)
-else if(k==='pu'||k==='pd'){if(!e.repeat)tab(k==='pu'?-1:1)}
-else if(k==='b'){if(e.repeat)return true;DV.path.length?back():DV.open=false}
-else if(k==='l'||k==='r'){let d=k==='r'?1:-1;if(it?.num)it.step(d);else if(!e.repeat){if(d<0&&DV.path.length)back();else if(d>0&&it?.list)enter();else if(!DV.path.length)tab(d)}}
-else if(it&&!e.repeat){if(it.list)enter();else if(it.set)it.set(!it.get());else if(it.fn)it.fn()}
+else if(k==='b'){if(!e.repeat)out()}
+else if(k==='l'||k==='r'){let d=k==='r'?1:-1;if(it?.num)it.step(d);else if(!e.repeat){if(d<0)out();else if(it?.list)enter()}}
+else if(k==='e'&&it&&!e.repeat){if(it.list)enter();else if(it.set)it.set(!it.get());else if(it.fn)it.fn()}
 return true}
 function devStep(dt){ // dt rzeczywiste, przed drive()
 if(DEV.god&&me.hp>0)me.hp=max(me.hp,1);if(DEV.load)me.cd=min(me.cd,.15);if(DEV.aps)aps=0
@@ -53,10 +54,10 @@ let ri=renderer.info,st=DEV.stat&&!pvp;if(st&&!ri.autoReset)DV.rc=[ri.render.cal
 let el=$('dev'),show=DV.open&&live()&&!pvp;if(el.hidden===show)el.hidden=!show;if(!show){DV.sig='';return}
 let l=devList(),rows=11,top=clamp(DV.i-5,0,max(0,l.length-rows)),it=l[DV.i]
 let val=e=>e.set?(e.get()?'on':'off'):e.num?'‹ '+e.get()+' ›':e.on?(e.on()?'•':''):e.val?e.val()+'  ›':e.list?'›':''
-let sig=[lang,DV.tab,DV.i,DV.col,DV.path.map(p=>p.n).join('/'),...l.map(e=>e.n+val(e))].join('|');if(sig===DV.sig)return;DV.sig=sig
+let sig=[lang,DV.in,DV.tab,DV.i,DV.col,DV.path.map(p=>p.n).join('/'),...l.map(e=>e.n+val(e))].join('|');if(sig===DV.sig)return;DV.sig=sig
 let mk=(t,c,x)=>{let d=document.createElement(t);if(c)d.className=c;if(x!==undefined)d.textContent=x;return d}
-el.style.setProperty('--dc',DCOL[DV.col][1]);let hd=mk('div','dh'),b=mk('b','',[DMENU[DV.tab][0],...DV.path.map(p=>p.n)].at(-1)),bd=mk('div','db'),tb=mk('div','dt'),ls=mk('div','dl')
-hd.append(b,mk('span','raw',l.length?DV.i+1+'/'+l.length:''));DMENU.forEach(([n],i)=>tb.append(mk('div',i===DV.tab?'on':'',n)))
-l.slice(top,top+rows).forEach((e,j)=>{let r=mk('div',top+j===DV.i?'on':''),v=val(e);r.append(mk('span',e.raw?'raw':'',e.n),e.set?mk('i',v):mk('em','raw',v));ls.append(r)})
+el.style.setProperty('--dc',DCOL[DV.col][1]);let hd=mk('div','dh'),b=mk('b','',[DMENU[DV.tab][0],...DV.path.map(p=>p.n)].at(-1)),bd=mk('div',DV.in?'db':'db cat'),tb=mk('div','dt'),ls=mk('div','dl')
+hd.append(b,mk('span','raw',DV.in?l.length?DV.i+1+'/'+l.length:'':DV.tab+1+'/'+DMENU.length));DMENU.forEach(([n],i)=>tb.append(mk('div',i===DV.tab?'on':'',n)))
+l.slice(top,top+rows).forEach((e,j)=>{let r=mk('div',DV.in&&top+j===DV.i?'on':''),v=val(e);r.append(mk('span',e.raw?'raw':'',e.n),e.set?mk('i',v):mk('em','raw',v));ls.append(r)})
 if(!l.length)ls.append(mk('div','','Brak przeciwników'))
-bd.append(tb,ls);el.replaceChildren(hd,bd,mk('div','df',it?.h||'Strzałki: wybór, Enter: użyj, Backspace: wstecz'))}
+bd.append(tb,ls);el.replaceChildren(hd,bd,mk('div','df',DV.in?it?.h||'Strzałki: wybór, Enter: użyj, Backspace: wstecz':'Strzałki: kategoria, Enter: wejdź, Backspace: zamknij'))}
