@@ -528,3 +528,4 @@ Nagranie zapisane na tym komputerze. Napisz do Claude: gotowe.|Recording saved o
 Nagrywam uwagi|Recording notes|Notizen werden aufgenommen
 koniec|stop|Ende
 Gęstość ruchu|Traffic density|Verkehrsdichte
+Własny model McLarena W1 zamiast modelu z paczki|Built-in McLaren W1 model instead of the mod model|Eigenes McLaren-W1-Modell statt Mod-Modell
