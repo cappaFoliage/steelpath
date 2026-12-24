@@ -516,6 +516,7 @@ Mgła|Fog|Nebel
 Śnieg|Snow|Schnee
 Zmienia się od razu, bez wczytywania mapy.|Changes at once, without reloading the map.|Ändert sich sofort, ohne die Karte neu zu laden.
 Miasto i okolica w promieniu 5 km. Rozbij 6 wozów i zajmij rynek. Dane mapy: © OpenStreetMap contributors, GUGiK.|The town and everything within 5 km. Destroy 6 tanks and take the market square. Map data: © OpenStreetMap contributors, GUGiK.|Die Stadt und alles im Umkreis von 5 km. Zerstöre 6 Panzer und nimm den Marktplatz ein. Kartendaten: © OpenStreetMap contributors, GUGiK.
+Rynek, Lubliniecka i zalew z nagrań oraz okolica w promieniu 5 km. Rozbij 6 wozów i zajmij rynek. Dane mapy: © OpenStreetMap contributors, GUGiK.|The market square, Lubliniecka street and the lake from the recordings, plus everything within 5 km. Destroy 6 tanks and take the market square. Map data: © OpenStreetMap contributors, GUGiK.|Marktplatz, Lubliniecka-Straße und der See nach den Aufnahmen, dazu alles im Umkreis von 5 km. Zerstöre 6 Panzer und nimm den Marktplatz ein. Kartendaten: © OpenStreetMap contributors, GUGiK.
 Koniec mapy|Edge of the map|Ende der Karte
 Nagrywaj uwagi głosem|Record voice notes|Sprachnotizen aufnehmen
 Uwagi głosowe działają dopiero po zainstalowaniu nowej wersji gry.|Voice notes need the new version of the game installed.|Sprachnotizen brauchen die neu installierte Spielversion.
