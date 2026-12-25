@@ -1013,7 +1013,7 @@ const ASSET={"b_birch": "data:image/webp;base64,UklGRp52AABXRUJQVlA4IJJ2AABwRwKd
 
 </script>
 <script>
-const VER='2.26.0'
+const VER='2.26.1'
 // ===== JĘZYKI: źródłem jest polski, domyślny angielski =====
 const TXT=`Przebij się przez wieś. Zniszcz 3 czołgi i zajmij punkt za młynem.|Break through the village. Destroy 3 tanks and capture the point behind the windmill.|Durchbrich das Dorf. Zerstöre 3 Panzer und erobere den Punkt hinter der Mühle.
 Oczyść teren wokół cegielni z 4 wozów i przejmij bocznicę.|Clear 4 tanks from the area around the brickworks and take the rail siding.|Säubere das Gelände um die Ziegelei von 4 Panzern und nimm das Anschlussgleis ein.
@@ -5096,20 +5096,20 @@ function drift(c,k,dt,gas,rev){let V=hypot(c.u,c.v),b=c.u>.5?atan2(c.v,c.u):0,ok
 let on=ok&&(k.hb&&st>.3||abs(b)>.2&&gas>.3&&V>5||c.dq>.3||was&&abs(b)>.1&&V>3.5)&&!(c.brk>.5&&!was),d=c.df||0;d+=((on?1:0)-d)*(1-Math.exp(-dt*(on?7:gas<.1||c.brk>.5?3:1.8)));if(!ok)d*=Math.exp(-dt*4)
 if(abs(b)>.09)c.dd=-Math.sign(b);else if(st>.3)c.dd=Math.sign(k.st);c.dd||=1;c.di=(c.di||0)+(k.st*c.dd-(c.di||0))*(1-Math.exp(-dt*5))
 // kąt bez trzymania skrętu: z gazem zostaje, bez gazu powoli się domyka, kontra domyka go szybko
-let a=clamp(-b*c.dd,0,.75);if(st>.2&&k.st*c.dd>0)c.dh=a;else c.dh=min(c.dh||0,a+.06)*Math.exp(-dt*(k.st*c.dd<-.2?3.2:c.brk>.3?1.6:.22+(1-gas)*1.2))
+let a=clamp(-b*c.dd,0,.75);if(st>.2&&k.st*c.dd>0)c.dh=a;else c.dh=min(c.dh||0,a+.06)*Math.exp(-dt*(k.st*c.dd<-.2?3.2:c.brk>.3?1.6:.06+(1-gas)*1.2));{let t=d>.3&&abs(b)>.12?1:0;c.da=(c.da||0)+(t-(c.da||0))*(1-Math.exp(-dt*(t?10:5)))}
 let w=clamp((.09+.58*c.di)*(.62+.38*gas)+(k.hb?.14:0),-.25,.85)*clamp(1.35-V/85,.55,1)*clamp(V/9,.5,1);c.dT=k.st*c.dd<-.2?w+c.dh*.5:max(w,c.dh);c.dm=max(d,(c.dm||0)-dt*.8);return c.df=d<.01?0:d}
 const TB=2.32,TCx=1.35,SX0=.09
 function keySteer(c,t,dt){let V=hypot(c.u,c.v),b=V>5&&c.u>.5?abs(atan2(c.v,c.u)):0,D=c.air?0:clamp(max(c.dm||0,(b-.10)/.16),0,1),n=max(1,Math.ceil(dt*480)),h=dt/n,x=c.ks||0,r=c.kr||0,sl=clamp(V/42,0,1)
-let up=(5.2-2.5*sl)*(1-D)+13*D,bk=(5.6-1.2*sl)*(1-D)+13*D,ac=(34-14*sl)*(1-D)+260*D
+if(!c.s.bike)sl=0;let up=(c.s.bike?5.2-2.5*sl:7.5)*(1-D)+13*D,bk=(c.s.bike?5.6-1.2*sl:8.5)*(1-D)+13*D,ac=(c.s.bike?34-14*sl:75)*(1-D)+260*D
 for(let i=0;i<n;i++){let e=t-x,opp=t&&x*t<0,lim=opp?bk*1.25:t?up:bk,w=abs(e)<1e-4?0:Math.sign(e)*min(lim,Math.sqrt(2*ac*abs(e))*.8+.12);r+=clamp(w-r,-ac*h*(opp||!t?1.8:1),ac*h*(opp||!t?1.8:1));let y=x+r*h;if((t-x)*(t-y)<=0&&abs(r)<1.6+D*12){y=t;r=0}x=clamp(y,-1,1)}
-c.ks=x;c.kr=r;let q=.30*sl*(1-D);return x*(1-q+q*x*x)}
+c.ks=x;c.kr=r;let q=(c.s.bike?.30*sl:.12*clamp(V/42,0,1))*(1-D);return x*(1-q+q*x*x)}
 function carStep(c,k,dt){let s=c.s,p=c.phx||s.ph;if(k.ai||!p)return carStepAI(c,k,dt)
 let W=c.wh;if(!W||c.wt!==1){let q=c.u/s.rr;W=c.wh=[c.u/s.rf,c.u/s.rf,q,q];c.wt=1;c.fy=[0,0,0,0];c.bo=0;c.axp=c.ayp=0}
 let m=p.m,lf=s.wb*(1-p.wf),lr=s.wb*p.wf,xo=lf-s.wb/2,esc=c.tc!==false&&!k.hb,n=Math.ceil(dt*500),h=dt/n,f=dir(c.a),rx=cos(c.a),rz=-sin(c.a)
 // gaz zawsze napędza do przodu, także w locie bokiem i tyłem; wsteczny włącza się dopiero, gdy auto naprawdę stoi
 if(k.th>0)c.rev=false;else if(k.th<0&&abs(c.u)<1.2&&(abs(c.v)<1.5||c.rev)&&!(abs(W[2])*s.rr>4))c.rev=true
 let rev=c.rev,gas=rev?max(0,-k.th):max(0,k.th),brk=rev?max(0,k.th):max(0,-k.th);c.gas=gas;c.brk=brk;c.fl4=c.flat?c.flat[0]+c.flat[1]+c.flat[2]+c.flat[3]:0
-let df=p.fd>=1||s.bike?0:drift(c,k,dt,gas,rev),dm=c.dm||0,mk=dm*.42,side=!rev&&hypot(c.u,c.v)>2.5?clamp((abs(atan2(c.v,max(c.u,.01)))-.3)/.4,0,1):0,sg_=min(1,abs(k.st)*gas),spin=k.bo?3:.04+sg_*.2*clamp(1.6-abs(c.u)/22,0,1)+gas*.3*clamp(1-abs(c.u)/7,0,1)+max(df*.75,side*1.15*gas)
+let df=p.fd>=1||s.bike?0:drift(c,k,dt,gas,rev),da=df?c.da||0:c.da=0,dm=c.dm||0,mk=dm*.42,side=!rev&&hypot(c.u,c.v)>2.5?clamp((abs(atan2(c.v,max(c.u,.01)))-.3)/.4,0,1):0,sg_=min(1,abs(k.st)*gas),spin=k.bo?3:.04+sg_*.2*clamp(1.6-abs(c.u)/22,0,1)+gas*.3*clamp(1-abs(c.u)/7,0,1)+max(df*.75,side*1.15*gas)
 let su=[0,1,2,3].map(i=>{let a=i<2?s.wb/2:-s.wb/2,b=(i%2?.5:-.5)*p.t;return rideSurf(c.x+f.x*a+rx*b,c.z+f.z*a+rz*b)?level===2?.5:1:level===2?.40:.52}),off=c.air?0:su.filter(v=>v<(level===2?.45:1)).length;if(c.gf)for(let i=0;i<4;i++)su[i]*=c.gf[i];{let g=wGrip()*(c===RC&&!pvp?DEV.cgrip:1);if(g!==1)for(let i=0;i<4;i++)su[i]*=g}
 let slope=c.air?0:(height(c.x+f.x*1.5,c.z+f.z*1.5)-height(c.x-f.x*1.5,c.z-f.z*1.5))/3
 // skrzynia: automat patrzy na prędkość auta, nie na buksujące koła
@@ -5122,7 +5122,7 @@ if(rev)c.gear=1
 let R=[s.rf,s.rf,s.rr,s.rr],ws=0,tcn=0,al=[0,0],Fz0=m*G9/4
 for(let q=0;q<n;q++){let u=c.u,v=c.v,w=c.w,av=abs(u),V2=hypot(u,v)
 // kierownica: pełny skręt klawiszem to najlepszy kąt opony, w poślizgu kontra pomaga
-let be=av>4?atan2(v+lf*w*.4,av):0,lk=p.lk+df*.14,mx=s.bike?min(p.lk,Math.atan(s.wb*min(p.mu,Math.tan(bkM(V2)))*G9/max(V2*V2,1))+p.sy*.75*clamp((V2-6)/10,0,1)):min(p.lk,Math.atan(s.wb*p.mu*G9/max(V2*V2,1))+p.sy*(esc?.75:1)),want=clamp((k.ks??k.st)*mx+be*(esc?.75+.15*df:.9)+(c.pull||0),-lk,lk),rate=((k.st?3.3:4.8)+df*4.5)/(1+V2*.010)*(s.bike?clamp(.62-V2*.006,.34,.62):1);c.st+=clamp(want-c.st,-rate*h,rate*h)
+let be=av>4?atan2(v+lf*w*.4,av):0,lk=p.lk+df*.14+da*.14,mx=s.bike?min(p.lk,Math.atan(s.wb*min(p.mu,Math.tan(bkM(V2)))*G9/max(V2*V2,1))+p.sy*.75*clamp((V2-6)/10,0,1)):min(p.lk,Math.atan(s.wb*p.mu*G9/max(V2*V2,1))+p.sy*(esc?.75:1)),want=clamp((k.ks??k.st)*mx*(1-da*.35)+(be*(esc?.75+.15*df:.9)*(1-da)+(da&&av>2?atan2(v+lf*w,av)*da:0))+(c.pull||0),-lk,lk),rate=((k.st?3.3:4.8)+df*4.5)/(s.bike?1+V2*.010:1)*(s.bike?clamp(.62-V2*.006,.34,.62):1)*(1-da)+da*9;c.st+=clamp(want-c.st,-rate*h,rate*h)
 let aF=p.clf*u*u,aR=p.clr*u*u,lo=m*c.axp*p.h/s.wb,la=m*c.ayp*p.h/p.t,FF=max(0,m*G9*lr/s.wb-lo+aF)/2,FR=max(0,m*G9*lf/s.wb+lo+aR)/2,Z=[FF-la*p.rf,FF+la*p.rf,FR-la*(1-p.rf),FR+la*(1-p.rf)]
 for(let i of [0,2]){let a=Z[i],b=Z[i+1];if(a<0){Z[i+1]=b+a;Z[i]=0}if(b<0){Z[i]=a+b;Z[i+1]=0}}
 // silnik
@@ -5142,7 +5142,7 @@ let fx=clamp(kx*(o*r-vl)/de,-mN,mN),fy=-P/p.sy*sy;c.fy[i]=fy;let bx=fx*cs-fy*sn,
 if(F?fd:fd<1)ws=max(ws,abs(o*r-vl));al[F?0:1]=max(al[F?0:1]*.9,abs(atan2(vs,max(abs(vl),2))))}
 let dr=s.k*(1-.45*(c.draft||0))*u*av-(c.push||0)*m*(rev?0:1)*(off>1?.4:1)+m*(c.fl4||0)*.55*Math.sign(u)*min(1,av)+m*G9*.012*Math.sign(u)*min(1,av)+off*.25*m*1.1*Math.sign(u)*min(1,av/2)
 if(esc&&V2>4&&!c.air){let ref=clamp(u*Math.tan(c.st-be*.75)/s.wb,-p.mu*G9*.95/V2,p.mu*G9*.95/V2),e=ref-w,sl=abs(atan2(v,av));if(abs(e)>.05||sl>.09){M+=(1-dm)*clamp(e*p.I*5,-m*4.2,m*4.2);if(sl>.09)dr+=(1-dm)*(1-side*gas)*m*min(3,(sl-.09)*16)*Math.sign(u)}}
-let px=0,py=0;if(df>.02&&V2>4&&u>0&&!c.air){let b=atan2(v,u),g=c.ayp/max(V2,5),q=clamp(g+3.4*(b+c.dT*c.dd),-2.7,2.7);M+=p.I*df*clamp(7*(q-w),-17,17);let z=df*gas*1.5*(1+1.2*clamp(1-V2/9,0,1))*clamp((34-V2)/8,0,1);px=z*u/V2;py=z*v/V2;let y=df*c.dd*max(0,c.di)*(.4+.6*gas)*5.2*clamp(V2/14,.3,1);px-=y*v/V2;py+=y*u/V2}
+let px=0,py=0;if(df>.02&&V2>4&&u>0&&!c.air){let b=atan2(v,u),g=c.ayp/max(V2,5),q=clamp(g+3.4*(b+c.dT*c.dd),-2.7,2.7);M+=p.I*df*clamp(7*(q-w),-17,17);let z=df*gas*1.5*(1+1.2*clamp(1-V2/9,0,1))*clamp((34-V2)/8,0,1);px=z*u/V2;py=z*v/V2;let y=df*c.dd*max(0,c.di)*(.4+.6*gas)*5.2*clamp(V2/14,.3,1);px-=y*v/V2;py+=y*u/V2;let la=(1-min(1,abs(k.st)*1.6))*da*.85*(Y*u-X*v)/V2/m;px+=la*v/V2;py-=la*u/V2}
 let ax=(X-dr)/m-G9*slope+px,ay=Y/m+py;c.u+=(ax+w*v)*h;c.v+=(ay-w*u)*h;c.w+=M/p.I*h
 let kf=1-Math.exp(-h*14);c.axp+=(X/m-c.axp)*kf;c.ayp+=(ay-c.ayp)*kf;c.ax+=(ax-c.ax)*h*9;c.ay+=(-ay-c.ay)*h*9
 carGrip(c,k,df,brk,h);if(V2<.6&&!gas){let q2=1-Math.exp(-h*(brk||k.hb?20:4));c.u-=c.u*q2;c.v-=c.v*q2;c.w-=c.w*q2}

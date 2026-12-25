@@ -60,3 +60,5 @@ sub("E.d3n=[n8,E.bld.length,T_.length];E.bld=[...T_,...E.bld]","E.d3n=[n8,E.bld.
 # --- równe drogi boczne przy obwodnicy
 sub("function d3Creek(E){",rd('tools/even.js')+"function d3Creek(E){")
 sub("bgPost(E);lakeCarve(E);d3Creek(E);return E}","bgPost(E);roadEven(E);lakeCarve(E);d3Creek(E);return E}")
+
+exec(rd('tools/driftas.py'))
