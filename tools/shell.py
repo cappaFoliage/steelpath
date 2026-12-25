@@ -10,7 +10,8 @@ sub("let win,srv,up,bootT;","let win,srv,up,bootT,disp={mode:'window',res:0};")
 sub("ipcMain.on('quit',","""// ===== tryb wyświetlania =====
 const MODES=['full','borderless','window'],HS=[0,2160,1440,1080,900,720],dispF=()=>path.join(app.getPath('userData'),'display.json');
 const clean=d=>({mode:MODES.includes(d?.mode)?d.mode:'window',res:HS.includes(d?.res)?d.res:0});
-const onTop=()=>{if(win&&!win.isDestroyed())win.setAlwaysOnTop(disp.mode==='full'&&win.isFocused(),'screen-saver')};
+// Pełny ekran bez warstwy nad nakładkami i z obrazem składanym przez system: NVIDIA, Steam i Discord mogą go nagrywać.
+const onTop=()=>{if(!win||win.isDestroyed())return;win.setAlwaysOnTop(false);win.setOpacity(disp.mode==='window'?1:.998)};
 function sizeWindow(){if(!disp.res){win.maximize();return}
   const d=screen.getDisplayMatching(win.getBounds()),a=d.workArea,k=d.scaleFactor,h=disp.res/k,w=h*d.size.width/d.size.height,q=Math.min(1,(a.width-16)/w,(a.height-40)/h);
   fit=()=>{win.setContentSize(Math.round(w*q),Math.round(h*q));win.center()};
@@ -46,5 +47,5 @@ w('main.js',s)
 p=io.open(SRC+r'\preload.js',encoding='utf-8',newline='').read();a="restart:()=>ipcRenderer.send('restart')";assert p.count(a)==1
 b='{contextBridge,ipcRenderer}';assert p.count(b)==1;p=p.replace(b,'{contextBridge,ipcRenderer,webUtils}')
 w('preload.js',p.replace(a,a+",mod:n=>ipcRenderer.invoke('mod',n),display:d=>ipcRenderer.send('display',d),getDisplay:()=>ipcRenderer.invoke('display-get'),presence:d=>ipcRenderer.send('presence',d),onDisplay:f=>ipcRenderer.on('display',(e,m)=>f(m)),filePath:f=>webUtils.getPathForFile(f),note:o=>ipcRenderer.invoke('note',o),spotify:{send:c=>ipcRenderer.send('spotify',c),on:f=>ipcRenderer.on('spotify',(e,m)=>f(m))}"))
-w('package.json','{"name":"steel-path","productName":"Steel Path","version":"2.24.0","shell":"2.7.0","main":"main.js"}\n')
+w('package.json','{"name":"steel-path","productName":"Steel Path","version":"2.24.1","shell":"2.7.1","main":"main.js"}\n')
 w('update.json','{"drive":"1rp1pTdAgaliKALoB0rmFMwAaCOGrsENu"}\n')

@@ -1,5 +1,5 @@
 import re,sys,io,hashlib,json,os
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));V='2.24.0'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));V='2.24.1'
 rd=lambda p:io.open(os.path.join(R,p),encoding='utf-8',newline='').read()
 s=rd('before/index.html')
 def sub(a,b,n=1):
@@ -113,7 +113,7 @@ sub("c.shadowColor='#080a09'","c.shadowColor=/^#(17|3c)/.test(col)?'transparent'
 sub("H-29,9,","H-28,10,")
 sub("if(timer>0)label(msg,x,y-83,17,gold)","if(timer>0)label(msg,x,y-83,17,white)\nif(lock)label('Cel namierzony. Porusz myszą albo kliknij prawym, żeby go puścić',x,y+80,13,dim)\nelse if(freeT&&performance.now()-freeT>900)label('Kliknij, żeby przejąć mysz',x,y+80,14,gold)")
 exec(rd('tools/ram.py'));exec(rd('tools/devhook.py'));exec(rd('tools/update.py'));exec(rd('tools/ridehook.py'));exec(rd('tools/kothhook.py'));exec(rd('tools/coophook.py'));exec(rd('tools/nfshook.py'));exec(rd('tools/gfx.py'));exec(rd('tools/warhook.py'));exec(rd('tools/geohook.py'));exec(rd('tools/maphook.py'));exec(rd('tools/citydhook.py'));exec(rd('tools/gridhook.py'));exec(rd('tools/yardhook.py'));exec(rd('tools/bighook.py'));exec(rd('tools/morehook.py'));exec(rd('tools/masshook.py'));exec(rd('tools/archook.py'));exec(rd('tools/widehook.py'));exec(rd('tools/townhook.py'));exec(rd('tools/autohook.py'));exec(rd('tools/photohook.py'));exec(rd('tools/squarehook.py'));exec(rd('tools/town2hook.py'));exec(rd('tools/weatherhook.py'));exec(rd('tools/e60hook.py'));exec(rd('tools/lanehook.py'));exec(rd('tools/streamhook.py'));exec(rd('tools/noteshook.py'));exec(rd('tools/bfhook.py'));exec(rd('tools/islehook.py'))
-exec(rd('tools/dob3hook.py'));exec(rd('tools/ownhook.py'));exec(rd('tools/carhook.py'));exec(rd('tools/menuhook.py'));exec(rd('tools/roadhook.py'))
+exec(rd('tools/dob3hook.py'));exec(rd('tools/ownhook.py'));exec(rd('tools/carhook.py'));exec(rd('tools/menuhook.py'));exec(rd('tools/roadhook.py'));exec(rd('tools/highhook.py'));exec(rd('tools/placehook.py'))
 io.open(os.path.join(R,'game/index.html'),'w',encoding='utf-8',newline='').write(s)
 b=s.encode('utf-8');print(len(b))
 os.makedirs(os.path.join(R,'github'),exist_ok=True)

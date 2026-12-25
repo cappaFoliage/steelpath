@@ -33,7 +33,8 @@ ipcMain.on('restart',e=>{if(local(e)){app.relaunch();app.exit(0)}});
 // ===== tryb wyświetlania =====
 const MODES=['full','borderless','window'],HS=[0,2160,1440,1080,900,720],dispF=()=>path.join(app.getPath('userData'),'display.json');
 const clean=d=>({mode:MODES.includes(d?.mode)?d.mode:'window',res:HS.includes(d?.res)?d.res:0});
-const onTop=()=>{if(win&&!win.isDestroyed())win.setAlwaysOnTop(disp.mode==='full'&&win.isFocused(),'screen-saver')};
+// Pełny ekran bez warstwy nad nakładkami i z obrazem składanym przez system: NVIDIA, Steam i Discord mogą go nagrywać.
+const onTop=()=>{if(!win||win.isDestroyed())return;win.setAlwaysOnTop(false);win.setOpacity(disp.mode==='window'?1:.998)};
 function sizeWindow(){if(!disp.res){win.maximize();return}
   const d=screen.getDisplayMatching(win.getBounds()),a=d.workArea,k=d.scaleFactor,h=disp.res/k,w=h*d.size.width/d.size.height,q=Math.min(1,(a.width-16)/w,(a.height-40)/h);
   fit=()=>{win.setContentSize(Math.round(w*q),Math.round(h*q));win.center()};
