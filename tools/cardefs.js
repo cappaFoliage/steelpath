@@ -1,0 +1,19 @@
+// ===== AUTA I MOTOCYKL Z FOLDERU „miejsca”: dane fabryczne, tylko gdy obok gry leżą ich modele =====
+{let G=(n,...r)=>[n,...r],KOL=[['Czarny',0x0b0c0e],['Srebrny',0x8f979d],['Biały',0xe4e5e3],['Niebieski',0x123f8f],['Czerwony',0x9c0f12],['Szary',0x3c4146]]
+let N=(id,o,b=1)=>{CARS.push({...CARS[b],id,xt:1,colors:KOL,...o});PAINT[id]=PAINT.f36}
+N('e46',{name:'BMW M3 E46',info:['R6 3,2 l','343 KM','250 km/h','1,57 t'],m:1570,P:252e3,Tm:365,red:8000,vmax:70,mu:1.1,k:.41,cl:.1,gears:[15.31,9.16,6.05,4.45,3.62,3.00],shift:.12,colors:[['Niebieski',0x1c4fa0],['Srebrny',0x8f979d],['Czarny',0x0b0c0e],['Biały',0xe4e5e3],['Czerwony',0x8c0d12],['Żółty',0xd9b400]]})
+N('m5e60',{name:'BMW M5 E60 Kamel',m:1830},5)
+N('g90',{name:'BMW M5 G90',info:['V8 4,4 l biturbo hybryda','727 KM','305 km/h','2,44 t'],m:2435,P:535e3,Tm:1000,red:7200,vmax:85,vl:84.7,mu:1.12,k:.45,cl:.12,cyl:8,gears:[15.75,10.08,6.75,5.42,4.14,3.15,2.59,2.02],shift:.08})
+N('golf4',{name:'VW Golf IV Variant',info:['R4 1,9 l TDI','130 KM','205 km/h','1,37 t'],sd:'vectra',m:1370,P:96e3,Tm:310,red:4700,vmax:57,mu:.98,k:.40,cl:.03,gears:[12.8,7.19,4.61,3.29,2.58],shift:.22,colors:[['Srebrny',0x8f979d],['Czarny',0x0b0c0e],['Niebieski',0x14284c],['Zielony',0x123528],['Czerwony',0x8c0d12],['Biały',0xe4e5e3]]})
+N('r32',{name:'Nissan Skyline GT-R R32',info:['R6 2,6 l biturbo','280 KM','250 km/h','1,43 t'],tb:1,m:1430,P:206e3,Tm:353,red:8000,vmax:70,mu:1.1,k:.43,cl:.1,gears:[13.21,7.91,5.35,4.11,3.09],shift:.15,colors:[['Szary',0x34383d],['Czarny',0x0b0c0e],['Biały',0xe4e5e3],['Srebrny',0x8f979d],['Czerwony',0x8c0d12]]})
+N('r33',{name:'Nissan Skyline GT-R R33',info:['R6 2,6 l biturbo','280 KM','250 km/h','1,53 t'],tb:1,m:1530,P:206e3,Tm:368,red:8000,vmax:70,mu:1.12,k:.42,cl:.15,gears:[13.21,7.91,5.35,4.11,3.09],shift:.15,colors:[['Fioletowy',0x2a1746],['Biały',0xe4e5e3],['Srebrny',0x8f979d],['Czarny',0x0b0c0e],['Niebieski',0x123f8f]]})
+N('r34',{name:'Nissan Skyline GT-R R34',info:['R6 2,6 l biturbo','280 KM','250 km/h','1,56 t'],sd:'r33',tb:1,m:1560,P:206e3,Tm:392,red:8000,vmax:70,mu:1.14,k:.42,cl:.18,gears:[13.57,8.37,5.97,4.65,3.55,2.81],shift:.14,colors:[['Niebieski',0x0d3fa6],['Biały',0xe4e5e3],['Srebrny',0x8f979d],['Czarny',0x0b0c0e],['Fioletowy',0x2a1746]]})
+N('r35',{name:'Nissan GT-R R35',info:['V6 3,8 l biturbo','570 KM','315 km/h','1,75 t'],tb:1,m:1752,P:419e3,Tm:637,red:7100,vmax:88,mu:1.18,k:.40,cl:.25,cyl:6,gears:[15.0,8.51,5.90,4.62,3.70,2.95],shift:.07,colors:[['Srebrny',0x8f979d],['Czarny',0x0b0c0e],['Biały',0xe4e5e3],['Czerwony',0x9c0f12],['Pomarańczowy',0xb8500a],['Szary',0x3c4146]]})
+N('vectra',{name:'Opel Vectra C',info:['R4 1,9 l CDTI','150 KM','217 km/h','1,50 t'],m:1503,P:110e3,Tm:320,red:4750,vmax:60,mu:.98,k:.40,cl:.03,gears:[13.56,7.28,4.62,3.41,2.63,2.17],shift:.22,colors:[['Srebrny',0x8f979d],['Czarny',0x0b0c0e],['Niebieski',0x14284c],['Szary',0x3c4146],['Biały',0xe4e5e3]]})
+N('f812',{name:'Ferrari 812 Competizione',info:['V12 6,5 l','830 KM','340 km/h','1,63 t'],m:1630,P:610e3,Tm:692,red:9500,vmax:94.5,mu:1.3,k:.56,cl:.5,cyl:12,gears:[13.5,9.58,7.13,5.64,4.50,3.68,3.02],shift:.05,colors:[['Czerwony',0xa80a0c],['Żółty',0xe0a800],['Czarny',0x0b0c0e],['Srebrny',0x8f979d],['Niebieski',0x0e2f73],['Biały',0xe4e5e3],['Seryjny, srebrny',0x545c63,'f812b'],['Seryjny, czerwony',0xa80a0c,'f812b'],['Seryjny, żółty',0xe0a800,'f812b']]})
+N('mw1',{name:'McLaren W1 1.1'},0)
+N('s1000',{name:'BMW S1000RR',info:['R4 1,0 l','199 KM','303 km/h','0,21 t'],bike:1,m:285,P:146e3,Tm:113,red:14200,vmax:84,mu:1.15,k:.26,cl:0,cyl:4,gears:[11.57,9.14,7.55,6.56,5.95,5.51],shift:.05,colors:[['Biały',0xe4e5e3],['Czarny',0x0b0c0e],['Czerwony',0x9c0f12]]})}
+const XID=t=>CARS.findIndex(c=>c.id===t),HAVE=new Set
+let CLIST=[0,3,4,5,1]
+const vMod=(s,color)=>s.colors[color%s.colors.length]?.[2]||s.md||s.id
+const vCar=id=>CARS.find(c=>c.xt&&c.colors.some(q=>q[2]===id))?.id||id

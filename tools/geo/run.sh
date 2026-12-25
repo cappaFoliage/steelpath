@@ -1,0 +1,4 @@
+# przelicza dane obu miejsc: run.sh <katalog z danymi dob/ i hoch/>
+S=$1; G=$(cygpath -m "$PWD/tools/geo"); for m in dob hoch; do python -I -X utf8 tools/geo/convert.py $m "$(cygpath -m $S/$m)" "$G" > $S/gout/$m.log 2>&1 & done; wait
+powershell -NoProfile -Command "Add-Type -AssemblyName System.Drawing; \$e=[System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders()|?{\$_.MimeType -eq 'image/jpeg'};\$p=New-Object System.Drawing.Imaging.EncoderParameters 1;\$p.Param[0]=New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality),([long]80); foreach(\$n in 'dob','hoch'){\$i=[System.Drawing.Image]::FromFile('$G/'+\$n+'.bmp');\$i.Save('$G/'+\$n+'.jpg',\$e,\$p);\$i.Dispose()}"
+rm -f tools/geo/dob.bmp tools/geo/hoch.bmp; tail -2 $S/gout/dob.log | cut -c1-120; tail -2 $S/gout/hoch.log | cut -c1-120

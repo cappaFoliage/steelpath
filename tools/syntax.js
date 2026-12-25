@@ -1,0 +1,1 @@
+const fs=require('fs'),vm=require('vm'),s=fs.readFileSync(process.argv[2],'utf8'),i=s.lastIndexOf('<script>'),j=s.lastIndexOf('</script>');try{new vm.Script(s.slice(i+8,j),{filename:'g.js'});console.log('syntax ok')}catch(e){console.log(e.stack.split('\n').slice(0,5).map(l=>l.slice(0,300)).join('\n'))}
