@@ -39,7 +39,7 @@ sub("if(at(xm,zm)&11||at(x0,z0)&9||at(x1,z1)&9||GEO.pl&&(yardIn","if(at(xm,zm)&1
 
 sub("function bigPlant(k,x,z,h,t){if(!BS||","function bigPlant(k,x,z,h,t){if(!BS||r10Bare(x,z)||")
 # ===== SZTYWNIEJSZE ZAWIESZENIE AUT SPORTOWYCH =====
-sub("w=s.id==='w1';return c.dT_?.s===s?c.dT_:c.dT_={s,m,","w=s.id==='w1',S_=w?0:/^(f812|r35)$/.test(s.id)?1:/^(r32|r33|r34|e46|m5e60|g90|f36|e60)$/.test(s.id)?2:0;return c.dT_?.s===s?c.dT_:S_?c.dT_={s,m,D0:S_>1?.060:.049,J:S_>1?.072:.064,cc:S_>1?.56:.62,cr:S_>1?1.5:1.55,ky:s.wb**2*.27,kx:.42,hc:S_>1?.42:.38,t:.78}:c.dT_={s,m,")
+sub("w=s.id==='w1';return c.dT_?.s===s?c.dT_:c.dT_={s,m,","w=s.id==='w1',S_=w?0:/^(f812|r35)$/.test(s.id)?1:/^(r32|r33|r34|e46|m5e60|g90|f90|cls63|cla45|f36|e60)$/.test(s.id)?2:0;return c.dT_?.s===s?c.dT_:S_?c.dT_={s,m,D0:S_>1?.060:.049,J:S_>1?.072:.064,cc:S_>1?.56:.62,cr:S_>1?1.5:1.55,ky:s.wb**2*.27,kx:.42,hc:S_>1?.42:.38,t:.78}:c.dT_={s,m,")
 # ===== MOTOCYKL: przechył rośnie z prędkością, skręt nie wyprzedza przechyłu =====
 sub("v<1.5?0:clamp(Math.atan(c.u*(c.w||0)/9.81),-.92,.92)}","v<.8?0:clamp(Math.atan(c.u*(c.w||0)/9.81)*clamp((v-.8)/3.2,0,1),-bkM(v),bkM(v))}\n// największy przechył przy danej prędkości\nconst bkM=v=>min(.88,.05+.078*v)")
 sub("bkL(c),k=dt?1-Math.exp(-dt*9):1","bkL(c),k=dt?1-Math.exp(-dt*5.5):1")
