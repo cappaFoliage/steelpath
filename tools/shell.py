@@ -46,5 +46,5 @@ w('main.js',s)
 p=io.open(SRC+r'\preload.js',encoding='utf-8',newline='').read();a="restart:()=>ipcRenderer.send('restart')";assert p.count(a)==1
 b='{contextBridge,ipcRenderer}';assert p.count(b)==1;p=p.replace(b,'{contextBridge,ipcRenderer,webUtils}')
 w('preload.js',p.replace(a,a+",mod:n=>ipcRenderer.invoke('mod',n),display:d=>ipcRenderer.send('display',d),getDisplay:()=>ipcRenderer.invoke('display-get'),presence:d=>ipcRenderer.send('presence',d),onDisplay:f=>ipcRenderer.on('display',(e,m)=>f(m)),filePath:f=>webUtils.getPathForFile(f),note:o=>ipcRenderer.invoke('note',o),spotify:{send:c=>ipcRenderer.send('spotify',c),on:f=>ipcRenderer.on('spotify',(e,m)=>f(m))}"))
-w('package.json','{"name":"steel-path","productName":"Steel Path","version":"2.23.0","shell":"2.7.0","main":"main.js"}\n')
+w('package.json','{"name":"steel-path","productName":"Steel Path","version":"2.24.0","shell":"2.7.0","main":"main.js"}\n')
 w('update.json','{"drive":"1rp1pTdAgaliKALoB0rmFMwAaCOGrsENu"}\n')

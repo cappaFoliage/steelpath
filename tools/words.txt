@@ -529,3 +529,37 @@ Nagrywam uwagi|Recording notes|Notizen werden aufgenommen
 koniec|stop|Ende
 Gęstość ruchu|Traffic density|Verkehrsdichte
 Własny model McLarena W1 zamiast modelu z paczki|Built-in McLaren W1 model instead of the mod model|Eigenes McLaren-W1-Modell statt Mod-Modell
+Auto|Car|Auto
+Auto bez uszkodzeń|No car damage|Keine Schäden am Auto
+Karoseria, silnik i opony się nie psują.|Body, engine and tyres take no damage.|Karosserie, Motor und Reifen nehmen keinen Schaden.
+Nitro bez końca|Unlimited nitro|Unbegrenztes Nitro
+Zbiornik jest zawsze pełny.|The tank is always full.|Der Tank ist immer voll.
+Mnożnik mocy|Power multiplier|Leistungsfaktor
+Zwiększa moc silnika.|Raises engine power.|Erhöht die Motorleistung.
+Mnożnik przyczepności|Grip multiplier|Haftungsfaktor
+Poniżej 1 auto się ślizga.|Below 1 the car slides.|Unter 1 rutscht das Auto.
+Napraw auto|Repair car|Auto reparieren
+Auto naprawione|Car repaired|Auto repariert
+Prostuje blachy i wymienia opony.|Fixes the body and changes the tyres.|Richtet die Karosserie und wechselt die Reifen.
+Podmienia auto w miejscu.|Swaps the car on the spot.|Tauscht das Auto an Ort und Stelle.
+Lakier|Paint|Lack
+Ustaw na drodze|Put on road|Auf die Straße setzen
+Stawia auto na najbliższej drodze.|Puts the car on the nearest road.|Setzt das Auto auf die nächste Straße.
+Przenosi auto w wybrane miejsce.|Moves the car to the chosen place.|Bringt das Auto an den gewählten Ort.
+Warsztat|Garage|Werkstatt
+Policja|Police|Polizei
+Policja na mapie|Police on the map|Polizei auf der Karte
+Włącza i wyłącza radiowozy.|Turns police cars on and off.|Schaltet Streifenwagen ein und aus.
+Zacznij pościg|Start chase|Verfolgung starten
+Zgub pościg|Lose police|Polizei abschütteln
+Policja odpuściła|The police gave up|Die Polizei hat aufgegeben
+Poziom pościgu|Chase level|Verfolgungsstufe
+W procentach, 0 wyłącza ruch.|In percent, 0 turns traffic off.|In Prozent, 0 schaltet den Verkehr aus.
+Auto zostaje w tym samym miejscu.|The car stays where it is.|Das Auto bleibt an seinem Platz.
+Pieniądze|Money|Geld
+Wyzeruj konto|Reset money|Geld zurücksetzen
+Mod menu działa tylko w grze jednoosobowej|The mod menu works only in single player|Das Mod-Menü geht nur im Einzelspieler
+Seryjny, srebrny|Stock, silver|Serie, silber
+Seryjny, czerwony|Stock, red|Serie, rot
+Seryjny, żółty|Stock, yellow|Serie, gelb
+Fioletowy|Purple|Violett

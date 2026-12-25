@@ -29,3 +29,6 @@ sub("if(e&&(e.ev?e.hood===hood:!SND[c.s.id]))return e;","let ow=owSndOn(c);if(e&
 sub("RA.eng.delete(c)}if(SND[c.s.id]){e=sndVoice(c,hood)","RA.eng.delete(c)}if(ow){e=owVoice();RA.eng.set(c,e);return e}if(SND[c.s.id]){e=sndVoice(c,hood)")
 sub("r=clamp(c.rpm||1500,900,9300);if(e.ev){","r=clamp(c.rpm||1500,900,9300);if(e.ow){owMix(c,e,own,d,g,r);approach(e.p.pan,own?0:pan(c.x,c.z),.05);continue}if(e.ev){")
 sub("D=c.dr;if(be>.17","D=c.dr||={p:0,m:1,t:0};if(be>.17")
+# drugie F8 tuż po starcie nie kończy nagrania (mikrofon włącza się z opóźnieniem)
+sub("Object.assign(UW,{on:true,S,A,t:0,","Object.assign(UW,{on:true,t0:performance.now(),S,A,t:0,")
+sub("if(!e.repeat)UW.on?uwStop():uwStart()})","if(!e.repeat)UW.on?performance.now()-UW.t0>1500&&uwStop():uwStart()})")
